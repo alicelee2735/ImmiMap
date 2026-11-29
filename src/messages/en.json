@@ -146,8 +146,8 @@
     "filtersClearAll": "Clear all",
     "filtersShowResults": "Show results",
     "sheetDragHint": "Drag to expand or collapse the provider list",
-    "provenanceTimestamp": "Registry synchronized:",
-    "provenanceCadence": "Auto-sync: Daily at 04:00 UTC"
+    "provenanceTimestamp": "Current date:",
+    "provenanceCadence": "Scheduled EOIR roster sync: Mondays at 08:00 UTC"
   },
   "Search": {
     "title": "Search providers",
@@ -260,8 +260,8 @@
     "pricingUnconfirmedHint": "Fee information has not been confirmed for this office.",
     "servicesLabel": "Services offered",
     "eoirRecognitionNote": "DOJ-recognized for general immigration representation",
-    "provenanceLabel": "Registry synchronized:",
-    "syncCadence": "Auto-sync: Daily at 04:00 UTC",
+    "provenanceLabel": "Current date:",
+    "syncCadence": "Scheduled EOIR roster sync: Mondays at 08:00 UTC",
     "intakeOpen": "Accepting new cases",
     "intakeLimited": "Limited availability",
     "intakeLimitedDetail": "Limited availability — contact before submitting",
