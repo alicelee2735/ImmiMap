@@ -159,7 +159,7 @@ export function MobileFiltersControl({
           side="bottom"
           lockScroll={false}
           showCloseButton={false}
-          className="flex h-[min(92dvh,100%)] flex-col gap-0 overflow-hidden rounded-t-2xl bg-paper p-0 data-[state=closed]:hidden"
+          className="flex h-[min(92dvh,100%)] flex-col gap-0 overflow-hidden rounded-t-sm bg-paper p-0 data-[state=closed]:hidden"
           overlayClassName="data-[state=closed]:hidden"
           onInteractOutside={(event) => event.preventDefault()}
           onPointerDownOutside={(event) => event.preventDefault()}
@@ -169,7 +169,7 @@ export function MobileFiltersControl({
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-route-blue">
               {tFilters("title")}
             </p>
-            <SheetTitle className="font-serif text-2xl font-semibold tracking-[-0.01em] text-ink-navy">
+            <SheetTitle className="font-sans text-2xl font-semibold tracking-[-0.01em] text-ink-navy">
               {t("filtersSheetTitle")}
             </SheetTitle>
             <SheetDescription className="text-sm text-charcoal/70">

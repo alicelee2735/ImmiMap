@@ -1,20 +1,16 @@
 /**
  * Camera policy for map filter toggles vs. Reset all.
  *
- * Reset all (nationalFrameToken) is the only path that should show the
- * continental US. Individual filter changes (service type, price, language)
- * may refit the new result set, but never zoom out past city/metro — and
- * when the user is already at metro-or-tighter, only pins in/near the
- * current view are considered so Sacramento doesn't jump to 927 nationwide
- * providers.
+ * Reset all (defaultFrameToken) restores the Greater Sacramento view.
+ * Individual filter changes (service type, price, language) may refit the new
+ * result set, but never zoom out past city/metro.
  */
 
 /** OSM zoom: ~city / large metro. Filter refits must not zoom out past this. */
 export const FILTER_FIT_METRO_MIN_ZOOM = 9;
 
 /**
- * Result sets spanning this many states are treated as nationwide.
- * Matching the previous fitServicesBounds threshold.
+ * Broad result sets spanning this many states are left unframed.
  */
 export const WIDE_RESULT_STATE_COUNT = 8;
 

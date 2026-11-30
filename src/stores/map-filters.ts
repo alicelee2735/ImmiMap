@@ -150,8 +150,8 @@ export type MapFiltersState = {
   languages: FilterLanguage[];
   selectedServiceId: string | null;
   hoveredProviderId: string | null;
-  /** Bumped by "Reset all" to force a national map overview. */
-  nationalFrameToken: number;
+  /** Bumped by "Reset all" to restore the Greater Sacramento map view. */
+  defaultFrameToken: number;
   /** Optional explicit bounds request (e.g. state selection). */
   focusBounds: [[number, number], [number, number]] | null;
   focusBoundsToken: number;
@@ -170,7 +170,7 @@ export type MapFiltersState = {
   resetFilters: () => void;
   /** Full marketplace reset: filters + selection + national map frame. */
   resetAll: () => void;
-  requestNationalFrame: () => void;
+  requestDefaultFrame: () => void;
   requestFocusBounds: (
     bounds: [[number, number], [number, number]],
   ) => void;
@@ -212,7 +212,7 @@ export function areCategoriesAtDefault(
 
 export const useMapFiltersStore = create<MapFiltersState>((set) => ({
   ...defaultFilterSlice(),
-  nationalFrameToken: 0,
+  defaultFrameToken: 0,
   focusBounds: null,
   focusBoundsToken: 0,
 
@@ -269,13 +269,13 @@ export const useMapFiltersStore = create<MapFiltersState>((set) => ({
       selectedServiceId: null,
       hoveredProviderId: null,
       focusBounds: null,
-      nationalFrameToken: s.nationalFrameToken + 1,
+      defaultFrameToken: s.defaultFrameToken + 1,
     })),
 
-  requestNationalFrame: () =>
+  requestDefaultFrame: () =>
     set((s) => ({
       focusBounds: null,
-      nationalFrameToken: s.nationalFrameToken + 1,
+      defaultFrameToken: s.defaultFrameToken + 1,
     })),
 
   requestFocusBounds: (bounds) =>

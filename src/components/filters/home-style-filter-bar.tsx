@@ -330,7 +330,7 @@ export function HomeStyleFilterBar({
   const clearLanguages = useMapFiltersStore((s) => s.clearLanguages);
   const clearCategories = useMapFiltersStore((s) => s.clearCategories);
   const resetFilters = useMapFiltersStore((s) => s.resetFilters);
-  const requestNationalFrame = useMapFiltersStore((s) => s.requestNationalFrame);
+  const requestDefaultFrame = useMapFiltersStore((s) => s.requestDefaultFrame);
 
   const handleOpenChange = useCallback((key: MenuKey, open: boolean) => {
     setOpenMenu((current) => {
@@ -392,9 +392,9 @@ export function HomeStyleFilterBar({
     setOpenMenu(null);
     onResetSearch?.();
     resetFilters();
-    // Restore continental overview when search or state bounds were active.
+    // Restore the directory's default view when search or filters were active.
     if (searchActive || !filtersDefault) {
-      requestNationalFrame();
+      requestDefaultFrame();
     }
   };
 

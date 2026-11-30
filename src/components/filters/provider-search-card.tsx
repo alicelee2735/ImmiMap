@@ -14,6 +14,10 @@ type ProviderSearchCardProps = {
   onResetSearch?: () => void;
   /** Hide the 50-state dropdown (states are selected via search autocomplete). */
   hideStateFilter?: boolean;
+  /** Render only the search field, without the filter controls. */
+  hideFilters?: boolean;
+  /** Keep filters available on desktop while moving them to a mobile sheet. */
+  hideFiltersOnMobile?: boolean;
   /** Tighter spacing for the floating map toolbar. */
   compact?: boolean;
   menuSide?: "top" | "bottom";
@@ -28,10 +32,25 @@ export function ProviderSearchCard({
   searchActive = false,
   onResetSearch,
   hideStateFilter = false,
+  hideFilters = false,
+  hideFiltersOnMobile = false,
   compact = false,
   menuSide = "bottom",
   hideReset = false,
 }: ProviderSearchCardProps) {
+  if (hideFilters) {
+    return (
+      <div
+        className={cn(
+          "relative z-[1000] overflow-visible rounded-sm border border-ink-navy/15 bg-paper p-2 shadow-sm",
+          className,
+        )}
+      >
+        {searchSlot}
+      </div>
+    );
+  }
+
   if (compact) {
     return (
       <div
@@ -75,7 +94,10 @@ export function ProviderSearchCard({
           {searchSlot}
         </div>
       ) : null}
-      <div className="relative z-50 overflow-visible">
+      <div       className={cn(
+        "relative z-50 overflow-visible",
+        hideFiltersOnMobile && "hidden md:block",
+      )}>
         <HomeStyleFilterBar
           labelNamespace={labelNamespace}
           searchActive={searchActive}

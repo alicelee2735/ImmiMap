@@ -42,9 +42,12 @@ import {
 const OSM_TILE =
   "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 
-/** Geographic center of the contiguous United States (fixed national reset). */
-const US_CENTER: [number, number] = [39.8283, -98.5795];
-const US_ZOOM = 4;
+const GREATER_SACRAMENTO_CENTER: [number, number] = [38.5816, -121.4944];
+const GREATER_SACRAMENTO_ZOOM = 10;
+const GREATER_SACRAMENTO_BOUNDS: L.LatLngBoundsExpression = [
+  [37.9, -122.25],
+  [39.2, -120.4],
+];
 
 /** Deep zoom so a selected pin is never left inside a cluster bubble. */
 const SELECT_ZOOM = 14;
@@ -153,12 +156,12 @@ if (!markerProto.__immimapSetIconPatched) {
   };
 }
 
-/** Hard-coded national overview — never derive from service bounds (Arctic bug). */
-function setContinentalUsView(map: L.Map, duration = 0.8) {
+/** Restore the local overview without deriving it from the result-set bounds. */
+function setGreaterSacramentoView(map: L.Map, duration = 0.8) {
   runOnAliveMap(map, (alive) => {
     // Cancel any in-flight flyTo/fitBounds so a concurrent frame cannot win.
     alive.stop();
-    alive.setView(US_CENTER, US_ZOOM, {
+    alive.setView(GREATER_SACRAMENTO_CENTER, GREATER_SACRAMENTO_ZOOM, {
       animate: true,
       duration,
     });
@@ -175,7 +178,7 @@ function flyToCorners(
   const bounds = L.latLngBounds(southWest, northEast);
 
   if (!bounds.isValid()) {
-    setContinentalUsView(map, duration);
+    setGreaterSacramentoView(map, duration);
     return;
   }
 
@@ -205,7 +208,7 @@ function fitClosingDetailToMetro(map: L.Map, origin: ImmigrationService) {
 
 /**
  * Filter-toggle refit: frame `services` without zooming out past metro.
- * Nationwide jumps are reserved for `setContinentalUsView` (Reset all).
+ * A region-wide reset is reserved for `setGreaterSacramentoView` (Reset all).
  */
 function fitFilterChangeBounds(map: L.Map, services: ImmigrationService[]) {
   runOnAliveMap(map, (alive) => {
@@ -250,25 +253,24 @@ function fitFilterChangeBounds(map: L.Map, services: ImmigrationService[]) {
 /**
  * Frames the current result set whenever nothing is selected.
  *
- * Reset all (`nationalFrameToken`) is the only path that recenters the
- * continental US. Individual filter toggles refit the new pins with a
- * city/metro zoom-out cap so a Sacramento view does not jump nationwide.
- * Closing the detail panel pulls street-level zoom back to city/metro
- * so nearby results are visible again. Reset all still owns the US view.
+ * Reset all (`defaultFrameToken`) restores the Greater Sacramento view.
+ * Individual filter toggles refit the new pins with a city/metro zoom-out cap.
+ * Closing the detail panel pulls street-level zoom back to city/metro so
+ * nearby results are visible again.
  */
 function FitVisibleServices({ services }: { services: ImmigrationService[] }) {
   const map = useMap();
   const selectedServiceId = useMapFiltersStore((s) => s.selectedServiceId);
-  const nationalFrameToken = useMapFiltersStore((s) => s.nationalFrameToken);
+  const defaultFrameToken = useMapFiltersStore((s) => s.defaultFrameToken);
   const focusBounds = useMapFiltersStore((s) => s.focusBounds);
   const focusBoundsToken = useMapFiltersStore((s) => s.focusBoundsToken);
   const states = useMapFiltersStore((s) => s.states);
-  const lastNationalToken = useRef(0);
+  const lastDefaultToken = useRef(0);
   const lastFocusToken = useRef(0);
   const prevSelectedId = useRef(selectedServiceId);
   const prevServices = useRef(services);
   /** After a national reset, ignore follow-up service-list fits until focus changes. */
-  const nationalLockToken = useRef(0);
+  const defaultLockToken = useRef(0);
 
   useEffect(() => {
     const previousSelectedId = prevSelectedId.current;
@@ -282,12 +284,12 @@ function FitVisibleServices({ services }: { services: ImmigrationService[] }) {
     prevSelectedId.current = selectedServiceId;
     prevServices.current = services;
 
-    // National reset always wins — even if a provider is still selected for a tick.
-    if (nationalFrameToken > lastNationalToken.current) {
-      lastNationalToken.current = nationalFrameToken;
+    // Default reset always wins — even if a provider is still selected for a tick.
+    if (defaultFrameToken > lastDefaultToken.current) {
+      lastDefaultToken.current = defaultFrameToken;
       lastFocusToken.current = focusBoundsToken;
-      nationalLockToken.current = nationalFrameToken;
-      setContinentalUsView(map, 0.85);
+      defaultLockToken.current = defaultFrameToken;
+      setGreaterSacramentoView(map, 0.85);
       return;
     }
 
@@ -295,7 +297,7 @@ function FitVisibleServices({ services }: { services: ImmigrationService[] }) {
 
     if (focusBounds && focusBoundsToken > lastFocusToken.current) {
       lastFocusToken.current = focusBoundsToken;
-      nationalLockToken.current = 0;
+      defaultLockToken.current = 0;
       flyToCorners(map, focusBounds, 1.2);
       return;
     }
@@ -315,11 +317,11 @@ function FitVisibleServices({ services }: { services: ImmigrationService[] }) {
       return;
     }
 
-    // After Reset all, ignore service-list refits that would yank the camera
+    // After Reset all, ignore service-list refits that would move the camera
     // back to provider bounds (or race an in-flight fitBounds animation).
     if (
-      nationalLockToken.current > 0 &&
-      nationalLockToken.current === nationalFrameToken &&
+      defaultLockToken.current > 0 &&
+      defaultLockToken.current === defaultFrameToken &&
       states.length === ALL_STATES.length
     ) {
       return;
@@ -330,7 +332,7 @@ function FitVisibleServices({ services }: { services: ImmigrationService[] }) {
     map,
     services,
     selectedServiceId,
-    nationalFrameToken,
+    defaultFrameToken,
     focusBounds,
     focusBoundsToken,
     states,
@@ -835,8 +837,12 @@ export function ImmimapMapClient({
     <div className="absolute inset-0 h-full w-full overflow-hidden" role="application" aria-label={ariaLabel}>
       <MarkerRegistryContext.Provider value={registryApi}>
         <MapContainer
-          center={US_CENTER}
-          zoom={US_ZOOM}
+          center={GREATER_SACRAMENTO_CENTER}
+          zoom={GREATER_SACRAMENTO_ZOOM}
+          minZoom={8}
+          maxZoom={18}
+          maxBounds={GREATER_SACRAMENTO_BOUNDS}
+          maxBoundsViscosity={0.75}
           className="immimap-leaflet z-0 h-full w-full overflow-hidden bg-transparent"
           scrollWheelZoom={false}
           touchZoom
