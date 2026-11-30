@@ -19,7 +19,7 @@ export async function sendIngestionAlert(message: string): Promise<void> {
     body: JSON.stringify({
       from: fromEmail,
       to: [alertEmail],
-      subject: "ImmiMap data ingestion circuit breaker triggered",
+      subject: "SacCompass data ingestion circuit breaker triggered",
       text: message,
     }),
   });
@@ -40,7 +40,7 @@ export async function maybeTriggerCircuitBreakerAlert(
 
   await sendIngestionAlert(
     [
-      "The ImmiMap official data ingestion job has failed 3 or more times in a row.",
+      "The SacCompass official data ingestion job has failed 3 or more times in a row.",
       `Consecutive failures: ${consecutiveFailures}`,
       `Last error: ${lastError}`,
       "Please inspect /admin/sync and Supabase data_ingestion_log.",

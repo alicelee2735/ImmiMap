@@ -586,24 +586,6 @@ export function MapDashboard() {
             ) : null}
           </div>
 
-          <div className="hidden shrink-0 border-t border-slate-100 px-4 py-2.5 sm:px-5 md:block">
-            <p className="text-xs text-slate-400">
-              {t("provenanceTimestamp")}{" "}
-              <time className="tabular-nums text-slate-500">
-                {new Date().toLocaleDateString(
-                  "en-US",
-                  {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  },
-                )}
-              </time>
-              {" · "}
-              {t("provenanceCadence")}
-            </p>
-          </div>
-
           {/* Overlay fills this well so the list header is never left on screen. */}
           <ServiceDetailSheet services={services} />
           </div>

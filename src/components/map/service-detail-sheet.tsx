@@ -299,23 +299,6 @@ export function ServiceDetailSheet({ services }: Props) {
           ) : null}
         </div>
 
-        <div className="border-t border-slate-100 px-4 py-3 sm:px-5">
-          <p className="text-xs text-slate-400">
-            {t("provenanceLabel")}{" "}
-            <time className="tabular-nums">
-              {new Date().toLocaleDateString(
-                "en-US",
-                {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                },
-              )}
-            </time>
-            {" · "}
-            {t("syncCadence")}
-          </p>
-        </div>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 /**
- * Immimap local setup
+ * SacCompass local setup
  *
  * 1. Ensures .env.local exists
  * 2. Runs SQL migrations when DATABASE_URL is set
@@ -206,7 +206,7 @@ async function syncOfficialData() {
 }
 
 async function main() {
-  console.log("ImmiMap setup\n─────────────");
+  console.log("SacCompass setup\n─────────────");
   ensureEnvFile();
   loadEnvFile(envPath);
 

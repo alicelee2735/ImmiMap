@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Public_Sans, Source_Serif_4 } from "next/font/google";
 import { clsx } from "clsx";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -12,13 +12,12 @@ import { SiteFooterGate } from "@/components/layout/site-footer-gate";
 import { SiteHeader } from "@/components/layout/site-header";
 import { routing } from "@/i18n/routing";
 
-const inter = Inter({
+const publicSans = Public_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
 });
 
-// Display serif for the ImmiMap visual identity — formal, document-like
-// register for headlines on Home, About, Know Your Rights, and How We Verify.
 const sourceSerif4 = Source_Serif_4({
   subsets: ["latin"],
   weight: ["600", "700"],
@@ -35,15 +34,31 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({
+  const layoutT = await getTranslations({
     locale,
     namespace: "LocaleLayout",
   });
+  const metadataT = await getTranslations({
+    locale,
+    namespace: "Metadata",
+  });
+  const title = layoutT("title");
+  const description = metadataT("siteDescription");
 
   return {
-    title: t("title"),
-    description:
-      "Find immigration legal and social services across the United States.",
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      siteName: "SacCompass",
+      type: "website",
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description,
+    },
   };
 }
 
@@ -64,12 +79,13 @@ export default async function LocaleLayout({
   // Path for SSR nav active state and map-only chrome decisions.
   const headerStore = await headers();
   const pathname = headerStore.get("x-pathname") ?? "/";
+  const nav = await getTranslations("Nav");
 
   return (
     <html
       className={clsx(
         "min-h-full",
-        inter.variable,
+        publicSans.variable,
         sourceSerif4.variable,
       )}
       lang={locale}
@@ -78,14 +94,23 @@ export default async function LocaleLayout({
       <body
         className={clsx(
           "flex min-h-dvh flex-col bg-background text-foreground antialiased",
-          inter.className,
+          publicSans.className,
         )}
         suppressHydrationWarning
       >
         <NextIntlClientProvider>
           <GoogleAnalytics />
+          <a className="skip-link" href="#main-content">
+            {nav("skipToContent")}
+          </a>
           <SiteHeader pathname={pathname} />
-          <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+          <div
+            id="main-content"
+            tabIndex={-1}
+            className="flex min-h-0 flex-1 flex-col"
+          >
+            {children}
+          </div>
           <SiteFooterGate>
             <SiteFooter />
           </SiteFooterGate>

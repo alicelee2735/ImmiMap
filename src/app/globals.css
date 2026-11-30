@@ -11,12 +11,24 @@
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
 
-  /* ImmiMap visual identity tokens (2026 refresh). Used on Home, About,
-     Know Your Rights, and How We Verify. */
+  --color-paper: var(--paper);
+  --color-band: var(--band);
+  --color-surface: var(--surface);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-river: var(--river);
+  --color-river-dark: var(--river-dark);
+  --color-clay: var(--clay);
+  --color-verified-text: var(--verified-text);
+  --color-verified-bg: var(--verified-bg);
+  --color-caution-text: var(--caution-text);
+  --color-caution-bg: var(--caution-bg);
+
   --color-ink-navy: var(--ink-navy);
   --color-route-blue: var(--route-blue);
   --color-signal-amber: var(--signal-amber);
-  --color-paper: var(--paper);
   --color-charcoal: var(--charcoal);
   --font-serif: var(--font-serif);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -58,45 +70,59 @@
 }
 
 :root {
-  --background: #fafafa;
-  --foreground: #111827;
-  --card: oklch(1 0 0);
-  --card-foreground: #111827;
-  --popover: oklch(1 0 0);
-  --popover-foreground: #111827;
-  --primary: oklch(0.44 0.14 252);
-  --primary-foreground: oklch(0.99 0.01 252);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --header-height: 4rem;
+  --paper: #faf7f2;
+  --band: #f2ede4;
+  --surface: #ffffff;
+  --rule: #ddd5c8;
+  --rule-strong: #8a8174;
+  --ink: #1f2a30;
+  --ink-muted: #55606a;
+  --river: #1f5f5b;
+  --river-dark: #174a47;
+  --clay: #b4552d;
+  --verified-text: #2e6b45;
+  --verified-bg: #e6f0e8;
+  --caution-text: #7a5200;
+  --caution-bg: #fbf0d5;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--river);
+  --primary-foreground: #ffffff;
+  --secondary: var(--band);
+  --secondary-foreground: var(--ink);
+  --muted: var(--band);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--band);
+  --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.02 250);
-  --input: oklch(0.91 0.02 250);
-  --ring: oklch(0.55 0.12 252);
+  --border: var(--rule);
+  --input: var(--rule-strong);
+  --ring: var(--river);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.375rem;
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--river);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--band);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--river);
 
-  /* ImmiMap visual identity — brand tokens. */
-  --ink-navy: #1b2a4a;
-  --route-blue: #3e6fa8;
+  --ink-navy: var(--ink);
+  --route-blue: var(--river);
   --signal-amber: #e8a33d;
-  --paper: #f7f5f0;
-  --charcoal: #2b2b28;
+  --charcoal: var(--ink);
 }
 
 .dark {
@@ -142,6 +168,51 @@
   }
   html {
     @apply font-sans;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--river);
+  outline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  min-height: 44px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: 0.5rem;
+  left: 1rem;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  transform: translateY(-150%);
+  background: var(--surface);
+  padding: 0.5rem 1rem;
+  color: var(--ink);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

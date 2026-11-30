@@ -14,7 +14,7 @@ type WayfindingBoardProps = {
 };
 
 /**
- * Signature hero visual for the ImmiMap identity refresh — a highway/transit
+ * Signature hero visual for the SacCompass identity — a highway/transit
  * "wayfinding board" listing real service categories with live provider
  * counts pulled from the database (see `getServiceCategoryCounts`). Route-line
  * connectors mirror the map's role: helping people find a way to services.
@@ -136,12 +136,12 @@ export function HomeHero({
   return (
     <section className="relative overflow-x-clip bg-paper pb-16 pt-12 sm:pt-16">
       {/*
-        ImmiMap visual identity — homepage (hero, features, how-it-works)
+        SacCompass visual identity — homepage (hero, features, how-it-works)
         plus /about, /know-your-rights, /how-we-verify, /map, and /contact.
       */}
       <div className="py-14 sm:py-20">
         <PageContainer>
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
             <div className="max-w-xl">
               <p className="text-sm font-medium uppercase tracking-widest text-route-blue">
                 {t("heroEyebrow")}

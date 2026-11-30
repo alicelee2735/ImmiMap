@@ -131,7 +131,7 @@ export type ImmigrationService = {
   /** Catchment note shown if user falls outside service region. */
   catchmentNote?: string;
   /**
-   * True only after ImmiMap manual review. Drives the Verified badge on NGOs.
+   * True only after SacCompass manual review. Drives the Verified badge on NGOs.
    * Absent on older JSON catalog rows, which are treated as reviewed.
    */
   verified?: boolean;

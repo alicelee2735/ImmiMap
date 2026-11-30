@@ -22,38 +22,32 @@ export function SiteHeader({ pathname: serverPathname }: Props) {
   const pinned = isMapPathname(pathname);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navItems = [
-    { href: "/", label: t("home") },
     { href: "/map", label: t("map") },
     { href: "/know-your-rights", label: t("knowYourRights") },
+    { href: "/how-we-verify", label: t("howWeVerify") },
     { href: "/about", label: t("about") },
-    { href: "/contact", label: t("contact") },
   ];
 
   return (
     <header
       className={cn(
-        "z-50 shrink-0 border-b border-slate-200/70",
+        "z-50 shrink-0 border-b border-rule bg-surface",
         pinned
-          ? "fixed inset-x-0 top-0 bg-white [transform:translateZ(0)]"
-          : "bg-white/80 backdrop-blur-md",
+          ? "fixed inset-x-0 top-0 [transform:translateZ(0)]"
+          : "",
       )}
     >
-      <PageContainer className="grid h-20 grid-cols-[auto_1fr_auto] items-center gap-x-8">
+      <PageContainer className="grid h-[var(--header-height)] grid-cols-[auto_1fr_auto] items-center gap-x-8">
         <Link
           href="/"
           suppressHydrationWarning
-          className="flex shrink-0 items-baseline gap-3 text-left"
+          className="inline-flex min-h-11 shrink-0 items-center text-left text-lg font-semibold tracking-[-0.01em] text-ink"
         >
-          <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#2563eb]">
-            IM
-          </span>
-          <span className="hidden text-base font-semibold tracking-[-0.01em] text-slate-950 lg:inline">
-            {t("brand")}
-          </span>
+          {t("brand")}
         </Link>
 
         <nav
-          className="hidden items-baseline justify-start gap-x-8 md:flex"
+          className="hidden items-center justify-start gap-x-6 md:flex"
           aria-label={t("mainNav")}
         >
           {navItems.map((item) => {
@@ -66,8 +60,8 @@ export function SiteHeader({ pathname: serverPathname }: Props) {
                 navSurface="desktop"
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "text-sm font-medium leading-none tracking-[-0.01em] text-slate-500 transition-colors duration-150 hover:text-slate-950",
-                  active && "text-[#2563eb]",
+                  "inline-flex min-h-11 items-center text-sm font-medium leading-none tracking-[-0.01em] text-ink-muted underline-offset-4 transition-colors hover:text-ink hover:underline",
+                  active && "text-river",
                 )}
               >
                 {item.label}
@@ -79,7 +73,7 @@ export function SiteHeader({ pathname: serverPathname }: Props) {
         <div className="flex shrink-0 items-center justify-end">
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center text-slate-950 transition-colors duration-150 hover:text-[#2563eb] md:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center text-ink transition-colors hover:text-river-dark md:hidden"
             onClick={() => setMobileMenuOpen(true)}
             aria-label={t("openMenu")}
           >
@@ -91,18 +85,13 @@ export function SiteHeader({ pathname: serverPathname }: Props) {
       <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <SheetContent
           side="right"
-          className="w-full max-w-sm gap-0 bg-[#FAFAFA] px-8 py-10 sm:max-w-sm"
+          className="w-full max-w-sm gap-0 bg-surface px-8 py-10 sm:max-w-sm"
         >
-          <div className="mb-10 flex items-baseline gap-3">
-            <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#2563eb]">
-              IM
-            </span>
-            <span className="font-semibold tracking-[-0.01em] text-slate-950">
-              {t("brand")}
-            </span>
+          <div className="mb-8 text-lg font-semibold tracking-[-0.01em] text-ink">
+            {t("brand")}
           </div>
 
-          <nav className="flex flex-col items-start gap-5" aria-label={t("mainNav")}>
+          <nav className="flex flex-col items-start gap-2" aria-label={t("mainNav")}>
             {navItems.map((item) => {
               const active = isNavItemActive(pathname, item.href);
               return (
@@ -114,8 +103,8 @@ export function SiteHeader({ pathname: serverPathname }: Props) {
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "text-lg font-medium tracking-[-0.01em] text-slate-500 transition-colors duration-150 hover:text-slate-950",
-                    active && "text-[#2563eb]",
+                    "inline-flex min-h-11 items-center text-lg font-medium tracking-[-0.01em] text-ink-muted underline-offset-4 transition-colors hover:text-ink hover:underline",
+                    active && "text-river",
                   )}
                 >
                   {item.label}
