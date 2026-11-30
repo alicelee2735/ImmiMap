@@ -2,6 +2,7 @@
 
 import useSWR from "swr";
 
+import { filterGreaterSacramentoServices } from "@/lib/greater-sacramento";
 import type { ImmigrationService } from "@/types/immimap";
 
 async function jsonFallbackServices(): Promise<ImmigrationService[]> {
@@ -12,62 +13,58 @@ async function jsonFallbackServices(): Promise<ImmigrationService[]> {
 type MapOrganizationsResult = {
   services: ImmigrationService[];
   usingFallback: boolean;
-  error: string | null;
 };
 
 const MAP_ORGANIZATIONS_KEY = "/api/organizations/map";
 
-async function fetchMapOrganizations(
+export async function fetchMapOrganizations(
   url: string,
 ): Promise<MapOrganizationsResult> {
+  let services: ImmigrationService[];
+  let usingFallback = false;
+
   try {
     const response = await fetch(url);
-
-    if (response.status === 503) {
-      return {
-        services: await jsonFallbackServices(),
-        usingFallback: true,
-        error: "Service temporarily unavailable.",
-      };
-    }
-
     if (!response.ok) {
-      const payload = (await response.json()) as { error?: string };
-      throw new Error(payload.error ?? "Failed to load organizations.");
+      throw new Error(`Directory service returned ${response.status}.`);
     }
 
     const payload = (await response.json()) as {
-      services: ImmigrationService[];
+      services?: unknown;
     };
-
-    return {
-      services: payload.services,
-      usingFallback: false,
-      error: null,
-    };
-  } catch (fetchError) {
-    return {
-      services: await jsonFallbackServices(),
-      usingFallback: true,
-      error:
-        fetchError instanceof Error
-          ? fetchError.message
-          : "Service temporarily unavailable.",
-    };
+    if (!Array.isArray(payload.services)) {
+      throw new Error("Directory service returned an invalid response.");
+    }
+    services = payload.services as ImmigrationService[];
+  } catch (serviceError) {
+    try {
+      services = await jsonFallbackServices();
+      usingFallback = true;
+    } catch (catalogError) {
+      throw new Error("Directory data could not be loaded.", {
+        cause: new AggregateError([serviceError, catalogError]),
+      });
+    }
   }
+
+  return {
+    services: filterGreaterSacramentoServices(services),
+    usingFallback,
+  };
 }
 
 export function useOrganizations() {
-  const { data, isLoading } = useSWR(
+  const { data, isLoading, error, mutate } = useSWR(
     MAP_ORGANIZATIONS_KEY,
     fetchMapOrganizations,
-    { revalidateOnFocus: false },
+    { revalidateOnFocus: false, shouldRetryOnError: false },
   );
 
   return {
     services: data?.services ?? [],
-    loading: isLoading,
-    error: data?.error ?? null,
+    loading: isLoading && !error,
+    error: error ?? null,
     usingFallback: data?.usingFallback ?? false,
+    retry: () => mutate(),
   };
 }

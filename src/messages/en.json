@@ -1,53 +1,54 @@
 {
   "LocaleLayout": {
-    "title": "ImmiMap — Immigration legal aid & Know Your Rights"
+    "title": "SacCompass | Immigration & Community Resources in Greater Sacramento"
   },
   "Metadata": {
-    "homeTitle": "ImmiMap | Map of immigration legal & social services",
-    "homeDescription": "Find nonprofits and law firms across the US. Filter by state, service type, and price. Built for transparency and access.",
-    "mapTitle": "Provider map | ImmiMap",
-    "mapDescription": "Explore immigration legal and social service providers on an interactive map.",
-    "processingTitle": "USCIS processing times | ImmiMap",
+    "siteDescription": "Immigration & Community Resources in Greater Sacramento.",
+    "homeTitle": "SacCompass | Immigration & Community Resources in Greater Sacramento",
+    "homeDescription": "Find immigration and community resources with listed offices in Greater Sacramento. Contact each organization to confirm services, eligibility, and availability.",
+    "mapTitle": "Immigration and community resource directory | SacCompass",
+    "mapDescription": "Search immigration and community providers with listed offices in Greater Sacramento. Contact each organization to confirm its service area and availability.",
+    "processingTitle": "USCIS processing times | SacCompass",
     "processingDescription": "Estimated USCIS processing times by form and office — structured for future live data.",
-    "visaBulletinTitle": "Visa Bulletin tracker | ImmiMap",
+    "visaBulletinTitle": "Visa Bulletin tracker | SacCompass",
     "visaBulletinDescription": "Track final action dates for family and employment-based visa categories. Enter your priority date to see your position in the queue.",
-    "joinTitle": "Join the team | ImmiMap",
-    "joinDescription": "We are recruiting volunteer web developers and social media leads to help scale the ImmiMap platform.",
-    "verifyTitle": "How we verify | ImmiMap",
-    "verifyDescription": "Learn how ImmiMap evaluates and labels nonprofit immigration organizations as verified before they appear on the public map.",
-    "knowYourRightsTitle": "Know Your Rights | ImmiMap",
+    "joinTitle": "Join the team | SacCompass",
+    "joinDescription": "Volunteer with SacCompass to support accessible tools and open data for immigration and community resource discovery.",
+    "verifyTitle": "How we verify | SacCompass",
+    "verifyDescription": "Learn how SacCompass reviews nonprofit immigration organizations before applying the Verified label.",
+    "knowYourRightsTitle": "Know Your Rights | SacCompass",
     "knowYourRightsDescription": "Clear, practical guidance on constitutional and immigration rights in the United States. Not legal advice — a starting point for informed action.",
-    "legalTitle": "Legal disclaimer | ImmiMap",
-    "legalDescription": "Important legal notices about ImmiMap: informational use only, no attorney-client relationship, credential verification, and unauthorized practice of law warnings.",
-    "contactTitle": "Contact | ImmiMap",
-    "contactDescription": "Reach ImmiMap for press, partnerships, technical issues, or feedback. Listing errors use the correction form on the About page."
+    "legalTitle": "Legal disclaimer | SacCompass",
+    "legalDescription": "Important legal notices about SacCompass, informational use, credential verification, and unauthorized practice of law.",
+    "contactTitle": "Contact | SacCompass",
+    "contactDescription": "Reach SacCompass for press, partnerships, technical issues, or feedback. Listing errors use the correction form on the About page."
   },
   "Footer": {
-    "shortDisclaimer": "ImmiMap is for informational purposes only and does not provide legal advice. Independently verify credentials before relying on any listed provider.",
+    "shortDisclaimer": "SacCompass is for informational purposes only and does not provide legal advice. Independently verify credentials before relying on any listed provider.",
     "legalLink": "Legal disclaimer",
     "verifyLink": "How we verify",
     "exploreHeading": "Explore",
     "aboutHeading": "About",
-    "copyright": "© ImmiMap. A public directory of immigration legal and social services."
+    "copyright": "© SacCompass. Immigration & Community Resources in Greater Sacramento."
   },
   "Legal": {
     "eyebrow": "Legal",
     "title": "Legal disclaimer",
-    "lead": "Please read this disclaimer carefully before using ImmiMap. By accessing or using this site, you acknowledge that you understand and agree to the terms below.",
+    "lead": "Please read this disclaimer carefully before using SacCompass. By accessing or using this site, you acknowledge that you understand and agree to the terms below.",
     "lastUpdated": "Last updated: August 2026",
-    "contact": "Questions about this disclaimer? Contact us at support@immimap.org.",
+    "contact": "Questions about this disclaimer? Contact the SacCompass team through the Contact page.",
     "sections": {
       "informational": {
         "title": "General informational purposes only",
-        "body": "ImmiMap is a public directory and educational resource. All content on this website — including organization listings, maps, processing-time and visa-bulletin information, Know Your Rights materials, and related materials — is provided for general informational purposes only. Nothing on this site constitutes legal advice, a legal opinion, or a recommendation regarding any particular immigration case, application, or strategy."
+        "body": "SacCompass is a public directory and educational resource. All content on this website — including organization listings, maps, processing-time and visa-bulletin information, Know Your Rights materials, and related materials — is provided for general informational purposes only. Nothing on this site constitutes legal advice, a legal opinion, or a recommendation regarding any particular immigration case, application, or strategy."
       },
       "noRelationship": {
         "title": "No attorney-client relationship",
-        "body": "Use of ImmiMap, including browsing listings, contacting a listed provider through information published here, or reading educational content, does not create an attorney-client, counsel, or any other professional relationship between you and ImmiMap, its operators, contributors, or any organization or individual listed on the site. A professional relationship is formed only when you and a qualified provider expressly agree to one under applicable law and professional rules."
+        "body": "Use of SacCompass, including browsing listings, contacting a listed provider through information published here, or reading educational content, does not create an attorney-client, counsel, or any other professional relationship between you and SacCompass, its operators, contributors, or any organization or individual listed on the site. A professional relationship is formed only when you and a qualified provider expressly agree to one under applicable law and professional rules."
       },
       "verifyCredentials": {
         "title": "Independently verify credentials",
-        "body": "ImmiMap works to list organizations with publicly available or reviewed information, but listings may be incomplete, outdated, or incorrect. Before relying on any representative, you must independently verify their credentials, licensing status, scope of services, fees, languages offered, and availability. Confirm standing with the relevant state bar, the U.S. Department of Justice recognition and accreditation program (where applicable), and the organization itself."
+        "body": "SacCompass works to list organizations with publicly available or reviewed information, but listings may be incomplete, outdated, or incorrect. Before relying on any representative, you must independently verify their credentials, licensing status, scope of services, fees, languages offered, and availability. Confirm standing with the relevant state bar, the U.S. Department of Justice recognition and accreditation program (where applicable), and the organization itself."
       },
       "uplWarning": {
         "title": "Unauthorized practice of law (UPL) warning",
@@ -55,16 +56,16 @@
       },
       "liability": {
         "title": "No warranties; limitation of liability",
-        "body": "ImmiMap is provided \"as is\" without warranties of any kind, express or implied, including accuracy, completeness, merchantability, or fitness for a particular purpose. To the fullest extent permitted by law, ImmiMap and its operators are not liable for any loss, damage, claim, or consequence arising from your use of the site, reliance on any listing or content, or contact with any third-party provider. Decisions about immigration matters should be made with qualified professional assistance tailored to your circumstances."
+        "body": "SacCompass is provided \"as is\" without warranties of any kind, express or implied, including accuracy, completeness, merchantability, or fitness for a particular purpose. To the fullest extent permitted by law, SacCompass and its operators are not liable for any loss, damage, claim, or consequence arising from your use of the site, reliance on any listing or content, or contact with any third-party provider. Decisions about immigration matters should be made with qualified professional assistance tailored to your circumstances."
       }
     }
   },
   "Verify": {
     "eyebrow": "Trust & quality",
     "title": "How we verify organizations",
-    "lead": "The Verified badge marks nonprofit immigration organizations that meet ImmiMap's review standards. We publish these criteria so families and advocates can understand what the label means — and what it does not.",
+    "lead": "The Verified badge marks nonprofit immigration organizations that meet SacCompass review standards. We publish these criteria so families and advocates can understand what the label means — and what it does not.",
     "badgeLabel": "Verified",
-    "badgeTooltip": "This nonprofit provides active immigration legal or social services and has passed ImmiMap's verification review.",
+    "badgeTooltip": "This nonprofit provides active immigration legal or social services and has passed SacCompass verification review.",
     "learnMore": "How we verify",
     "criteria": {
       "title": "Verification criteria",
@@ -87,8 +88,8 @@
           "description": "Listing details are cross-checked against authoritative sources such as IRS nonprofit records, state bar or legal aid directories, and Department of Justice recognition lists where applicable."
         },
         "manualReview": {
-          "title": "Manual ImmiMap review",
-          "description": "Every Verified organization is individually reviewed by the ImmiMap team before the badge is applied. Automated data alone is not sufficient for verification."
+          "title": "Manual SacCompass review",
+          "description": "Every Verified organization is individually reviewed by the SacCompass team before the badge is applied. Automated data alone is not sufficient for verification."
         }
       }
     },
@@ -98,22 +99,24 @@
     },
     "limitations": {
       "title": "What Verified does not mean",
-      "description": "A Verified badge is not a guarantee of case outcome, attorney-client relationship, or availability for new clients. It indicates that ImmiMap has confirmed the organization's nonprofit standing and active immigration services at the time of review. Always contact the organization directly to confirm intake status, eligibility, and fees."
+      "description": "A Verified badge is not a guarantee of case outcome, attorney-client relationship, or availability for new clients. It indicates that SacCompass has confirmed the organization's nonprofit standing and active immigration services at the time of review. Always contact the organization directly to confirm intake status, eligibility, and fees."
     },
     "questions": {
       "title": "Questions about a listing?",
-      "description": "If you believe a Verified badge was applied in error or an organization no longer meets these standards, contact us at support@immimap.org. We review all good-faith reports and update listings when evidence supports a change."
+      "description": "If you believe a Verified badge was applied in error or an organization no longer meets these standards, contact us through the Contact page. We review all good-faith reports and update listings when evidence supports a change."
     }
   },
   "Nav": {
-    "brand": "ImmiMap",
+    "brand": "SacCompass",
     "mainNav": "Primary",
     "home": "Home",
-    "map": "Map",
-    "knowYourRights": "Know Your Rights",
+    "map": "Find help",
+    "knowYourRights": "Know your rights",
+    "howWeVerify": "How we verify",
+    "skipToContent": "Skip to main content",
     "processing": "Processing times",
     "visaBulletin": "Visa Bulletin",
-    "about": "About Us",
+    "about": "About",
     "contact": "Contact",
     "join": "Join Us",
     "joinTeam": "Volunteer / Join the Team",
@@ -124,35 +127,40 @@
   },
   "Map": {
     "loadingMap": "Loading map…",
-    "mapAriaLabel": "Interactive map of immigration service providers in the United States",
-    "emptyStateTitle": "No verified providers found for these filters.",
-    "emptyStateHint": "Try adjusting your search criteria. We are continually expanding our directory.",
+    "mapAriaLabel": "Interactive map of immigration and community providers in Greater Sacramento",
+    "emptyStateTitle": "No providers match these filters.",
+    "emptyStateHint": "Try a different search or adjust the service type, price, or language filters.",
     "offscreenFiltered": "No {filter} providers near this view — {count, plural, one {# found elsewhere} other {# found elsewhere}}",
     "offscreenGeneric": "No providers near this view — {count, plural, one {# found elsewhere} other {# found elsewhere}}",
     "offscreenShowNearest": "Show nearest",
     "loadingResults": "Loading providers…",
-    "serviceUnavailable": "Service temporarily unavailable.",
-    "serviceUnavailableHint": "We couldn't load provider data. Please try again in a few minutes.",
-    "showingCachedData": "Showing cached provider data.",
-    "resultsEyebrow": "Provider Directory",
-    "resultsTitle": "Immigration providers",
+    "serviceUnavailable": "Directory unavailable.",
+    "serviceUnavailableHint": "We couldn't load the directory service or its offline catalog.",
+    "retry": "Try again",
+    "directoryTitle": "Find immigration and community support",
+    "directoryLead": "Search providers with listed offices in Greater Sacramento. Contact each organization to confirm services and availability.",
+    "scopeNote": "Results are scoped by listed office location in Greater Sacramento, not by verified service area.",
+    "viewToggleLabel": "Directory view",
+    "listView": "List",
+    "mapView": "Map",
+    "offlineCatalogLabel": "Offline catalog",
+    "offlineCatalogHint": "Showing a published catalog snapshot because the directory service is unavailable. Details and availability may have changed; contact each provider to confirm.",
+    "resultsEyebrow": "Greater Sacramento",
+    "resultsTitle": "Provider directory",
     "resultsCount": "{count, plural, =0 {No providers} one {# provider} other {# providers}} found",
     "loadMore": "Load more",
-    "liveResults": "Live filters",
     "viewDetails": "View details ➔",
     "filtersPill": "Filters",
     "filtersSheetTitle": "Search & filters",
     "filtersSheetHint": "Search by name, city, or state, then narrow by service type, price, and language.",
     "filtersClearAll": "Clear all",
     "filtersShowResults": "Show results",
-    "sheetDragHint": "Drag to expand or collapse the provider list",
-    "provenanceTimestamp": "Registry synchronized:",
-    "provenanceCadence": "Auto-sync: Daily at 04:00 UTC"
+    "sheetDragHint": "Drag to expand or collapse the provider list"
   },
   "Search": {
     "title": "Search providers",
     "queryLabel": "Search providers",
-    "queryPlaceholder": "Search by organization name, city, or state (e.g., 'California', 'CA', 'Houston')…",
+    "queryPlaceholder": "Search by organization or city (e.g., Sacramento)…",
     "noMatches": "No matching providers found.",
     "statesSection": "States",
     "stateHint": "View all providers in this state",
@@ -260,8 +268,6 @@
     "pricingUnconfirmedHint": "Fee information has not been confirmed for this office.",
     "servicesLabel": "Services offered",
     "eoirRecognitionNote": "DOJ-recognized for general immigration representation",
-    "provenanceLabel": "Registry synchronized:",
-    "syncCadence": "Auto-sync: Daily at 04:00 UTC",
     "intakeOpen": "Accepting new cases",
     "intakeLimited": "Limited availability",
     "intakeLimitedDetail": "Limited availability — contact before submitting",
@@ -320,16 +326,21 @@
     "home": "Back to map"
   },
   "Home": {
-    "heroEyebrow": "Social impact · Open data · Accessibility-first",
-    "heroTitle": "Navigate Immigration Services with Clarity",
-    "heroSubtitle": "A visual directory of NGOs and legal aid across the US. Designed for accessibility, powered by open data.",
-    "heroBody": "ImmiMap helps families, advocates, and community organizations find credible immigration support faster — without the noise of scattered directories or outdated contact lists.",
-    "exploreMap": "Explore the Map ➔",
-    "heroSearchPlaceholder": "Search by city, state, or organization…",
+    "heroEyebrow": "Immigration & Community Resources in Greater Sacramento",
+    "heroTitle": "Find immigration and community support in Greater Sacramento.",
+    "heroSubtitle": "Search providers with listed offices in Sacramento and nearby cities.",
+    "heroBody": "A listed office location does not confirm a provider's service area, eligibility, or current availability.",
+    "heroSearchLabel": "Search local providers",
+    "heroSearchPlaceholder": "Organization name or city",
     "heroSearchButton": "Search directory",
+    "quickDiscoveryHeading": "Browse common services",
+    "verificationEyebrow": "Trust & transparency",
+    "verificationTitle": "Understand the Verified label",
+    "verificationBody": "The badge marks nonprofit providers reviewed against published criteria. It is not a guarantee of eligibility, case outcomes, or current availability.",
+    "verificationLink": "How we verify",
     "featuresEyebrow": "What we offer",
     "featuresTitle": "Built for families and advocates",
-    "featuresLead": "ImmiMap is a public directory — practical and grounded in verified nonprofit listings rather than paywalled search products.",
+    "featuresLead": "SacCompass is an immigration-focused resource finder for Greater Sacramento, built to make provider listings easier to explore.",
     "search": {
       "allStates": "All states",
       "allServices": "All service types",
@@ -348,7 +359,7 @@
       "steps": {
         "location": {
           "title": "Find your area",
-          "description": "Open the map and search by city, state, or zip to see organizations that can realistically serve you."
+          "description": "Review each listing's location and services, then contact the provider to confirm whether they can help."
         },
         "compare": {
           "title": "Compare services",
@@ -371,10 +382,10 @@
       }
     },
     "wayfinding": {
-      "eyebrow": "Live Service Directory",
+      "eyebrow": "Provider Directory",
       "count": "{count, plural, one {# provider} other {# providers}}",
       "cta": "View full map",
-      "footer": "Live counts from the ImmiMap directory."
+      "footer": "Provider counts shown from the current directory."
     },
     "join": {
       "eyebrow": "Join the network",
@@ -386,7 +397,7 @@
     "eyebrow": "Rights & dignity",
     "title": "Know Your Rights",
     "lead": "Everyone in the United States has constitutional rights — regardless of immigration status. This page is a plain-language starting point, not a substitute for legal advice.",
-    "disclaimer": "ImmiMap is not a law firm and does not provide legal advice. Situations vary. Contact a qualified attorney or accredited representative for guidance specific to your case.",
+    "disclaimer": "SacCompass is not a law firm and does not provide legal advice. Situations vary. Contact a qualified attorney or accredited representative for guidance specific to your case.",
     "sections": {
       "remainSilent": {
         "title": "You have the right to remain silent",
@@ -435,20 +446,20 @@
     },
     "resourceExternal": "Opens in a new tab",
     "ctaTitle": "Need help finding legal aid?",
-    "ctaDescription": "Explore verified nonprofits and legal aid providers near you on the ImmiMap directory.",
+    "ctaDescription": "Explore provider listings through the SacCompass directory and confirm directly whether a provider can help.",
     "ctaButton": "Explore the Map ➔"
   },
   "About": {
-    "eyebrow": "About ImmiMap",
+    "eyebrow": "About SacCompass",
     "title": "Reliable immigration support should be easier to find.",
-    "lead": "ImmiMap is a public-interest directory providing accessible immigration legal aid, verified nonprofit support, and essential 'Know Your Rights' resources.",
+    "lead": "SacCompass is an immigration-focused resource finder for Greater Sacramento, connecting people with provider listings, community resources, and essential Know Your Rights information.",
     "mission": {
       "title": "Our Mission",
       "description": "We help immigrants, families, and advocates locate trustworthy services with less guesswork. The goal is simple: make the first step toward qualified help clearer, faster, and more accessible."
     },
     "story": {
       "title": "Our Story",
-      "description": "The project began as a response to scattered provider lists, outdated contact details, and confusing public data. ImmiMap brings these signals into one focused interface built for real community use."
+      "description": "The project began as a response to scattered provider lists, outdated contact details, and confusing public data. SacCompass brings these resources into one focused interface built for Greater Sacramento."
     },
     "transparency": {
       "title": "Data Transparency",
@@ -466,7 +477,7 @@
       }
     },
     "volunteer": {
-      "title": "Volunteer with ImmiMap",
+      "title": "Volunteer with SacCompass",
       "description": "We're looking for volunteers to help with frontend development and outreach/content. If you can contribute to the product or help more people find it, we'd like to hear from you.",
       "openForm": "Apply to volunteer"
     }
@@ -474,8 +485,8 @@
   "Contact": {
     "eyebrow": "Contact",
     "title": "Get in touch",
-    "lead": "For press, partnerships, technical issues, or feedback, email the ImmiMap team.",
-    "emailCta": "Email support@immimap.org",
+    "lead": "For press, partnerships, technical issues, or feedback, email the SacCompass team.",
+    "emailCta": "Email the SacCompass team",
     "listingCorrection": {
       "prompt": "Reporting an error in a listing?",
       "link": "Use the correction form on the About page"
@@ -483,7 +494,7 @@
   },
   "Join": {
     "openPositionsEyebrow": "Open positions",
-    "pageTitle": "Join the ImmiMap Team",
+    "pageTitle": "Join the SacCompass Team",
     "pageLead": "We are currently recruiting for two core volunteer positions to help scale our platform. Review the roles below and submit your application.",
     "roles": {
       "webDevelopment": {

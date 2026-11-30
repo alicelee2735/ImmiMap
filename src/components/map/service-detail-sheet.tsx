@@ -183,7 +183,7 @@ export function ServiceDetailSheet({ services }: Props) {
               rel="noopener noreferrer"
               className={buttonVariants({
                 size: "lg",
-                className: "h-10 rounded-full px-4",
+                className: "h-10 rounded-sm px-4",
               })}
             >
               <ExternalLink className="h-4 w-4" aria-hidden />
@@ -217,7 +217,7 @@ export function ServiceDetailSheet({ services }: Props) {
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="space-y-3 px-4 py-5 text-left sm:px-5">
           <div className="flex items-start justify-between gap-3">
-            <h2 className="pr-8 text-2xl font-semibold leading-tight tracking-tight text-gray-950">
+            <h2 className="pr-8 font-sans text-2xl font-semibold leading-tight tracking-tight text-ink">
               {service.name}
             </h2>
             {service.pricing ? <PricingBadge pricing={service.pricing} /> : null}
@@ -299,23 +299,6 @@ export function ServiceDetailSheet({ services }: Props) {
           ) : null}
         </div>
 
-        <div className="border-t border-slate-100 px-4 py-3 sm:px-5">
-          <p className="text-xs text-slate-400">
-            {t("provenanceLabel")}{" "}
-            <time className="tabular-nums">
-              {new Date().toLocaleDateString(
-                "en-US",
-                {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                },
-              )}
-            </time>
-            {" · "}
-            {t("syncCadence")}
-          </p>
-        </div>
       </div>
     </div>
   );

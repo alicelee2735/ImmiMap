@@ -57,7 +57,7 @@ export type OrganizationWithServices = Organization & {
    */
   languages_evidence?: LanguageEvidence[] | null;
   catchment_note?: string;
-  /** True after ImmiMap manual review. Drives the Verified badge for NGOs. */
+  /** True after SacCompass manual review. Drives the Verified badge for NGOs. */
   verified?: boolean;
 };
 

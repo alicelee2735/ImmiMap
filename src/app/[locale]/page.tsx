@@ -2,7 +2,20 @@ import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
 
 import { HomeHero } from "@/components/home/home-hero";
-import { getServiceCategoryCounts } from "@/lib/services-data";
+import { getCatalogServices } from "@/lib/catalog-data";
+import { filterGreaterSacramentoServices } from "@/lib/greater-sacramento";
+import type { ServiceOffering } from "@/types/immimap";
+
+const DISCOVERY_ORDER: ServiceOffering[] = [
+  "Citizenship",
+  "Family",
+  "Asylum",
+  "DACA",
+  "Employment",
+  "Humanitarian Relief",
+  "Removal Defense",
+  "TPS",
+];
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -21,11 +34,18 @@ export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const categoryCounts = await getServiceCategoryCounts();
+  const availableCategories = new Set(
+    filterGreaterSacramentoServices(getCatalogServices()).flatMap(
+      (service) => service.services_offered,
+    ),
+  );
+  const categories = DISCOVERY_ORDER.filter((category) =>
+    availableCategories.has(category),
+  ).slice(0, 5);
 
   return (
     <main className="flex flex-1 flex-col bg-background">
-      <HomeHero categoryCounts={categoryCounts} />
+      <HomeHero categories={categories} />
     </main>
   );
 }

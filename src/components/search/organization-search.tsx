@@ -45,6 +45,8 @@ type Props = {
   onClear?: () => void;
   /** Floating glass overlay inside the map canvas (default: full-width bar). */
   variant?: "bar" | "floating" | "plain";
+  hideFilters?: boolean;
+  hideFiltersOnMobile?: boolean;
   menuSide?: "top" | "bottom";
   hideReset?: boolean;
   /**
@@ -109,6 +111,8 @@ export function OrganizationSearch({
   onSelectState,
   onClear,
   variant = "bar",
+  hideFilters = false,
+  hideFiltersOnMobile = false,
   panelRef,
   menuSide = "bottom",
   hideReset = false,
@@ -124,9 +128,16 @@ export function OrganizationSearch({
   const trimmedQuery = values.query.trim();
   const hasQuery = trimmedQuery.length > 0;
 
+  const availableStates = useMemo(
+    () => new Set(suggestions.map((service) => service.state)),
+    [suggestions],
+  );
   const stateSuggestions = useMemo(
-    () => collectStateSuggestions(trimmedQuery, MAX_STATE_SUGGESTIONS),
-    [trimmedQuery],
+    () =>
+      collectStateSuggestions(trimmedQuery, MAX_STATE_SUGGESTIONS).filter(
+        (state) => availableStates.has(state.code),
+      ),
+    [availableStates, trimmedQuery],
   );
 
   const locationSuggestions = useMemo(
@@ -178,6 +189,8 @@ export function OrganizationSearch({
     <ProviderSearchCard
       labelNamespace="filters"
       hideStateFilter
+      hideFilters={hideFilters}
+      hideFiltersOnMobile={hideFiltersOnMobile}
       compact={isFloating}
       menuSide={menuSide}
       hideReset={hideReset}
@@ -186,7 +199,7 @@ export function OrganizationSearch({
       )}
       onResetSearch={() => {
         // Only clear the search field here. Filter bar calls `resetFilters()` and
-        // `requestNationalFrame()`, which own filter + viewport reset — avoid an
+        // `requestDefaultFrame()`, which own filter + viewport reset — avoid an
         // intermediate clearFocusBounds()/fitBounds race that leaves the camera zoomed in.
         onChange(DEFAULT_SEARCH_VALUES);
       }}

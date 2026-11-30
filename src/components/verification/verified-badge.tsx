@@ -14,7 +14,7 @@ const SIDE_OFFSET = 8;
 
 type Props = {
   type: ImmigrationService["type"];
-  /** Manual ImmiMap review. Law firms are never eligible. */
+  /** Manual SacCompass review. Law firms are never eligible. */
   verified?: boolean;
   className?: string;
 };

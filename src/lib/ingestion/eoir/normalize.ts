@@ -232,7 +232,7 @@ export function toOrganizationRow(
     org_type: "NGO",
     pricing: EOIR_DEFAULT_PRICING,
     intake_status: "OPEN",
-    // The Verified badge requires manual ImmiMap review; EOIR is not that.
+    // The Verified badge requires manual SacCompass review; EOIR is not that.
     verified: false,
     // English is a safe baseline inference (see EOIR_ASSUMED_LANGUAGES doc),
     // but it is not a confirmed answer from the office.
