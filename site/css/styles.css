@@ -1,0 +1,484 @@
+/* These are the site's only color values. */
+:root {
+  --paper: #FAF7F2;
+  --band: #F2EDE4;
+  --surface: #FFFFFF;
+  --rule: #DDD5C8;
+  --rule-strong: #8A8174;
+  --ink: #1F2A30;
+  --ink-muted: #55606A;
+  --river: #1F5F5B;
+  --river-dark: #174A47;
+  --clay: #B4552D;
+  --caution-text: #7A5200;
+  --caution-bg: #FBF0D5;
+  --verified-text: #2E6B45;
+  --verified-bg: #E6F0E8;
+}
+
+/* Local fonts load when their files are added; system fonts remain the fallback. */
+@font-face {
+  font-family: "Public Sans";
+  src: url("../fonts/PublicSans.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/SourceSerif4.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Shared type and page defaults keep the content readable on every screen. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+p {
+  max-width: 68ch;
+  margin: 0 0 16px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 16px;
+}
+
+h1,
+h2 {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h3 {
+  margin-bottom: 4px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+a {
+  color: var(--river);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--river);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.section {
+  padding-block: 64px;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+/* The skip link appears when keyboard users move focus to it. */
+.skip-link {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  left: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* The development notice warns that unreviewed provider data is visible. */
+.development-notice {
+  padding: 12px 24px;
+  background: var(--caution-bg);
+  color: var(--caution-text);
+  text-align: center;
+}
+
+.development-notice[hidden] {
+  display: none;
+}
+
+/* Shared header styles provide a fixed-height desktop header and simple links. */
+#site-header {
+  min-height: 64px;
+}
+
+.site-header {
+  min-height: 64px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.header-inner {
+  display: flex;
+  min-height: 63px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wordmark {
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav ul,
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a,
+.footer-links a {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.site-nav a[aria-current="page"] {
+  border-bottom: 2px solid var(--river);
+  text-decoration: none;
+}
+
+.menu-button {
+  display: none;
+  min-height: 44px;
+  padding: 8px 0 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Main buttons and form controls use generous touch targets and visible labels. */
+.search-form {
+  margin-top: 24px;
+}
+
+.search-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.search-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.search-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button-primary {
+  background: var(--river);
+  color: var(--surface);
+}
+
+.button-primary:hover {
+  background: var(--river-dark);
+}
+
+.button-secondary {
+  border: 1px solid var(--ink);
+  background: none;
+  color: var(--ink);
+}
+
+/* The hero balances the search entry point with plain-language guidance. */
+.hero {
+  padding-top: 64px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: 40px;
+}
+
+.hero-copy h1 {
+  max-width: 12ch;
+}
+
+.lead {
+  margin-bottom: 0;
+  font-size: 1.125rem;
+}
+
+.start-links {
+  margin-top: 16px;
+}
+
+.scope-note {
+  margin-top: 16px;
+}
+
+.advice-panel {
+  padding: 24px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.advice-panel h2 {
+  margin-bottom: 20px;
+}
+
+.advice-entry {
+  margin-bottom: 16px;
+}
+
+.advice-entry p {
+  margin-bottom: 0;
+}
+
+.caution-note {
+  margin: 8px 0 0;
+  padding: 12px;
+  background: var(--caution-bg);
+  color: var(--caution-text);
+}
+
+/* The alternate band separates service browsing from the hero. */
+.browse-section,
+.site-footer {
+  border-top: 1px solid var(--rule);
+  background: var(--band);
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-list li {
+  min-height: 52px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.service-list a {
+  font-weight: 500;
+}
+
+.listing-method {
+  padding-top: 64px;
+}
+
+/* Footer layout keeps the legal disclaimer easy to find. */
+#site-footer {
+  min-height: 120px;
+}
+
+.site-footer {
+  padding-block: 24px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-disclaimer {
+  margin-bottom: 0;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.footer-links {
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+/* Narrow layouts stack the hero and show a keyboard-operable menu button. */
+@media (max-width: 1023px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-copy h1 {
+    max-width: 18ch;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-inner {
+    position: relative;
+    flex-wrap: wrap;
+    padding-block: 0;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .site-nav {
+    display: none;
+    width: 100%;
+    padding-bottom: 8px;
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .site-nav ul {
+    display: block;
+  }
+
+  .site-nav li {
+    min-height: 44px;
+  }
+
+  .site-nav a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    width: fit-content;
+  }
+
+  .site-nav a[aria-current="page"] {
+    border-bottom-width: 2px;
+  }
+
+  .hero {
+    padding-top: 40px;
+  }
+
+  .section {
+    padding-block: 40px;
+  }
+
+  .service-list {
+    grid-template-columns: 1fr;
+  }
+
+  .listing-method {
+    padding-top: 40px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 639px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .development-notice {
+    padding-inline: 16px;
+  }
+
+  .search-controls {
+    flex-direction: column;
+  }
+
+  .search-controls .button {
+    width: 100%;
+  }
+
+  .advice-panel {
+    padding: 20px;
+  }
+}
+
+/* Reduced-motion preferences are respected if scrolling behavior changes later. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
