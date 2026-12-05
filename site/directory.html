@@ -4,20 +4,88 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Find immigration legal help and citizenship services in Sacramento.">
-    <title>Provider directory | SacCompass</title>
+    <title>Find help | SacCompass</title>
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
     <link rel="stylesheet" href="css/styles.css">
     <script defer src="js/config.js"></script>
     <script defer src="js/site.js"></script>
+    <script defer src="js/labels.js"></script>
+    <script defer src="js/directory-model.js"></script>
+    <script defer src="vendor/leaflet/leaflet.js"></script>
+    <script defer src="js/map.js"></script>
+    <script defer src="js/directory.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div id="development-notice" class="development-notice" hidden></div>
     <header id="site-header"></header>
 
-    <main id="main-content" class="section">
+    <main id="main-content" class="directory-page">
       <div class="container">
-        <h1>Provider directory</h1>
-        <p>The directory is built in the next stage.</p>
+        <h1>Find immigration help</h1>
+        <p class="muted">A listed office location does not confirm a provider's service area, eligibility, or current availability.</p>
+        <p class="muted">Listings are currently offices in the city of Sacramento and nearby communities.</p>
+
+        <div class="directory-layout">
+          <div class="filter-column">
+            <button class="button button-secondary filters-toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">Filters</button>
+            <aside class="filter-panel" id="filter-panel" aria-label="Provider filters">
+              <form id="directory-filters">
+                <div class="filter-search">
+                  <label for="directory-search">Search by name, city, service or language</label>
+                  <input id="directory-search" name="q" type="search" autocomplete="off">
+                </div>
+                <fieldset class="filter-group" id="service-filters">
+                  <legend>Type of help</legend>
+                  <div class="filter-options"></div>
+                </fieldset>
+                <fieldset class="filter-group" id="cost-filters">
+                  <legend>Cost</legend>
+                  <div class="filter-options"></div>
+                </fieldset>
+                <fieldset class="filter-group" id="language-filters">
+                  <legend>Language</legend>
+                  <div class="filter-options"></div>
+                  <button class="text-button language-toggle" id="language-toggle" type="button" aria-expanded="false" hidden></button>
+                </fieldset>
+                <fieldset class="filter-group" id="type-filters">
+                  <legend>Type of provider</legend>
+                  <div class="filter-options"></div>
+                </fieldset>
+                <button class="button button-secondary filters-done" id="filters-done" type="button">Done</button>
+              </form>
+            </aside>
+          </div>
+
+          <section class="directory-results" id="results-area" aria-label="Provider results">
+            <div class="results-toolbar">
+              <div>
+                <h2 id="results-heading" class="results-heading" tabindex="-1">Provider results</h2>
+                <p id="results-status" class="results-status" role="status" aria-live="polite">Loading providers…</p>
+              </div>
+              <p class="results-order small muted">Listed A to Z. Order does not rank providers.</p>
+            </div>
+            <nav class="view-toggle" aria-label="Results view">
+              <a href="directory.html" data-view="list" aria-current="page">List</a>
+              <a href="directory.html?view=map" data-view="map">Map</a>
+            </nav>
+            <div class="map-panel" id="map-panel" hidden>
+              <p class="map-note small muted">The list below has the same information as the map.</p>
+              <div id="provider-map" class="provider-map" role="region" aria-label="Map of provider offices"></div>
+              <p id="map-fallback" class="map-fallback" hidden>The map could not be loaded. Use the list below.</p>
+              <button id="reset-map-view" class="text-button map-reset" type="button" hidden>Reset map view</button>
+            </div>
+            <div id="active-filters" class="active-filters" hidden></div>
+            <p id="results-error" class="results-message" hidden>We couldn't load the provider list. Please refresh the page.</p>
+            <div id="empty-state" class="results-message" hidden>
+              <p>No providers match these filters.</p>
+              <button class="text-button clear-filters" type="button">Clear all</button>
+              <p class="small muted">Try removing a filter or searching by city.</p>
+            </div>
+            <ul id="provider-results" class="provider-list" hidden></ul>
+            <nav id="pagination" class="pagination" aria-label="Pagination" hidden></nav>
+          </section>
+        </div>
       </div>
     </main>
 

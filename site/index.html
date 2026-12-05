@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/styles.css">
     <script defer src="js/config.js"></script>
     <script defer src="js/site.js"></script>
+    <script defer src="js/labels.js"></script>
     <script defer src="js/home.js"></script>
   </head>
   <body>
@@ -32,10 +33,10 @@
 
             <p class="start-links"><span>Or start with:</span>
               <a href="directory.html?service=Citizenship">Citizenship</a> ·
-              <a href="directory.html?service=Asylum">Asylum</a> ·
+              <a href="directory.html?service=Asylum">Asylum and refugees</a> ·
               <a href="directory.html?service=DACA">DACA</a> ·
-              <a href="directory.html?service=Family">Family-based immigration</a> ·
-              <a href="directory.html?service=Removal%20Defense">Removal defense</a>
+              <a href="directory.html?service=Family">Family and green cards</a> ·
+              <a href="directory.html?service=Removal%20Defense">Deportation defense</a>
             </p>
             <p class="small muted scope-note">Listings are currently offices in the city of Sacramento and nearby communities. We are adding more of Greater Sacramento as we confirm them.</p>
           </div>
@@ -63,12 +64,30 @@
         <div class="container">
           <h2 id="browse-heading">Browse by type of help</h2>
           <ul id="service-list" class="service-list">
-            <li><a href="directory.html?service=Citizenship">Citizenship</a></li>
-            <li><a href="directory.html?service=Asylum">Asylum</a></li>
-            <li><a href="directory.html?service=DACA">DACA</a></li>
-            <li><a href="directory.html?service=Family">Family-based immigration</a></li>
-            <li><a href="directory.html?service=Removal%20Defense">Removal defense</a></li>
-            <li><a href="directory.html?service=Humanitarian%20Relief">Humanitarian relief</a></li>
+            <li data-service="Citizenship">
+              <a href="directory.html?service=Citizenship">Citizenship</a>
+              <span class="service-description small muted">Becoming a U.S. citizen</span>
+            </li>
+            <li data-service="Family">
+              <a href="directory.html?service=Family">Family and green cards</a>
+              <span class="service-description small muted">Getting permanent residence through a family member</span>
+            </li>
+            <li data-service="Asylum">
+              <a href="directory.html?service=Asylum">Asylum and refugees</a>
+              <span class="service-description small muted">Protection if you are fleeing persecution</span>
+            </li>
+            <li data-service="DACA">
+              <a href="directory.html?service=DACA">DACA</a>
+              <span class="service-description small muted">First-time and renewal applications</span>
+            </li>
+            <li data-service="Removal Defense">
+              <a href="directory.html?service=Removal%20Defense">Deportation defense</a>
+              <span class="service-description small muted">Help if you are in deportation proceedings or detained</span>
+            </li>
+            <li data-service="Humanitarian Relief">
+              <a href="directory.html?service=Humanitarian%20Relief">Humanitarian relief</a>
+              <span class="service-description small muted">Other legal protections, such as for some crime victims</span>
+            </li>
           </ul>
         </div>
       </section>
