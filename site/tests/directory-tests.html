@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Directory model tests | SacCompass</title>
+    <script defer src="../js/labels.js"></script>
+    <script defer src="../js/directory-model.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Print each check so the test page can be run in any browser.
+        const output = document.getElementById("test-results");
+        const knownLanguages = ["Arabic", "English", "French", "Mandarin", "Spanish", "Vietnamese"];
+        const sampleProviders = [
+          {
+            id: "alpha",
+            name: "Alpha Legal",
+            city: "Sacramento",
+            state: "CA",
+            county: "Sacramento",
+            services: ["Citizenship", "Family", "Employment"],
+            importedType: "NGO",
+            providerType: null,
+            reviewed: true,
+            lastVerified: "2026-03-03",
+            cost: "free",
+            languages: ["English", "Spanish"],
+            reviewNote: null
+          },
+          {
+            id: "bravo",
+            name: "Bravo Law",
+            city: "Davis",
+            state: "CA",
+            county: "Yolo",
+            services: ["Removal Defense"],
+            importedType: "Law Firm",
+            providerType: "licensed_attorney",
+            reviewed: false,
+            lastVerified: null,
+            cost: "low_cost",
+            languages: ["English", "Spanish", "Arabic", "Mandarin", "Vietnamese"],
+            reviewNote: "Example review note"
+          },
+          {
+            id: "charlie",
+            name: "Charlie Center",
+            city: "Sacramento",
+            state: "CA",
+            county: "Sacramento",
+            services: ["Asylum", "Humanitarian Relief"],
+            importedType: "NGO",
+            providerType: "community",
+            reviewed: true,
+            lastVerified: null,
+            cost: "paid",
+            languages: ["Spanish", "French"],
+            reviewNote: null
+          },
+          {
+            id: "delta",
+            name: "Delta Help",
+            city: "Oakland",
+            state: "CA",
+            services: ["Citizenship"],
+            importedType: "Law Firm",
+            providerType: "doj_recognized_org",
+            reviewed: false,
+            lastVerified: null,
+            cost: null,
+            languages: [],
+            reviewNote: null
+          }
+        ];
+        let passed = 0;
+        let failed = 0;
+
+        function assert(name, condition) {
+          const line = document.createElement("li");
+          line.textContent = (condition ? "PASS: " : "FAIL: ") + name;
+          line.className = condition ? "pass" : "fail";
+          output.appendChild(line);
+          if (condition) {
+            passed += 1;
+          } else {
+            failed += 1;
+          }
+        }
+
+        const model = window.SacDirectory;
+        const visible = model.visibleProviders(sampleProviders, { SHOW_UNREVIEWED: true });
+        const facets = model.facetCounts(visible);
+        const allSorted = model.filterProviders(visible, { q: "", service: [], cost: [], lang: [], type: [] });
+        const alphaRow = model.rowModel(sampleProviders[0]);
+        const bravoRow = model.rowModel(sampleProviders[1]);
+        const charlieRow = model.rowModel(sampleProviders[2]);
+        const deltaRow = model.rowModel(sampleProviders[3]);
+
+        assert("OR within a service group", model.filterProviders(visible, {
+          q: "", service: ["Citizenship", "Removal Defense"], cost: [], lang: [], type: []
+        }).length === 3);
+        assert("AND across service and cost groups", model.filterProviders(visible, {
+          q: "", service: ["Citizenship"], cost: ["free"], lang: [], type: []
+        }).map(function (provider) { return provider.id; }).join() === "alpha");
+        assert("q matches a provider name", model.filterProviders(visible, {
+          q: "bravo law", service: [], cost: [], lang: [], type: []
+        }).length === 1);
+        assert("q matches a city", model.filterProviders(visible, {
+          q: "sacramento", service: [], cost: [], lang: [], type: []
+        }).length === 2);
+        assert("q matches a language", model.filterProviders(visible, {
+          q: "french", service: [], cost: [], lang: [], type: []
+        }).map(function (provider) { return provider.id; }).join() === "charlie");
+        assert("q matches a service display name", model.filterProviders(visible, {
+          q: "deportation", service: [], cost: [], lang: [], type: []
+        }).map(function (provider) { return provider.id; }).join() === "bravo");
+        assert("Employment is omitted from shown service labels", alphaRow.servicesLine.indexOf("Employment") === -1);
+        assert("Employment is not a filterable service", model.filterProviders(visible, {
+          q: "", service: ["Employment"], cost: [], lang: [], type: []
+        }).length === visible.length);
+        assert("Employment is omitted from service facet counts", !Object.prototype.hasOwnProperty.call(facets.service, "Employment"));
+        assert("zero-count service choices are omitted by the filter list", Object.keys(SERVICE_LABELS)
+          .filter(function (tag) { return facets.service[tag] > 0; })
+          .indexOf("DACA") === -1);
+        assert("results sort A to Z", allSorted.map(function (provider) { return provider.name; }).join("|") ===
+          "Alpha Legal|Bravo Law|Charlie Center|Delta Help");
+
+        const roundTripFilters = {
+          q: "  SAC  ",
+          service: ["Family", "Removal Defense"],
+          cost: ["free", "paid"],
+          lang: ["English", "Spanish"],
+          type: ["NGO"],
+          county: ["Yolo"]
+        };
+        const roundTrip = model.readFilters(model.writeFilters(roundTripFilters), knownLanguages);
+        assert("readFilters and writeFilters round trip repeated values", JSON.stringify(roundTrip) ===
+          JSON.stringify({ q: "SAC", service: ["Family", "Removal Defense"], cost: ["free", "paid"], lang: ["English", "Spanish"], type: ["NGO"], county: ["Yolo"] }));
+        assert("writeFilters uses the shared URL encoding for service tags",
+          model.writeFilters({ q: "", service: ["Removal Defense"], cost: [], lang: [], type: [] }) === "service=Removal%20Defense");
+        const unknownValues = model.readFilters("?service=Employment&service=Citizenship&cost=urgent&type=Agency&lang=Klingon&county=Alameda&unknown=x", knownLanguages);
+        assert("unknown URL values are ignored", JSON.stringify(unknownValues) ===
+          JSON.stringify({ q: "", service: ["Citizenship"], cost: [], lang: [], type: [], county: [] }));
+
+        assert("facet counts include all visible providers by service", facets.service.Citizenship === 2 && facets.service.Family === 1);
+        assert("facet counts include all visible providers by cost", facets.cost.free === 1 && facets.cost.low_cost === 1 && facets.cost.paid === 1);
+        assert("facet counts include language and provider type totals", facets.language.Spanish === 3 && facets.type.NGO === 2 && facets.type["Law Firm"] === 2);
+        assert("county filter keeps only providers in the chosen county", model.filterProviders(visible, {
+          q: "", service: [], cost: [], lang: [], type: [], county: ["Yolo"]
+        }).map(function (provider) { return provider.id; }).join("|") === "bravo");
+        assert("q matches a county name", model.filterProviders(visible, {
+          q: "yolo county", service: [], cost: [], lang: [], type: []
+        }).length === 1);
+        assert("facet counts include county totals", facets.county.Sacramento === 2 && facets.county.Yolo === 1 && facets.county.Placer === 0);
+        assert("provider without a county is excluded when a county is chosen", model.filterProviders(visible, {
+          q: "", service: [], cost: [], lang: [], type: [], county: ["Sacramento"]
+        }).every(function (provider) { return provider.county === "Sacramento"; }));
+        assert("development visibility includes all providers", visible.length === 4);
+        assert("public visibility keeps reviewed providers only", model.visibleProviders(sampleProviders, { SHOW_UNREVIEWED: false }).length === 2);
+
+        assert("full row model includes link, location, tags, cost, languages, and date",
+          alphaRow.href === "provider.html?id=alpha" &&
+          alphaRow.locationLine === "Office: Sacramento, Sacramento County" &&
+          alphaRow.servicesLine === "Citizenship · Family and green cards" &&
+          alphaRow.typeLine === "Nonprofit organization" &&
+          alphaRow.costLabel === "Free" &&
+          alphaRow.languagesLine === "English, Spanish" &&
+          alphaRow.checkedLine === "Last checked Mar 3, 2026");
+        assert("missing cost uses the fallback label", deltaRow.costLabel === "Cost not listed");
+        assert("more than four languages are summarized", bravoRow.languagesLine === "English, Spanish, Arabic, Mandarin and 1 more");
+        assert("credential label appears when providerType is set", bravoRow.credentialLine === "Licensed attorney");
+        assert("reviewed provider with no date shows the date note", charlieRow.checkedLine === "Check date not recorded" && !charlieRow.unreviewed);
+        assert("unreviewed rows preserve review notes", bravoRow.unreviewed && bravoRow.reviewNote === "Example review note");
+        assert("rowModel preserves a null review note", alphaRow.reviewNote === null);
+
+        const pageItems = Array.from({ length: 25 }, function (_, index) {
+          return "item-" + (index + 1);
+        });
+        const firstPage = model.paginate(pageItems, 1, 10);
+        const middlePage = model.paginate(pageItems, 2, 10);
+        const lastPage = model.paginate(pageItems, 3, 10);
+        assert("pagination returns the first page and result range",
+          firstPage.items.length === 10 && firstPage.items[0] === "item-1" &&
+          firstPage.from === 1 && firstPage.to === 10 && firstPage.total === 25 && firstPage.pageCount === 3);
+        assert("pagination returns a middle page", middlePage.items[0] === "item-11" &&
+          middlePage.items[9] === "item-20" && middlePage.page === 2);
+        assert("pagination returns the final partial page", lastPage.items.join() ===
+          "item-21,item-22,item-23,item-24,item-25" && lastPage.from === 21 && lastPage.to === 25);
+        assert("pagination clamps page zero to the first page", model.paginate(pageItems, 0, 10).page === 1);
+        assert("pagination clamps negative pages to the first page", model.paginate(pageItems, -4, 10).page === 1);
+        assert("pagination clamps pages past the end to the last page", model.paginate(pageItems, 999, 10).page === 3);
+        assert("pagination clamps non-numeric pages to the first page", model.paginate(pageItems, "not-a-page", 10).page === 1);
+        const emptyPage = model.paginate([], 4, 10);
+        assert("pagination handles an empty list", emptyPage.items.length === 0 && emptyPage.page === 1 &&
+          emptyPage.pageCount === 0 && emptyPage.from === 0 && emptyPage.to === 0);
+        assert("pagination handles a page size larger than the list",
+          model.paginate(sampleProviders, 1, 20).items.length === sampleProviders.length &&
+          model.paginate(sampleProviders, 1, 20).pageCount === 1);
+
+        const pageUrl = model.writePage("?q=SAC&view=map", 3);
+        const pageParams = new URLSearchParams(pageUrl);
+        assert("page URL round trip preserves filters and view",
+          model.readPage(pageUrl) === 3 && pageParams.get("q") === "SAC" && pageParams.get("view") === "map");
+        assert("page one is omitted from the URL", model.writePage("?view=map&page=3", 1) === "view=map");
+        const nextState = model.nextFilterState({
+          filters: roundTripFilters, page: 3, view: "map"
+        }, { q: "Davis", service: [], cost: [], lang: [], type: [] });
+        assert("changing filters resets the page and preserves the selected view",
+          nextState.page === 1 && nextState.view === "map" && nextState.filters.q === "Davis");
+
+        const locationGroups = model.groupByLocation([
+          { id: "loc-a", lat: 38.500001, lng: -121.400001 },
+          { id: "loc-b", lat: 38.500004, lng: -121.400004 },
+          { id: "loc-c", lat: 38.5, lng: -121.39 },
+          { id: "loc-no-coordinates", lat: null, lng: null }
+        ]);
+        assert("location grouping merges coordinates rounded to five decimals",
+          locationGroups.length === 2 && locationGroups[0].providers.map(function (provider) {
+            return provider.id;
+          }).join() === "loc-a,loc-b");
+        assert("location grouping skips providers without numeric coordinates",
+          locationGroups.reduce(function (total, group) {
+            return total + group.providers.length;
+          }, 0) === 3);
+
+        const completeProvider = {
+          providerType: "community",
+          lastVerified: "2026-03-03",
+          sourceUrl: "https://example.org/about",
+          website: "https://example.org",
+          address: "123 Main Street",
+          description: "Community support",
+          eligibility: "Residents",
+          cost: "free",
+          services: ["Citizenship"],
+          languages: ["English"],
+          reviewed: true
+        };
+        const partlyCompleteProvider = {
+          providerType: null,
+          lastVerified: "",
+          sourceUrl: null,
+          website: "https://example.org",
+          address: "123 Main Street",
+          description: "",
+          eligibility: null,
+          cost: "free",
+          services: [],
+          languages: ["English"],
+          reviewed: true
+        };
+        assert("hostname helper removes www", model.hostnameOf("https://www.example.org/path") === "example.org");
+        assert("hostname helper returns empty for an invalid URL", model.hostnameOf("not a URL") === "");
+        assert("date helper formats a UTC date", model.formatDate("2026-03-03") === "Mar 3, 2026");
+        assert("date helper returns empty for invalid dates", model.formatDate("not-a-date") === "");
+        assert("date helper rejects an impossible calendar date", model.formatDate("2026-02-31") === "");
+        assert("date helper returns empty for a missing date", model.formatDate(null) === "");
+        assert("missing fields treats empty arrays as missing",
+          model.missingFields({ services: [], languages: [] }).join() ===
+            "providerType,lastVerified,sourceUrl,website,address,description,eligibility,cost,services,languages");
+        assert("missing fields returns none for a fully filled provider",
+          model.missingFields(completeProvider).length === 0);
+        assert("missing fields reports every empty field for a partly filled provider",
+          model.missingFields(partlyCompleteProvider).join() ===
+            "providerType,lastVerified,sourceUrl,description,eligibility,services");
+        const readiness = model.readinessSummary([
+          completeProvider,
+          partlyCompleteProvider,
+          { reviewed: false, services: ["Citizenship"], languages: ["English"] }
+        ]);
+        assert("readiness summary counts total, reviewed, unreviewed and ready providers",
+          readiness.total === 3 && readiness.reviewed === 2 &&
+            readiness.unreviewed === 1 && readiness.readyToPublish === 1);
+        assert("readiness summary handles an empty provider list",
+          JSON.stringify(model.readinessSummary([])) ===
+            JSON.stringify({ total: 0, reviewed: 0, unreviewed: 0, readyToPublish: 0 }));
+
+        const summary = document.getElementById("test-summary");
+        summary.textContent = passed + " passed, " + failed + " failed.";
+        summary.setAttribute("role", failed ? "alert" : "status");
+      });
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Directory model tests</h1>
+      <p id="test-summary" role="status">Running tests…</p>
+      <ol id="test-results"></ol>
+    </main>
+  </body>
+</html>

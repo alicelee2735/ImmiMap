@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="This month's Visa Bulletin green card dates, explained in plain language, with a priority date check.">
+    <title>Visa Bulletin | SacCompass</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/config.js"></script>
+    <script defer src="js/site.js"></script>
+    <script defer src="js/visa-bulletin-model.js"></script>
+    <script defer src="js/visa-bulletin.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header id="site-header"></header>
+
+    <main id="main-content" class="bulletin-page">
+      <div class="container">
+        <h1>Visa Bulletin: green card dates</h1>
+        <p class="lead">Each month the U.S. State Department publishes the dates that decide who can move forward on a family or employment green card. This page shows <span id="bulletin-title">this month's bulletin</span> in plain language.</p>
+        <p class="small muted" id="bulletin-source">Loading…</p>
+
+        <section class="bulletin-check" aria-labelledby="check-heading">
+          <h2 id="check-heading">Check your priority date</h2>
+          <p class="small muted">Your priority date is on your I-797 receipt notice for the I-130 or I-140 petition, or on your labor certification.</p>
+          <form id="priority-check" class="bulletin-form">
+            <div class="form-field">
+              <label for="check-category">Green card category</label>
+              <select id="check-category" name="category"></select>
+            </div>
+            <div class="form-field">
+              <label for="check-country">Country of chargeability (usually your country of birth)</label>
+              <select id="check-country" name="country"></select>
+            </div>
+            <div class="form-field">
+              <label for="check-date">Priority date</label>
+              <input id="check-date" name="date" type="date" required>
+            </div>
+            <button class="button button-primary" type="submit">Check</button>
+          </form>
+          <div id="check-result" class="check-result" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <section aria-labelledby="charts-heading">
+          <h2 id="charts-heading">This month's dates</h2>
+          <nav class="view-toggle" aria-label="Chart">
+            <a href="?chart=finalAction" data-chart="finalAction">Final action dates</a>
+            <a href="?chart=datesForFiling" data-chart="datesForFiling">Dates for filing</a>
+          </nav>
+          <p class="small muted" id="chart-explainer"></p>
+          <div class="table-scroll">
+            <table class="bulletin-table" id="family-table">
+              <caption>Family-sponsored</caption>
+            </table>
+          </div>
+          <div class="table-scroll">
+            <table class="bulletin-table" id="employment-table">
+              <caption>Employment-based</caption>
+            </table>
+          </div>
+        </section>
+
+        <section class="bulletin-help" aria-labelledby="read-heading">
+          <h2 id="read-heading">How to read the dates</h2>
+          <ul>
+            <li><strong>A date</strong> is the cutoff. If your priority date is <em>earlier</em> than the date shown, you can move forward this month.</li>
+            <li><strong>Current</strong> means everyone in that category can move forward, whatever their priority date.</li>
+            <li><strong>Unavailable</strong> means no visas can be given in that category this month.</li>
+            <li><strong>Final action dates</strong> decide when a green card can actually be approved. <strong>Dates for filing</strong> decide when you may submit your application early. USCIS says each month which chart people inside the U.S. use to file.</li>
+          </ul>
+          <p class="caution-note">This page is information, not legal advice. Always confirm with the official bulletin and talk to a licensed attorney or DOJ-accredited representative about your case.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

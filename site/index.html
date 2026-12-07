@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compare immigration legal help and citizenship services in Sacramento by services, cost, and who they serve.">
+    <title>SacCompass | Immigration help in Sacramento</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/config.js"></script>
+    <script defer src="js/site.js"></script>
+    <script defer src="js/labels.js"></script>
+    <script defer src="js/home.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header id="site-header"></header>
+
+    <main id="main-content">
+      <section class="section hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Find immigration help in Sacramento.</h1>
+            <p class="lead">Compare local legal help and citizenship services by what they offer, what they cost, and who they serve.</p>
+
+            <form class="search-form" method="get" action="directory.html">
+              <label for="help-search">What kind of help are you looking for?</label>
+              <div class="search-controls">
+                <input id="help-search" type="text" name="q">
+                <button class="button button-primary" type="submit">Search</button>
+              </div>
+            </form>
+
+            <p class="start-links"><span>Or start with:</span>
+              <a href="directory.html?service=Citizenship">Citizenship</a> ·
+              <a href="directory.html?service=Asylum">Asylum and refugees</a> ·
+              <a href="directory.html?service=DACA">DACA</a> ·
+              <a href="directory.html?service=Family">Family and green cards</a> ·
+              <a href="directory.html?service=Removal%20Defense">Deportation defense</a>
+            </p>
+            <p class="small muted scope-note">SacCompass covers the seven counties of Greater Sacramento. Most listings so far are in Sacramento County; we add others as we confirm them.</p>
+          </div>
+
+          <aside class="advice-panel" aria-labelledby="advice-heading">
+            <h2 id="advice-heading">Who can give immigration legal advice?</h2>
+            <div class="advice-entry">
+              <h3>Licensed attorneys</h3>
+              <p>Lawyers licensed by a state bar. They can give legal advice and represent you. Most charge fees; some offer low-cost or free help.</p>
+            </div>
+            <div class="advice-entry">
+              <h3>DOJ-recognized organizations</h3>
+              <p>Nonprofits approved by the U.S. Department of Justice. Their accredited representatives can give immigration legal advice and represent you, often free or low-cost.</p>
+            </div>
+            <div class="advice-entry">
+              <h3>Other community help</h3>
+              <p>Some groups help with information, forms, or referrals but cannot give legal advice. They can still be a good first step.</p>
+            </div>
+            <p class="caution-note">Be careful with notarios and immigration consultants. A notary public is not a lawyer, and no one can guarantee a result.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section browse-section" aria-labelledby="browse-heading">
+        <div class="container">
+          <h2 id="browse-heading">Browse by type of help</h2>
+          <ul id="service-list" class="service-list">
+            <li data-service="Citizenship">
+              <a href="directory.html?service=Citizenship">Citizenship</a>
+              <span class="service-description small muted">Becoming a U.S. citizen</span>
+            </li>
+            <li data-service="Family">
+              <a href="directory.html?service=Family">Family and green cards</a>
+              <span class="service-description small muted">Getting permanent residence through a family member</span>
+            </li>
+            <li data-service="Asylum">
+              <a href="directory.html?service=Asylum">Asylum and refugees</a>
+              <span class="service-description small muted">Protection if you are fleeing persecution</span>
+            </li>
+            <li data-service="DACA">
+              <a href="directory.html?service=DACA">DACA</a>
+              <span class="service-description small muted">First-time and renewal applications</span>
+            </li>
+            <li data-service="Removal Defense">
+              <a href="directory.html?service=Removal%20Defense">Deportation defense</a>
+              <span class="service-description small muted">Help if you are in deportation proceedings or detained</span>
+            </li>
+            <li data-service="Humanitarian Relief">
+              <a href="directory.html?service=Humanitarian%20Relief">Humanitarian relief</a>
+              <span class="service-description small muted">Other legal protections, such as for some crime victims</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- REVIEW: do not publish this section until listings actually show a check date and source. -->
+      <section class="section listing-method" aria-labelledby="listing-heading">
+        <div class="container">
+          <h2 id="listing-heading">How we list providers</h2>
+          <p>Each listing shows where its information came from and when we last checked it. Listing a provider is not an endorsement, and we cannot promise that any provider will take your case.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

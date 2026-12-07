@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Visa Bulletin tests | SacCompass</title>
+    <script defer src="../js/visa-bulletin-model.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async function () {
+        // Print each check so the test page can be run in any browser.
+        const output = document.getElementById("test-results");
+        const model = window.SacBulletin;
+        let passed = 0;
+        let failed = 0;
+        function assert(name, condition) {
+          const line = document.createElement("li");
+          line.textContent = (condition ? "PASS: " : "FAIL: ") + name;
+          output.appendChild(line);
+          if (condition) { passed += 1; } else { failed += 1; }
+        }
+
+        assert("earlier priority date can move forward", model.checkPriorityDate("2021-01-22", "2020-06-01").status === "eligible");
+        assert("same day as cutoff must wait (must be earlier)", model.checkPriorityDate("2021-01-22", "2021-01-22").status === "waiting");
+        assert("later priority date must wait", model.checkPriorityDate("2021-01-22", "2022-01-01").status === "waiting");
+        assert("C is current for any date", model.checkPriorityDate("C", "2030-01-01").status === "current");
+        assert("U is unavailable", model.checkPriorityDate("U", "2000-01-01").status === "unavailable");
+        assert("bad date input is invalid", model.checkPriorityDate("2021-01-22", "").status === "invalid");
+        assert("formatCutoff shows Current", model.formatCutoff("C") === "Current");
+        assert("formatCutoff shows a readable date", model.formatCutoff("2021-01-22") === "Jan 22, 2021");
+        assert("formatMonth shows the bulletin month", model.formatMonth("2026-12") === "December 2026");
+
+        const data = await (await fetch("../data/visa-bulletin.json")).json();
+        const datePattern = /^(C|U|\d{4}-\d{2}-\d{2})$/;
+        ["finalAction", "datesForFiling"].forEach(function (chart) {
+          model.CATEGORIES.forEach(function (category) {
+            const row = data[chart][category.key];
+            assert(chart + " has row " + category.key, Boolean(row));
+            if (row) {
+              assert(chart + " " + category.key + " has every country with a valid value",
+                Object.keys(model.COUNTRIES).every(function (country) { return datePattern.test(row[country]); }));
+            }
+          });
+        });
+        assert("data names its source", /^https:\/\/travel\.state\.gov\//.test(data.bulletin.sourceUrl));
+
+        const summary = document.getElementById("test-summary");
+        summary.textContent = passed + " passed, " + failed + " failed.";
+      });
+    </script>
+  </head>
+  <body>
+    <h1>Visa Bulletin tests</h1>
+    <p id="test-summary">Running…</p>
+    <ul id="test-results"></ul>
+  </body>
+</html>

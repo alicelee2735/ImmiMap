@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Private provider review progress for SacCompass.">
+    <title>Review progress | SacCompass</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/config.js"></script>
+    <script defer src="js/site.js"></script>
+    <script defer src="js/labels.js"></script>
+    <script defer src="js/directory-model.js"></script>
+    <script defer src="js/review.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header id="site-header"></header>
+
+    <main id="main-content" class="review-page">
+      <div class="container">
+        <p id="review-development-message" hidden>The review page is available in development mode.</p>
+        <div id="review-tool" hidden>
+          <h1>Review progress</h1>
+          <p id="review-summary" class="review-summary" role="status"></p>
+          <div class="review-filter">
+            <label for="review-filter">Show</label>
+            <select id="review-filter">
+              <option value="all">All</option>
+              <option value="not-reviewed">Not reviewed</option>
+              <option value="reviewed-missing">Reviewed but missing fields</option>
+              <option value="ready">Ready to publish</option>
+            </select>
+          </div>
+          <div class="review-table-wrap" tabindex="0" aria-label="Provider review table">
+            <table class="review-table">
+              <caption class="visually-hidden">Provider review progress and missing information</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Reviewed</th>
+                  <th scope="col">Missing</th>
+                  <th scope="col">Review note</th>
+                </tr>
+              </thead>
+              <tbody id="review-rows"></tbody>
+            </table>
+          </div>
+          <p class="review-instructions">To review a provider, open its website, then edit data/providers.json: set reviewed to true and fill lastVerified (YYYY-MM-DD), sourceUrl, providerType, description, eligibility, cost, languages and services using only what the provider's own site says.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

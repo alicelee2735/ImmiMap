@@ -1,0 +1,109 @@
+# SacCompass
+
+SacCompass is a plain static website. It uses HTML, CSS, and browser JavaScript only; there is no build step or package installation.
+
+## Run locally
+
+Open this folder in VS Code and use the Live Server extension, or run this command from the `site` folder:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000`. Do not double-click `index.html`: the homepage uses `fetch()` to read `data/providers.json`, and browsers block that request from a `file://` page.
+
+## Files and folders
+
+- `index.html` — homepage.
+- `directory.html` — searchable provider directory.
+- `css/styles.css` — layout, colors, typography, and responsive styles.
+- `js/config.js` — development visibility switch.
+- `js/site.js` — shared header, footer, notice, and mobile menu.
+- `js/labels.js` — service, cost, provider, and credential display labels.
+- `js/directory-model.js` — provider filtering and URL helper functions.
+- `js/directory.js` — directory filters, results, and URL updates.
+- `js/map.js` — lazy map setup and provider markers.
+- `js/provider.js` — provider details page.
+- `js/review.js` and `review.html` — private, read-only review progress.
+- `js/home.js` — homepage provider counts.
+- `vendor/leaflet/` — local Leaflet files used by the directory map.
+- `provider.html` — provider details and source information.
+- `data/providers.json` — provider records imported from the source CSV.
+- `tests/directory-tests.html` — browser-run tests for directory model behavior.
+- `source/sacramento-scope.csv` — source data used for the initial import.
+- `fonts/` — optional local font files.
+
+## Edit provider data
+
+Edit `data/providers.json` with a text editor. It has a top-level `schemaVersion` and a `providers` array. Each provider record uses these fields:
+
+- `id`: lowercase hyphenated name slug used by the site.
+- `legacyId`: original CSV `id`.
+- `name`: provider name; `importedType`: original CSV `type`.
+- `providerType`: curated site type, currently `null`.
+- `reviewed`: whether a record has been reviewed for publication.
+- `lastVerified`: date the record was last checked, currently `null`.
+- `sourceUrl`: source supporting the listing, currently `null`.
+- `website`: website URL or `null`.
+- `address`: street address or `null`; `city` and `state`: office location.
+- `county`: the office's county, one of the keys in `COUNTY_LABELS` in `js/labels.js` (Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba, Nevada). Unincorporated places such as Arden-Arcade use their county.
+- `lat` and `lng`: numeric office coordinates.
+- `services`: service tags; `cost`: `free`, `low_cost`, `paid`, or `null`.
+- `languages`: language names.
+- `serviceAreaNote`: source catchment note or `null`.
+- `description` and `eligibility`: reviewed public copy, currently `null`.
+- `reviewNote`: CSV flags for review, or `null`.
+
+The initial values are copied from the CSV; do not treat them as independently verified. Keep `services` and `languages` as arrays, coordinates as numbers, and unknown values as `null` rather than guessing.
+
+## How to rename a category
+
+Edit the display name and description in `js/labels.js`. Also update the matching fallback text in `index.html`. Keep the service data tag and directory URLs unchanged.
+
+## Development visibility switch
+
+`SHOW_UNREVIEWED` in `js/config.js` is currently `true`, so the homepage counts include all imported records and a warning appears on every page. Only records with `reviewed: true` are public when the switch is `false`. Set it to `false` before publishing.
+
+## Fonts
+
+Place `PublicSans.ttf` and `SourceSerif4.ttf` in `fonts/`. If they are absent, the site uses its system font fallbacks. Fonts are not loaded from third-party services.
+
+## Adding the map library
+
+Download Leaflet 1.9.4 from [leafletjs.com](https://leafletjs.com/) and copy `leaflet.js` and `leaflet.css` into `vendor/leaflet/`. The directory uses only these local files; map tiles are requested from OpenStreetMap after someone opens the Map view.
+
+## Changing the page size
+
+Change `PAGE_SIZE` in `js/config.js`. Set it to a very large number (for example 1000) to show everyone on one page.
+
+## Privacy note
+
+The map loads images from OpenStreetMap only when someone opens the Map view. This reveals that visitor's IP address to the OpenStreetMap tile server.
+
+## Reviewing a provider
+
+Review the provider's own website before changing its record in `data/providers.json`. Set `reviewed` to `true` only after checking the listing's details. Fill the fields below only with information stated by the provider.
+
+- `providerType`: the confirmed credential category; valid values are `licensed_attorney`, `doj_recognized_org`, and `community`.
+- `lastVerified`: the date you checked the provider's site, in the valid `YYYY-MM-DD` format.
+- `sourceUrl`: the specific provider-owned page that supports the reviewed information; use the full page URL.
+- `description`: a short factual description from the provider's own site; there is no fixed value list.
+- `eligibility`: who the provider says can use the service; use the provider's own wording rather than a guessed category.
+- `cost`: the stated cost category; valid values are `free`, `low_cost`, and `paid`.
+- `languages`: the languages the provider says it serves clients in; enter names as an array, with no fixed value list.
+- `services`: the services the provider says it offers, using valid tags listed in `SERVICE_LABELS` in `js/labels.js`.
+
+## Before publishing
+
+- Set `SHOW_UNREVIEWED` to `false` in `js/config.js`.
+- Make sure at least a few providers are reviewed and ready to publish.
+- Click both `LINKS` in `js/config.js` to verify them.
+- Set `CONTACT_EMAIL` in `js/config.js`.
+- Add the two local font files to `fonts/`.
+- Delete `review.html`, `js/review.js`, the `tests` folder, and the `source` folder.
+- Have an immigration attorney or legal aid organization read the homepage "Who can give immigration legal advice?" panel and each provider description.
+
+## Publish as a static site
+
+- **GitHub Pages:** In repository Settings → Pages, publish from the branch and repository root. This folder will be available at `/site/` in the Pages URL. To use the site as the root URL instead, configure a Pages deployment workflow to publish the contents of `site/`.
+- **Vercel:** Import the repository, set the Root Directory to `site`, choose the Other framework preset, and leave the build command empty. Use `.` as the output directory so Vercel serves the static files as-is.
