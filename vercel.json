@@ -1,12 +1,7 @@
 {
-  "crons": [
-    {
-      "path": "/api/cron/sync-data",
-      "schedule": "0 6 10 * *"
-    },
-    {
-      "path": "/api/cron/sync-organizations",
-      "schedule": "0 8 * * 1"
-    }
-  ]
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "site",
+  "cleanUrls": false
 }
