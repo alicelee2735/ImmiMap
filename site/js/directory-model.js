@@ -3,6 +3,7 @@
   const serviceTags = new Set(Object.keys(SERVICE_LABELS));
   const costTags = new Set(Object.keys(COST_LABELS));
   const typeTags = new Set(Object.keys(TYPE_LABELS));
+  const countyTags = new Set(Object.keys(COUNTY_LABELS));
 
   function valuesFor(filters, key) {
     return Array.isArray(filters[key]) ? filters[key] : [];
@@ -23,7 +24,8 @@
       service: readValues("service", serviceTags),
       cost: readValues("cost", costTags),
       lang: readValues("lang", languages),
-      type: readValues("type", typeTags)
+      type: readValues("type", typeTags),
+      county: readValues("county", countyTags)
     };
   }
 
@@ -39,7 +41,8 @@
       ["service", serviceTags],
       ["cost", costTags],
       ["lang", null],
-      ["type", typeTags]
+      ["type", typeTags],
+      ["county", countyTags]
     ].forEach(function (entry) {
       const key = entry[0];
       const allowedValues = entry[1];
@@ -218,6 +221,9 @@
     const types = valuesFor(filters, "type").filter(function (tag) {
       return typeTags.has(tag);
     });
+    const counties = valuesFor(filters, "county").filter(function (tag) {
+      return countyTags.has(tag);
+    });
 
     return providers.filter(function (provider) {
       const providerServices = Array.isArray(provider.services) ? provider.services : [];
@@ -226,7 +232,8 @@
       if (query) {
         const searchableValues = [
           provider.name || "",
-          provider.city || ""
+          provider.city || "",
+          COUNTY_LABELS[provider.county] || ""
         ].concat(
           providerServices.map(function (tag) {
             return SERVICE_LABELS[tag] || "";
@@ -262,6 +269,10 @@
         return false;
       }
 
+      if (counties.length && !counties.includes(provider.county)) {
+        return false;
+      }
+
       return true;
     }).sort(function (first, second) {
       return first.name.localeCompare(second.name);
@@ -273,7 +284,8 @@
       service: {},
       cost: {},
       language: {},
-      type: {}
+      type: {},
+      county: {}
     };
 
     Object.keys(SERVICE_LABELS).forEach(function (tag) {
@@ -284,6 +296,9 @@
     });
     Object.keys(TYPE_LABELS).forEach(function (tag) {
       counts.type[tag] = 0;
+    });
+    Object.keys(COUNTY_LABELS).forEach(function (tag) {
+      counts.county[tag] = 0;
     });
 
     providers.forEach(function (provider) {
@@ -297,6 +312,9 @@
       }
       if (typeTags.has(provider.importedType)) {
         counts.type[provider.importedType] += 1;
+      }
+      if (countyTags.has(provider.county)) {
+        counts.county[provider.county] += 1;
       }
       (Array.isArray(provider.languages) ? provider.languages : []).forEach(function (language) {
         counts.language[language] = (counts.language[language] || 0) + 1;
@@ -333,7 +351,7 @@
     const languages = Array.isArray(provider.languages) ? provider.languages : [];
     const languageSummary = languages.slice(0, 4).join(", ");
     const languageMore = languages.length > 4 ? " and " + (languages.length - 4) + " more" : "";
-    const locationParts = [provider.city, provider.state].filter(Boolean);
+    const locationParts = [provider.city, COUNTY_LABELS[provider.county] || provider.state].filter(Boolean);
 
     return {
       name: provider.name,

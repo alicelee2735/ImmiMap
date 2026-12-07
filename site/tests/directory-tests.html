@@ -17,6 +17,7 @@
             name: "Alpha Legal",
             city: "Sacramento",
             state: "CA",
+            county: "Sacramento",
             services: ["Citizenship", "Family", "Employment"],
             importedType: "NGO",
             providerType: null,
@@ -31,6 +32,7 @@
             name: "Bravo Law",
             city: "Davis",
             state: "CA",
+            county: "Yolo",
             services: ["Removal Defense"],
             importedType: "Law Firm",
             providerType: "licensed_attorney",
@@ -45,6 +47,7 @@
             name: "Charlie Center",
             city: "Sacramento",
             state: "CA",
+            county: "Sacramento",
             services: ["Asylum", "Humanitarian Relief"],
             importedType: "NGO",
             providerType: "community",
@@ -127,26 +130,37 @@
           service: ["Family", "Removal Defense"],
           cost: ["free", "paid"],
           lang: ["English", "Spanish"],
-          type: ["NGO"]
+          type: ["NGO"],
+          county: ["Yolo"]
         };
         const roundTrip = model.readFilters(model.writeFilters(roundTripFilters), knownLanguages);
         assert("readFilters and writeFilters round trip repeated values", JSON.stringify(roundTrip) ===
-          JSON.stringify({ q: "SAC", service: ["Family", "Removal Defense"], cost: ["free", "paid"], lang: ["English", "Spanish"], type: ["NGO"] }));
+          JSON.stringify({ q: "SAC", service: ["Family", "Removal Defense"], cost: ["free", "paid"], lang: ["English", "Spanish"], type: ["NGO"], county: ["Yolo"] }));
         assert("writeFilters uses the shared URL encoding for service tags",
           model.writeFilters({ q: "", service: ["Removal Defense"], cost: [], lang: [], type: [] }) === "service=Removal%20Defense");
-        const unknownValues = model.readFilters("?service=Employment&service=Citizenship&cost=urgent&type=Agency&lang=Klingon&unknown=x", knownLanguages);
+        const unknownValues = model.readFilters("?service=Employment&service=Citizenship&cost=urgent&type=Agency&lang=Klingon&county=Alameda&unknown=x", knownLanguages);
         assert("unknown URL values are ignored", JSON.stringify(unknownValues) ===
-          JSON.stringify({ q: "", service: ["Citizenship"], cost: [], lang: [], type: [] }));
+          JSON.stringify({ q: "", service: ["Citizenship"], cost: [], lang: [], type: [], county: [] }));
 
         assert("facet counts include all visible providers by service", facets.service.Citizenship === 2 && facets.service.Family === 1);
         assert("facet counts include all visible providers by cost", facets.cost.free === 1 && facets.cost.low_cost === 1 && facets.cost.paid === 1);
         assert("facet counts include language and provider type totals", facets.language.Spanish === 3 && facets.type.NGO === 2 && facets.type["Law Firm"] === 2);
+        assert("county filter keeps only providers in the chosen county", model.filterProviders(visible, {
+          q: "", service: [], cost: [], lang: [], type: [], county: ["Yolo"]
+        }).map(function (provider) { return provider.id; }).join("|") === "bravo");
+        assert("q matches a county name", model.filterProviders(visible, {
+          q: "yolo county", service: [], cost: [], lang: [], type: []
+        }).length === 1);
+        assert("facet counts include county totals", facets.county.Sacramento === 2 && facets.county.Yolo === 1 && facets.county.Placer === 0);
+        assert("provider without a county is excluded when a county is chosen", model.filterProviders(visible, {
+          q: "", service: [], cost: [], lang: [], type: [], county: ["Sacramento"]
+        }).every(function (provider) { return provider.county === "Sacramento"; }));
         assert("development visibility includes all providers", visible.length === 4);
         assert("public visibility keeps reviewed providers only", model.visibleProviders(sampleProviders, { SHOW_UNREVIEWED: false }).length === 2);
 
         assert("full row model includes link, location, tags, cost, languages, and date",
           alphaRow.href === "provider.html?id=alpha" &&
-          alphaRow.locationLine === "Office: Sacramento, CA" &&
+          alphaRow.locationLine === "Office: Sacramento, Sacramento County" &&
           alphaRow.servicesLine === "Citizenship · Family and green cards" &&
           alphaRow.typeLine === "Nonprofit organization" &&
           alphaRow.costLabel === "Free" &&

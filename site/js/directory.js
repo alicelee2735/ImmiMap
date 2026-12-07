@@ -47,6 +47,7 @@
     const serviceContainer = document.querySelector("#service-filters .filter-options");
     const costContainer = document.querySelector("#cost-filters .filter-options");
     const typeContainer = document.querySelector("#type-filters .filter-options");
+    const countyContainer = document.querySelector("#county-filters .filter-options");
     const languageCounts = Object.keys(counts.language).map(function (language) {
       return { name: language, count: counts.language[language] };
     }).sort(function (first, second) {
@@ -92,6 +93,13 @@
         addFilterOption(typeContainer, "type", tag, TYPE_LABELS[tag], count);
       }
     });
+
+    Object.keys(COUNTY_LABELS).forEach(function (tag) {
+      const count = counts.county[tag];
+      if (count > 0) {
+        addFilterOption(countyContainer, "county", tag, COUNTY_LABELS[tag], count);
+      }
+    });
     updateLanguageToggle();
   }
 
@@ -111,7 +119,8 @@
       state.filters.service.length +
       state.filters.cost.length +
       state.filters.lang.length +
-      state.filters.type.length;
+      state.filters.type.length +
+      state.filters.county.length;
   }
 
   function urlForState(page, view) {
@@ -202,6 +211,9 @@
     });
     state.filters.type.forEach(function (tag) {
       activeFilters.appendChild(makeRemoveButton("type", tag, TYPE_LABELS[tag]));
+    });
+    state.filters.county.forEach(function (tag) {
+      activeFilters.appendChild(makeRemoveButton("county", tag, COUNTY_LABELS[tag]));
     });
 
     const clearButton = document.createElement("button");
@@ -357,9 +369,10 @@
       service: [],
       cost: [],
       lang: [],
-      type: []
+      type: [],
+      county: []
     };
-    ["service", "cost", "lang", "type"].forEach(function (group) {
+    ["service", "cost", "lang", "type", "county"].forEach(function (group) {
       nextFilters[group] = Array.from(filterForm.querySelectorAll(
         'input[name="' + group + '"]:checked'
       )).map(function (checkbox) {
@@ -377,7 +390,8 @@
       service: [],
       cost: [],
       lang: [],
-      type: []
+      type: [],
+      county: []
     });
     syncControls();
     updateUrl();
@@ -477,7 +491,8 @@
       service: state.filters.service.slice(),
       cost: state.filters.cost.slice(),
       lang: state.filters.lang.slice(),
-      type: state.filters.type.slice()
+      type: state.filters.type.slice(),
+      county: state.filters.county.slice()
     };
     if (group === "q") {
       nextFilters.q = "";

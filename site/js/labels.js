@@ -28,6 +28,17 @@ const TYPE_LABELS = {
   "Law Firm": "Law firm or private practice"
 };
 
+// Greater Sacramento: the seven-county region SacCompass covers. Keys match provider.county.
+const COUNTY_LABELS = {
+  Sacramento: "Sacramento County",
+  Placer: "Placer County",
+  Yolo: "Yolo County",
+  "El Dorado": "El Dorado County",
+  Sutter: "Sutter County",
+  Yuba: "Yuba County",
+  Nevada: "Nevada County"
+};
+
 const CREDENTIAL_LABELS = {
   licensed_attorney: "Licensed attorney",
   doj_recognized_org: "DOJ-recognized organization",

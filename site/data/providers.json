@@ -14,6 +14,7 @@
       "address": "2233 Watt Avenue, Suite 282, Arden-Arcade, CA 95825",
       "city": "Arden-Arcade",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.604489,
       "lng": -121.3836677,
       "services": [
@@ -46,6 +47,7 @@
       "address": "2041 Hallmark Drive, Suite 10, Arden-Arcade, CA 95825",
       "city": "Arden-Arcade",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.5923,
       "lng": -121.4136,
       "services": [
@@ -78,6 +80,7 @@
       "address": "1101 Fulton Avenue, Arden-Arcade, CA 95825",
       "city": "Arden-Arcade",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.5961,
       "lng": -121.4048,
       "services": [
@@ -110,6 +113,7 @@
       "address": "3838 Watt Avenue, Ste F600, Sacramento, CA 95821",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.6254,
       "lng": -121.3816,
       "services": [
@@ -141,6 +145,7 @@
       "address": "331 J Street, Suite 200, Sacramento, CA 95814",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.582,
       "lng": -121.5012,
       "services": [
@@ -171,6 +176,7 @@
       "address": "730 Alhambra Boulevard, Suite 210, Sacramento, CA 95816",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.5612,
       "lng": -121.4648,
       "services": [
@@ -203,6 +209,7 @@
       "address": "5523 34th Street, Sacramento, CA 95820",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.525440493707,
       "lng": -121.470190805624,
       "services": [
@@ -233,6 +240,7 @@
       "address": "431 I Street, Suite 102, Sacramento, CA 95814",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.5831,
       "lng": -121.4958,
       "services": [
@@ -263,6 +271,7 @@
       "address": "2151 River Plaza Drive, Suite 250, Sacramento, CA 95833",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.6052292,
       "lng": -121.5124021,
       "services": [
@@ -304,6 +313,7 @@
       "address": "515 12th Street, Sacramento, CA 95814",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.5848814,
       "lng": -121.4883933,
       "services": [
@@ -336,6 +346,7 @@
       "address": "1600 Sacramento Inn Way, Suite 116, Sacramento, CA 95815",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.6012,
       "lng": -121.4538,
       "services": [
@@ -367,6 +378,7 @@
       "address": "2925 34th Street, Sacramento, CA 95817",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.550294,
       "lng": -121.470409,
       "services": [
@@ -399,6 +411,7 @@
       "address": "2900 Northgate Boulevard, Sacramento, CA 95833",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.617724,
       "lng": -121.475432,
       "services": [
@@ -429,6 +442,7 @@
       "address": "2414 Del Paso Road, Suite 120, Sacramento, CA 95834",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.6558965,
       "lng": -121.5141411,
       "services": [
@@ -460,6 +474,7 @@
       "address": "1951 Bell Avenue, Sacramento, CA 95838",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.6473328,
       "lng": -121.4210684,
       "services": [
@@ -491,6 +506,7 @@
       "address": "2555 3rd Street, Sacramento, CA 95818",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.5634,
       "lng": -121.4892,
       "services": [
@@ -522,6 +538,7 @@
       "address": "911 22nd Street, Sacramento, CA 95816",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.5764,
       "lng": -121.4819,
       "services": [
@@ -552,6 +569,7 @@
       "address": "1900 K Street, Sacramento, CA 95811",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.575829,
       "lng": -121.481592,
       "services": [
@@ -582,6 +600,7 @@
       "address": "1600 Sacramento Inn Way, Suite 228, Sacramento, CA 95815",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.6012,
       "lng": -121.4538,
       "services": [
@@ -612,6 +631,7 @@
       "address": "2730 Gateway Oaks Drive, Suite 208, Sacramento, CA 95833",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.6163602,
       "lng": -121.5176238,
       "services": [
@@ -647,6 +667,7 @@
       "address": "500 Capitol Mall, Suite 2350, Sacramento, CA 95814",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.5765,
       "lng": -121.5041,
       "services": [
@@ -681,6 +702,7 @@
       "address": "6248 Birdcage Street, Citrus Heights, CA 95610",
       "city": "Citrus Heights",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.679633916457,
       "lng": -121.275927951802,
       "services": [],
@@ -706,6 +728,7 @@
       "address": "6270 Elder Creek Road, Sacramento, CA 95824",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.510460625464,
       "lng": -121.431126625603,
       "services": [
@@ -741,6 +764,7 @@
       "address": "717 K Street, Suite 217, Sacramento, CA 95814",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.580285734404,
       "lng": -121.49777466879,
       "services": [
@@ -774,6 +798,7 @@
       "address": "2210 K Street, Suite 101, Sacramento, CA 95816",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.574780159136,
       "lng": -121.477539678997,
       "services": [
@@ -806,6 +831,7 @@
       "address": "2210 K Street, Suite 201, Sacramento, CA 95816",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.574780159136,
       "lng": -121.477539678997,
       "services": [
@@ -840,6 +866,7 @@
       "address": "1951 Bell Avenue, Sacramento, CA 95838",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.647307440221,
       "lng": -121.421067599664,
       "services": [],
@@ -865,6 +892,7 @@
       "address": "1225 8th Street, Suite 240, Sacramento, CA 95814",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.578638625801,
       "lng": -121.497083922822,
       "services": [
@@ -899,6 +927,7 @@
       "address": "1809 S Street, Suite 101-291, Sacramento, CA 95811",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.567498119877,
       "lng": -121.486657221159,
       "services": [],
@@ -924,6 +953,7 @@
       "address": "2020 Hurley Way, Suite 420, Sacramento, CA 95825",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.588861154041,
       "lng": -121.418011423712,
       "services": [
@@ -962,6 +992,7 @@
       "address": "1111 Howe Ave, Suite 125, Sacramento, CA 95825",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.58553620618,
       "lng": -121.415392058886,
       "services": [
@@ -997,6 +1028,7 @@
       "address": "3425 ARDEN WAY, SACRAMENTO, CA 95825",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.595813118245,
       "lng": -121.38439007736,
       "services": [],
@@ -1020,6 +1052,7 @@
       "address": "1215 K Street, Suite 529, Esquire Plaza, Sacramento, CA 95814",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.578475530997,
       "lng": -121.490979214922,
       "services": [
@@ -1052,6 +1085,7 @@
       "address": "2233 Watt Avenue, Suite 360, Sacramento, CA 95825",
       "city": "Sacramento",
       "state": "CA",
+      "county": "Sacramento",
       "lat": 38.60451046219,
       "lng": -121.383021357665,
       "services": [

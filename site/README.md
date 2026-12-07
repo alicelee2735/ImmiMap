@@ -46,6 +46,7 @@ Edit `data/providers.json` with a text editor. It has a top-level `schemaVersion
 - `sourceUrl`: source supporting the listing, currently `null`.
 - `website`: website URL or `null`.
 - `address`: street address or `null`; `city` and `state`: office location.
+- `county`: the office's county, one of the keys in `COUNTY_LABELS` in `js/labels.js` (Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba, Nevada). Unincorporated places such as Arden-Arcade use their county.
 - `lat` and `lng`: numeric office coordinates.
 - `services`: service tags; `cost`: `free`, `low_cost`, `paid`, or `null`.
 - `languages`: language names.
