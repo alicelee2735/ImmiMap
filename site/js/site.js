@@ -12,6 +12,7 @@
   const pageName = window.location.pathname.split("/").pop() || "index.html";
   const homeCurrent = pageName === "index.html" ? ' aria-current="page"' : "";
   const directoryCurrent = pageName === "directory.html" ? ' aria-current="page"' : "";
+  const bulletinCurrent = pageName === "visa-bulletin.html" ? ' aria-current="page"' : "";
 
   header.innerHTML = `
     <div class="site-header">
@@ -21,6 +22,7 @@
         <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
           <ul>
             <li><a href="directory.html"${directoryCurrent}>Find help</a></li>
+            <li><a href="visa-bulletin.html"${bulletinCurrent}>Visa Bulletin</a></li>
           </ul>
         </nav>
       </div>
@@ -35,6 +37,7 @@
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="directory.html">Find help</a></li>
+          <li><a href="visa-bulletin.html">Visa Bulletin</a></li>
         </ul>
       </div>
     </div>

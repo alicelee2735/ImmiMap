@@ -1168,3 +1168,117 @@ input {
 #review-tool[hidden] {
   display: none;
 }
+
+/* Visa Bulletin page: two plain tables and a short date check. */
+.bulletin-page {
+  padding-block: 40px 64px;
+}
+
+.bulletin-check {
+  margin: 32px 0 40px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.bulletin-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.form-field select,
+.form-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.check-result {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.check-result p:first-child {
+  font-weight: 600;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: 32px;
+}
+
+.bulletin-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.bulletin-table caption {
+  padding-bottom: 8px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.bulletin-table th,
+.bulletin-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.bulletin-table thead th {
+  border-bottom: 2px solid var(--rule-strong);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.bulletin-table tbody th {
+  font-weight: 400;
+}
+
+.bulletin-table td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.category-code {
+  display: inline-block;
+  min-width: 3.5em;
+  font-weight: 700;
+}
+
+.cutoff-current {
+  color: var(--verified-text);
+  font-weight: 600;
+}
+
+.bulletin-help ul {
+  max-width: 68ch;
+  padding-left: 20px;
+}
+
+.bulletin-help li {
+  margin-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .bulletin-form {
+    grid-template-columns: 2fr 1.5fr 1fr auto;
+  }
+}
