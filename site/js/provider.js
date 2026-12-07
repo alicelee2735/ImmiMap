@@ -98,10 +98,7 @@
 
     if (SAC_CONFIG.SHOW_UNREVIEWED && provider.reviewed !== true) {
       const notice = element("div", "provider-unreviewed-note");
-      notice.appendChild(element("p", "", "Unreviewed. This listing is not public."));
-      if (provider.reviewNote) {
-        notice.appendChild(element("p", "", provider.reviewNote));
-      }
+      notice.appendChild(element("p", "", "Unreviewed"));
       content.appendChild(notice);
     }
 

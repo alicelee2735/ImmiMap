@@ -249,13 +249,8 @@
     appendParagraph(item, typeLine, "provider-type");
     appendParagraph(item, metaLine, "provider-meta");
 
-    if (SAC_CONFIG.SHOW_UNREVIEWED) {
-      if (row.unreviewed) {
-        appendParagraph(item, "Unreviewed. Not public.", "provider-unreviewed");
-      }
-      if (row.reviewNote) {
-        appendParagraph(item, "Note: " + row.reviewNote, "provider-review-note");
-      }
+    if (SAC_CONFIG.SHOW_UNREVIEWED && row.unreviewed) {
+      appendParagraph(item, "Unreviewed", "provider-unreviewed");
     }
 
     return item;

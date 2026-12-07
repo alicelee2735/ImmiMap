@@ -1,13 +1,5 @@
 // Shared header and footer markup keeps both pages consistent.
 (function () {
-  const developmentNotice = document.getElementById("development-notice");
-
-  if (SAC_CONFIG.SHOW_UNREVIEWED) {
-    developmentNotice.textContent =
-      "Development mode: unreviewed listings are visible. Set SHOW_UNREVIEWED to false in js/config.js before publishing.";
-    developmentNotice.hidden = false;
-  }
-
   const header = document.getElementById("site-header");
   const pageName = window.location.pathname.split("/").pop() || "index.html";
   const homeCurrent = pageName === "index.html" ? ' aria-current="page"' : "";
