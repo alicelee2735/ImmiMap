@@ -129,6 +129,8 @@ Review the provider's own website before changing its record in `data/providers.
 
 `vercel.json` (at the repository root) has `redirects` that send addresses from the old ImmiMap site, such as `/map` or `/zh/visa-bulletin`, to the closest new page. They are temporary redirects (`"permanent": false`) so they can be changed later. `/admin` and `/dashboard` are not redirected and show the 404 page.
 
+`vercel.json` also sends security `headers` with every page. The Content-Security-Policy lets the site load only its own files, plus map images from `tile.openstreetmap.org`. If you add anything from another site (for example Google Analytics, or a web font from Google Fonts), add that site to the policy too, or the browser will block it. Change the About page's privacy text at the same time.
+
 ## Publish as a static site
 
 - **GitHub Pages:** In repository Settings → Pages, publish from the branch and repository root. This folder will be available at `/site/` in the Pages URL. To use the site as the root URL instead, configure a Pages deployment workflow to publish the contents of `site/`.
