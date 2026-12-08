@@ -271,7 +271,7 @@
       "legacyId": "6714ac8c-76ed-4a29-9554-c43dc26e2ee0",
       "name": "Legal Services of Northern California (Sacramento Office)",
       "importedType": "NGO",
-      "providerType": "community",
+      "providerType": "licensed_attorney",
       "reviewed": true,
       "lastVerified": "2026-12-08",
       "sourceUrl": "https://lsnc.net/what-we-do",
@@ -283,19 +283,17 @@
       "lat": 38.5848814,
       "lng": -121.4883933,
       "services": [
-        "Housing",
-        "Health",
-        "Food"
+        "Citizenship"
       ],
       "cost": "free",
       "languages": [
         "English"
       ],
       "serviceAreaNote": "Low-income Sacramento County residents below federal poverty guidelines.",
-      "description": "Free civil legal help for low-income Sacramento County residents with housing and public benefits such as CalFresh and Medi-Cal. Not immigration cases.",
+      "description": "Free civil legal help for low-income residents, including naturalization petitions, housing and public benefits such as CalFresh and Medi-Cal.",
       "eligibility": "Low-income residents of Sacramento County.",
       "reviewNote": null,
-      "helpType": "community"
+      "helpType": "legal"
     },
     {
       "id": "martinez-law-group",

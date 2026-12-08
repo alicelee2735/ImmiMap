@@ -143,7 +143,7 @@ home.communitySectionHeading,home (index.html),Community help,社区服务,
 home.communitySectionText,home (index.html),"Groups that help with English classes, counseling, safety, housing, health and more. They do not give immigration legal advice.",这些团体可以在英语课程、心理咨询、人身安全、住房、医疗健康等方面提供帮助，但不提供移民法律建议。,
 home.communitySectionLink,home (index.html),See community help,查看社区服务,
 home.communitySectionLinkCount,home (index.html),See community help ({total}),查看社区服务（{total} 家）,
-home.reviewedHeading,home (index.html),Providers we have reviewed,我们已审核的服务机构,
+home.reviewedHeading,home (index.html),A few providers we have reviewed,部分已审核的服务机构,"Three reviewed legal help providers, picked at random on each visit."
 home.seeAllProviders,home (index.html),See all providers,查看全部服务机构,
 home.adviceHeading,home (index.html),Who can give immigration legal advice?,谁可以提供移民法律建议？,
 home.attorneysHeading,home (index.html),Licensed attorneys,持牌律师,

@@ -227,7 +227,7 @@ const SAC_STRINGS = {
   },
   "home.communitySectionLink": { en: "See community help", "zh-Hans": "查看社区服务" },
   "home.communitySectionLinkCount": { en: "See community help ({total})", "zh-Hans": "查看社区服务（{total} 家）" },
-  "home.reviewedHeading": { en: "Providers we have reviewed", "zh-Hans": "我们已审核的服务机构" },
+  "home.reviewedHeading": { en: "A few providers we have reviewed", "zh-Hans": "部分已审核的服务机构", note: "Three reviewed legal help providers, picked at random on each visit." },
   "home.seeAllProviders": { en: "See all providers", "zh-Hans": "查看全部服务机构" },
   "home.adviceHeading": { en: "Who can give immigration legal advice?", "zh-Hans": "谁可以提供移民法律建议？" },
   "home.attorneysHeading": { en: "Licensed attorneys", "zh-Hans": "持牌律师" },

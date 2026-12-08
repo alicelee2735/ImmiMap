@@ -10,16 +10,22 @@
   const reviewedEmpty = document.getElementById("reviewed-empty");
   const allLink = document.getElementById("all-providers-link");
 
-  // Reviewed providers: legal help first, then community help, each A to Z.
-  // The full list stays on the directory page.
+  // A short sample of reviewed legal help providers, picked at random on each visit
+  // so no provider is always shown first. The full list stays on the directory page.
+  const HOME_SAMPLE_SIZE = 3;
   function renderReviewed(visibleProviders) {
-    const kindOrder = { legal: 0, community: 1 };
-    const reviewed = visibleProviders.filter(function (provider) {
-      return provider.reviewed === true;
-    }).sort(function (first, second) {
-      return kindOrder[window.SacDirectory.helpTypeOf(first)] - kindOrder[window.SacDirectory.helpTypeOf(second)] ||
-        first.name.localeCompare(second.name);
+    const pool = visibleProviders.filter(function (provider) {
+      return provider.reviewed === true && window.SacDirectory.helpTypeOf(provider) === "legal";
     });
+    // Shuffle a copy (Fisher-Yates), then keep the first few.
+    const shuffled = pool.slice();
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const swap = shuffled[i];
+      shuffled[i] = shuffled[j];
+      shuffled[j] = swap;
+    }
+    const reviewed = shuffled.slice(0, HOME_SAMPLE_SIZE);
     reviewedList.replaceChildren();
     reviewed.forEach(function (provider) {
       reviewedList.appendChild(window.SacProviderRow.create(provider, 3));
