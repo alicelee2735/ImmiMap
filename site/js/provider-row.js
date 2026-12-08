@@ -1,4 +1,5 @@
-// Builds one provider row for a result list: name, a meta line, labelled facts, then the review status.
+// Builds one provider row for a result list: name, a meta line with the kind of help tag,
+// a short description (when there is one), labelled facts, then the review status.
 // Shared by the directory and the home page so both lists look the same.
 (function () {
   function element(tagName, className, text) {
@@ -39,6 +40,30 @@
     return link;
   }
 
+  // The kind of help tag: "Legal help" (blue outline) or "Community help" (ink outline on stone).
+  function helpTypeTag(row) {
+    return element("span", "kind-tag kind-tag-" + row.helpType, row.helpTypeLabel);
+  }
+
+  // The line under the name: the kind of help tag, then type, credential and place.
+  function metaLine(row, className) {
+    const line = element("p", className);
+    line.appendChild(helpTypeTag(row));
+    if (row.metaLine) {
+      line.append(" " + row.metaLine);
+    }
+    return line;
+  }
+
+  // Provider details are written in English in providers.json. On the Chinese page,
+  // mark them lang="en" so screen readers read them with an English voice.
+  function markEnglish(node) {
+    if (SacI18n.lang !== "en") {
+      node.lang = "en";
+    }
+    return node;
+  }
+
   // The status line: a sage "Reviewed" tag, or a neutral "Unreviewed" tag with a short warning.
   function statusLine(row) {
     const line = element("p", "provider-row-status");
@@ -61,12 +86,14 @@
     heading.appendChild(nameLink);
     item.appendChild(heading);
 
-    if (row.metaLine) {
-      item.appendChild(element("p", "provider-row-meta", row.metaLine));
+    item.appendChild(metaLine(row, "provider-row-meta"));
+
+    if (row.description) {
+      item.appendChild(markEnglish(element("p", "provider-row-description", row.description)));
     }
 
     const facts = element("dl", "provider-row-facts");
-    addFact(facts, UI_TEXT.helpsWith, row.servicesList);
+    addFact(facts, row.servicesLabel, row.servicesList);
     addFact(facts, UI_TEXT.languages, row.languagesList);
     addFact(facts, UI_TEXT.cost, row.shownCost);
     addFact(facts, UI_TEXT.website, websiteLink(row));
@@ -79,5 +106,11 @@
     return item;
   }
 
-  window.SacProviderRow = Object.freeze({ create: create, statusLine: statusLine });
+  window.SacProviderRow = Object.freeze({
+    create: create,
+    statusLine: statusLine,
+    helpTypeTag: helpTypeTag,
+    metaLine: metaLine,
+    markEnglish: markEnglish
+  });
 })();

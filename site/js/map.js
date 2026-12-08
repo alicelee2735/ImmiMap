@@ -29,15 +29,23 @@
     return [provider.city, provider.state].filter(Boolean).join(", ");
   }
 
+  // The kind of help tag ("Legal help" or "Community help"), then type and credential.
   function appendTypeLine(parent, provider) {
     const row = window.SacDirectory.rowModel(provider);
     const typeLine = [row.typeLine, row.credentialLine].filter(Boolean).join(" · ");
+    const line = document.createElement("p");
+    line.className = "map-popup-type";
+    line.appendChild(window.SacProviderRow.helpTypeTag(row));
     if (typeLine) {
-      const line = document.createElement("p");
-      line.className = "map-popup-type";
-      line.textContent = typeLine;
-      parent.appendChild(line);
+      line.append(" " + typeLine);
     }
+    parent.appendChild(line);
+  }
+
+  // "legal" or "community" when every provider at this address is that kind, otherwise "mixed".
+  function groupKind(group) {
+    const kinds = new Set(group.providers.map(window.SacDirectory.helpTypeOf));
+    return kinds.size === 1 ? Array.from(kinds)[0] : "mixed";
   }
 
   function popupContent(group) {
@@ -80,11 +88,16 @@
     return content;
   }
 
-  function markerIcon(count) {
+  // Markers are plain CSS circles (no images, no inline styles, so the CSP stays strict):
+  // legal help is a filled blue circle, community help is a white circle with a blue ring.
+  // An address with both kinds uses the legal style; its popup tags each provider.
+  function markerIcon(count, kind) {
     const grouped = count > 1;
     const size = grouped ? 26 : 18;
     const circle = document.createElement("span");
-    circle.className = grouped ? "provider-marker provider-marker-group" : "provider-marker";
+    circle.className = "provider-marker" +
+      (grouped ? " provider-marker-group" : "") +
+      (kind === "community" ? " provider-marker-community" : "");
     if (grouped) {
       circle.textContent = String(count);
     }
@@ -175,14 +188,16 @@
     markers.clearLayers();
     const groups = window.SacDirectory.groupByLocation(visibleProviders);
     groups.forEach(function (group) {
+      const kind = groupKind(group);
+      // For example "WEAVE (Community help)", so screen reader users hear the kind too.
       const title = group.providers.length === 1
-        ? group.providers[0].name
+        ? t("map.markerTitle", { name: group.providers[0].name, kind: HELP_TYPE_LABELS[kind] })
         : t("map.groupTitle", { count: group.providers.length });
       const marker = window.L.marker([group.lat, group.lng], {
         title: title,
         alt: title,
         keyboard: true,
-        icon: markerIcon(group.providers.length)
+        icon: markerIcon(group.providers.length, kind)
       });
       marker.bindPopup(popupContent(group));
       markers.addLayer(marker);

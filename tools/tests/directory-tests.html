@@ -130,6 +130,7 @@
 
         const roundTripFilters = {
           q: "  SAC  ",
+          kind: ["community"],
           service: ["Family", "Removal Defense"],
           cost: ["free", "paid"],
           lang: ["English", "Spanish"],
@@ -138,12 +139,79 @@
         };
         const roundTrip = model.readFilters(model.writeFilters(roundTripFilters), knownLanguages);
         assert("readFilters and writeFilters round trip repeated values", JSON.stringify(roundTrip) ===
-          JSON.stringify({ q: "SAC", service: ["Family", "Removal Defense"], cost: ["free", "paid"], lang: ["English", "Spanish"], type: ["NGO"], county: ["Yolo"] }));
+          JSON.stringify({ q: "SAC", kind: ["community"], service: ["Family", "Removal Defense"], cost: ["free", "paid"], lang: ["English", "Spanish"], type: ["NGO"], county: ["Yolo"] }));
         assert("writeFilters uses the shared URL encoding for service tags",
           model.writeFilters({ q: "", service: ["Removal Defense"], cost: [], lang: [], type: [] }) === "service=Removal%20Defense");
-        const unknownValues = model.readFilters("?service=Employment&service=Citizenship&cost=urgent&type=Agency&lang=Klingon&county=Alameda&unknown=x", knownLanguages);
+        const unknownValues = model.readFilters("?kind=medical&service=Employment&service=Citizenship&cost=urgent&type=Agency&lang=Klingon&county=Alameda&unknown=x", knownLanguages);
         assert("unknown URL values are ignored", JSON.stringify(unknownValues) ===
-          JSON.stringify({ q: "", service: ["Citizenship"], cost: [], lang: [], type: [], county: [] }));
+          JSON.stringify({ q: "", kind: [], service: ["Citizenship"], cost: [], lang: [], type: [], county: [] }));
+
+        // ---------- Kind of help: legal help and community help ----------
+        // A separate list, so the counts checked above stay the same.
+        const communitySample = {
+          id: "echo",
+          name: "Echo Community Center",
+          city: "Sacramento",
+          state: "CA",
+          county: "Sacramento",
+          services: ["Housing", "Education", "Referrals"],
+          importedType: "NGO",
+          providerType: "community",
+          helpType: "community",
+          reviewed: true,
+          lastVerified: "2026-12-08",
+          cost: "free",
+          languages: ["English", "Arabic"],
+          description: "English classes and housing help.",
+          reviewNote: null
+        };
+        const legalSample = Object.assign({}, sampleProviders[0], { id: "foxtrot", name: "Foxtrot Legal", helpType: "legal" });
+        const mixed = sampleProviders.concat([communitySample, legalSample]);
+        const mixedFacets = model.facetCounts(mixed);
+        function ids(filters) {
+          return model.filterProviders(mixed, Object.assign({ q: "", kind: [], service: [], cost: [], lang: [], type: [], county: [] }, filters))
+            .map(function (provider) { return provider.id; }).join("|");
+        }
+        assert("helpType community is read as community", model.helpTypeOf(communitySample) === "community");
+        assert("a provider without helpType counts as legal help", model.helpTypeOf(sampleProviders[0]) === "legal");
+        assert("an unknown helpType counts as legal help", model.helpTypeOf({ helpType: "medical" }) === "legal");
+        assert("kind=community keeps only community help", ids({ kind: ["community"] }) === "echo");
+        assert("kind=legal keeps legal help, including providers without helpType",
+          ids({ kind: ["legal"] }) === "alpha|bravo|charlie|delta|foxtrot");
+        assert("both kinds ticked shows everyone", ids({ kind: ["legal", "community"] }).split("|").length === mixed.length);
+        assert("no kind ticked shows everyone", ids({}).split("|").length === mixed.length);
+        assert("kind is ANDed with other groups", ids({ kind: ["community"], cost: ["free"] }) === "echo" &&
+          ids({ kind: ["legal"], service: ["Housing"] }) === "");
+        assert("a community service tag is filterable", ids({ service: ["Housing"] }) === "echo");
+        assert("OR across legal and community service tags", ids({ service: ["Housing", "Removal Defense"] }) === "bravo|echo");
+        assert("kind facet counts add up to all providers",
+          mixedFacets.kind.legal === 5 && mixedFacets.kind.community === 1);
+        assert("community service tags are counted", mixedFacets.service.Housing === 1 && mixedFacets.service.Education === 1);
+        assert("kind count matches the kind filter", mixedFacets.kind.community === ids({ kind: ["community"] }).split("|").length &&
+          mixedFacets.kind.legal === ids({ kind: ["legal"] }).split("|").length);
+        assert("service count matches the service filter for every tag", Object.keys(SERVICE_LABELS).every(function (tag) {
+          const found = ids({ service: [tag] });
+          return mixedFacets.service[tag] === (found ? found.split("|").length : 0);
+        }));
+        const groups = model.serviceTagsByKind();
+        assert("legal service tags are grouped as legal help",
+          groups.legal.join() === "Citizenship,Family,Asylum,DACA,Removal Defense,Humanitarian Relief,Work Visas");
+        assert("community service tags are grouped as community help",
+          groups.community.join() === "Refugee and newcomer support,Education,Health,Mental health,Family and youth,Jobs,Housing,Food,Safety and abuse support,Referrals");
+        assert("no tag is in both groups", groups.legal.every(function (tag) { return groups.community.indexOf(tag) === -1; }));
+        assert("kind round trips through the URL", model.writeFilters({ q: "", kind: ["legal"] }) === "kind=legal" &&
+          model.readFilters("?kind=community").kind.join() === "community");
+        assert("q matches a community service name", ids({ q: "referrals" }) === "echo");
+        const echoRow = model.rowModel(communitySample);
+        assert("community row has the Community help tag and English description",
+          echoRow.helpType === "community" && echoRow.helpTypeLabel === "Community help" &&
+          echoRow.description === "English classes and housing help.");
+        assert("community row labels its tags Services; legal rows say Helps with",
+          echoRow.servicesLabel === "Services" && alphaRow.servicesLabel === "Helps with");
+        assert("community row lists community service names", echoRow.servicesList === "Housing, Education, Referrals");
+        assert("legal row has the Legal help tag", bravoRow.helpType === "legal" && bravoRow.helpTypeLabel === "Legal help");
+        assert("community credential label says it does not give immigration legal advice",
+          echoRow.credentialLine === "Community organization (does not give immigration legal advice)");
 
         assert("facet counts include all visible providers by service", facets.service.Citizenship === 2 && facets.service.Family === 1);
         // Imported cost data is unverified, so cost counts and the cost filter use reviewed providers only.
@@ -321,12 +389,52 @@
           assert("Escape closes the open filter panel and returns focus to the Filters button",
             opened && toggle.getAttribute("aria-expanded") === "false" && doc.activeElement === toggle);
 
+          directory.remove();
+
+          // Kind of help filter on the real data.
+          const community = await loadFrame("../../site/directory.html?kind=community&hl=en");
+          const cdoc = community.contentDocument;
+          await waitFor(function () { return !cdoc.getElementById("provider-results").hidden; });
+          const kindLabels = Array.from(cdoc.querySelectorAll("#kind-filters .filter-option")).map(function (label) {
+            return label.textContent;
+          });
+          assert("Kind of help is the first filter group",
+            cdoc.querySelector("#directory-filters").firstElementChild.id === "kind-filters");
+          assert("Kind of help lists Legal help (n) and Community help (n) (" + kindLabels.join(", ") + ")",
+            kindLabels.length === 2 && /^Legal help \(\d+\)$/.test(kindLabels[0]) && /^Community help \(\d+\)$/.test(kindLabels[1]));
+          const communityBox = cdoc.querySelector('#kind-filters input[value="community"]');
+          const rows = cdoc.querySelectorAll("#provider-results > li");
+          const communityCount = Number(/\((\d+)\)/.exec(kindLabels[1])[1]);
+          assert("?kind=community ticks Community help and shows only community rows",
+            communityBox.checked && rows.length === communityCount &&
+            Array.from(rows).every(function (row) { return row.querySelector(".kind-tag-community"); }));
+          assert("community rows show a description and a Services label",
+            Array.from(rows).every(function (row) {
+              return row.querySelector(".provider-row-description") &&
+                row.querySelector(".provider-row-facts dt").textContent === "Services";
+            }));
+          const legalServiceTags = Array.from(cdoc.querySelectorAll('#service-filters input')).map(function (box) { return box.value; });
+          const communityServiceTags = Array.from(cdoc.querySelectorAll('#community-service-filters input')).map(function (box) { return box.value; });
+          assert("legal tags are under Type of legal help, community tags under Type of community help",
+            legalServiceTags.length > 0 && communityServiceTags.length > 0 &&
+            legalServiceTags.every(function (tag) { return Object.prototype.hasOwnProperty.call(LEGAL_SERVICE_LABELS, tag); }) &&
+            communityServiceTags.every(function (tag) { return Object.prototype.hasOwnProperty.call(COMMUNITY_SERVICE_LABELS, tag); }));
+          assert("the result sentence names the kind filter",
+            /filtered by: Community help\.$/.test(cdoc.getElementById("results-status").textContent));
+          // Untick Community help and tick Legal help: the URL and rows follow.
+          communityBox.click();
+          cdoc.querySelector('#kind-filters input[value="legal"]').click();
+          const legalRows = cdoc.querySelectorAll("#provider-results .provider-row");
+          assert("ticking Legal help writes kind=legal to the URL and shows legal rows only",
+            new URLSearchParams(community.contentWindow.location.search).getAll("kind").join() === "legal" &&
+            cdoc.querySelectorAll("#provider-results .kind-tag-community").length === 0 && legalRows.length > 0);
+          community.remove();
+
           // The language links keep the full path, so the 404 page (with <base href="/">) links to the same address.
           const about = await loadFrame("../../site/about.html?hl=en");
           const chineseLink = about.contentDocument.querySelector('.language-switch a[hreflang="zh-Hans"]');
           assert("language link keeps the full page path",
             chineseLink.getAttribute("href") === about.contentWindow.location.pathname + "?hl=zh-Hans");
-          directory.remove();
           about.remove();
         }
 

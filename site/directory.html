@@ -41,6 +41,11 @@
             <button class="button button-secondary filters-toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filter-panel" data-i18n="ui.filters">Filters</button>
             <aside class="filter-panel" id="filter-panel" aria-label="Provider filters" data-i18n-attr="aria-label:directory.filterPanel">
               <form id="directory-filters">
+                <!-- Kind of help comes first: legal help and community help are different things. -->
+                <fieldset class="filter-group filter-group-kind" id="kind-filters">
+                  <legend data-i18n="directory.kindOfHelp">Kind of help</legend>
+                  <div class="filter-options"></div>
+                </fieldset>
                 <div class="filter-search">
                   <label for="directory-search" data-i18n="directory.searchLabel">Search by name, city, service or language</label>
                   <input id="directory-search" name="q" type="search" autocomplete="off">
@@ -50,7 +55,11 @@
                   <div class="filter-options"></div>
                 </fieldset>
                 <fieldset class="filter-group" id="service-filters">
-                  <legend data-i18n="directory.typeOfHelp">Type of help</legend>
+                  <legend data-i18n="directory.typeOfLegalHelp">Type of legal help</legend>
+                  <div class="filter-options"></div>
+                </fieldset>
+                <fieldset class="filter-group" id="community-service-filters">
+                  <legend data-i18n="directory.typeOfCommunityHelp">Type of community help</legend>
                   <div class="filter-options"></div>
                 </fieldset>
                 <fieldset class="filter-group" id="cost-filters">
@@ -86,6 +95,15 @@
             </nav>
             <div class="map-panel" id="map-panel" hidden>
               <p class="map-note small muted" data-i18n="directory.mapNote">The list below has the same information as the map.</p>
+              <!-- Map key: the marker styles are drawn with CSS (see .provider-marker in styles.css). -->
+              <div class="map-legend">
+                <h3 class="visually-hidden" data-i18n="directory.mapLegend">Map key</h3>
+                <ul class="map-legend-list">
+                  <li><span class="map-legend-swatch provider-marker" aria-hidden="true"></span> <span data-i18n="helpType.legal">Legal help</span></li>
+                  <li><span class="map-legend-swatch provider-marker provider-marker-community" aria-hidden="true"></span> <span data-i18n="helpType.community">Community help</span></li>
+                  <li><span class="map-legend-swatch provider-marker provider-marker-group" aria-hidden="true">2</span> <span data-i18n="directory.mapLegendGroup">Number: several providers at one address</span></li>
+                </ul>
+              </div>
               <div id="provider-map" class="provider-map" role="region" aria-label="Map of provider offices" data-i18n-attr="aria-label:directory.mapLabel"></div>
               <p id="map-fallback" class="map-fallback" hidden data-i18n="directory.mapFallback">The map could not be loaded. Use the list below.</p>
               <button id="reset-map-view" class="text-button map-reset" type="button" hidden data-i18n="directory.resetMap">Reset map view</button>

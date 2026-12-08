@@ -1,9 +1,24 @@
 // These pure helpers keep URL and provider filtering rules separate from the page.
 (function () {
+  const helpTypeTags = new Set(Object.keys(HELP_TYPE_LABELS));
   const serviceTags = new Set(Object.keys(SERVICE_LABELS));
   const costTags = new Set(Object.keys(COST_LABELS));
   const typeTags = new Set(Object.keys(TYPE_LABELS));
   const countyTags = new Set(Object.keys(COUNTY_LABELS));
+
+  // "legal" or "community". A provider without a helpType counts as legal help,
+  // because the directory started as a list of immigration legal help.
+  function helpTypeOf(provider) {
+    return provider && provider.helpType === "community" ? "community" : "legal";
+  }
+
+  // The English name of a service tag of either kind, so English searches work on the Chinese page.
+  function englishServiceLabel(tag) {
+    const key = ["service." + tag, "communityService." + tag].find(function (candidate) {
+      return SacI18n.has(candidate);
+    });
+    return key ? SacI18n.t(key, null, "en") : "";
+  }
 
   function valuesFor(filters, key) {
     return Array.isArray(filters[key]) ? filters[key] : [];
@@ -21,6 +36,7 @@
 
     return {
       q: params.get("q") || "",
+      kind: readValues("kind", helpTypeTags),
       service: readValues("service", serviceTags),
       cost: readValues("cost", costTags),
       lang: readValues("lang", languages),
@@ -38,6 +54,7 @@
     }
 
     [
+      ["kind", helpTypeTags],
       ["service", serviceTags],
       ["cost", costTags],
       ["lang", null],
@@ -209,6 +226,9 @@
 
   function filterProviders(providers, filters) {
     const query = typeof filters.q === "string" ? filters.q.trim().toLowerCase() : "";
+    const kinds = valuesFor(filters, "kind").filter(function (tag) {
+      return helpTypeTags.has(tag);
+    });
     const services = valuesFor(filters, "service").filter(function (tag) {
       return serviceTags.has(tag);
     });
@@ -238,9 +258,7 @@
           providerServices.map(function (tag) {
             return SERVICE_LABELS[tag] || "";
           }),
-          providerServices.map(function (tag) {
-            return SacI18n.has("service." + tag) ? SacI18n.t("service." + tag, null, "en") : "";
-          }),
+          providerServices.map(englishServiceLabel),
           providerLanguages,
           // Language names in the reader's language, so "西班牙语" finds Spanish speakers.
           providerLanguages.map(function (language) {
@@ -254,6 +272,11 @@
         if (!matchesQuery) {
           return false;
         }
+      }
+
+      // Both kinds ticked (or neither) shows everything.
+      if (kinds.length && !kinds.includes(helpTypeOf(provider))) {
+        return false;
       }
 
       if (services.length && !services.some(function (tag) {
@@ -289,6 +312,7 @@
 
   function facetCounts(providers) {
     const counts = {
+      kind: {},
       service: {},
       cost: {},
       language: {},
@@ -296,6 +320,9 @@
       county: {}
     };
 
+    Object.keys(HELP_TYPE_LABELS).forEach(function (tag) {
+      counts.kind[tag] = 0;
+    });
     Object.keys(SERVICE_LABELS).forEach(function (tag) {
       counts.service[tag] = 0;
     });
@@ -310,6 +337,7 @@
     });
 
     providers.forEach(function (provider) {
+      counts.kind[helpTypeOf(provider)] += 1;
       (Array.isArray(provider.services) ? provider.services : []).forEach(function (tag) {
         if (serviceTags.has(tag)) {
           counts.service[tag] += 1;
@@ -379,8 +407,16 @@
     const languageMore = languages.length > 4 ? fillText(UI_TEXT.moreLanguages, { count: languages.length - 4 }) : "";
     const locationParts = [provider.city, COUNTY_LABELS[provider.county] || provider.state].filter(Boolean);
 
+    const helpType = helpTypeOf(provider);
+    const description = typeof provider.description === "string" ? provider.description.trim() : "";
+
     return {
       name: provider.name,
+      // "legal" or "community", and its tag text ("Legal help" or "Community help").
+      helpType: helpType,
+      helpTypeLabel: HELP_TYPE_LABELS[helpType] || "",
+      // Provider descriptions are written in English in providers.json.
+      description: description,
       href: SacI18n.href("provider.html?id=" + encodeURIComponent(provider.id)),
       locationLine: UI_TEXT.officePrefix + locationParts.join(", "),
       servicesLine: services.join(" · "),
@@ -402,6 +438,8 @@
         locationParts.join(", ")
       ].filter(Boolean).join(" \u00b7 "),
       servicesList: services.join(separator),
+      // Community rows say "Services"; legal rows say "Helps with".
+      servicesLabel: helpType === "community" ? UI_TEXT.services : UI_TEXT.helpsWith,
       languagesList: languages.join(separator),
       websiteUrl: typeof provider.website === "string" ? provider.website.trim() : "",
       websiteHost: hostnameOf(provider.website),
@@ -411,7 +449,17 @@
     };
   }
 
+  // Service tags split by kind of help, in dictionary order: { legal: [...], community: [...] }.
+  function serviceTagsByKind() {
+    return {
+      legal: Object.keys(LEGAL_SERVICE_LABELS),
+      community: Object.keys(COMMUNITY_SERVICE_LABELS)
+    };
+  }
+
   window.SacDirectory = Object.freeze({
+    helpTypeOf: helpTypeOf,
+    serviceTagsByKind: serviceTagsByKind,
     visibleProviders: visibleProviders,
     readFilters: readFilters,
     writeFilters: writeFilters,
