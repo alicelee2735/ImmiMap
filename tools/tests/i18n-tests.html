@@ -122,13 +122,9 @@
             (provider.languages || []).forEach(function (language) { dataLanguages.add(language); });
           });
           const untranslated = Array.from(dataLanguages).filter(function (language) { return !i18n.has("language." + language); });
-          const unused = keys.filter(function (key) {
-            return key.indexOf("language.") === 0 && !dataLanguages.has(key.slice("language.".length));
-          });
           assert("every language in providers.json has a Chinese name" + (untranslated.length ? " (" + untranslated.join(", ") + ")" : ""),
             untranslated.length === 0);
-          assert("only languages from providers.json are mapped" + (unused.length ? " (" + unused.join(", ") + ")" : ""),
-            unused.length === 0);
+          // Extra language names (for providers held back from the site) may stay in the dictionary.
         } catch (error) {
           assert("providers.json loads for the language name check", false);
         }

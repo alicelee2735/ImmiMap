@@ -29,12 +29,14 @@ service.Asylum,"home, directory, provider",Asylum and refugees,庇护与难民,
 service.DACA,"home, directory, provider",DACA,DACA（童年入境暂缓遣返）,DACA kept in English with the common Chinese explanation.
 service.Removal Defense,"home, directory, provider",Deportation defense,驱逐出境辩护,Also 递解出境辩护 or 驱逐辩护.
 service.Humanitarian Relief,"home, directory, provider",Humanitarian relief,人道主义救济,Also seen as 人道主义救助 or 人道援助.
+service.Work Visas,"home, directory, provider",Work visas,工作签证与职业移民,"Covers H-1B, PERM and employment-based green cards. 职业移民 = employment-based immigration."
 serviceDescription.Citizenship,home,Becoming a U.S. citizen,成为美国公民,
 serviceDescription.Family,home,Getting permanent residence through a family member,通过家庭成员获得永久居民身份,
 serviceDescription.Asylum,home,Protection if you are fleeing persecution,如果您为逃避迫害而离开本国，可寻求保护,
 serviceDescription.DACA,home,First-time and renewal applications,首次申请和续期申请,
 serviceDescription.Removal Defense,home,Help if you are in deportation proceedings or detained,如果您正面临驱逐出境程序或被拘留，可在此获得帮助,
 serviceDescription.Humanitarian Relief,home,"Other legal protections, such as for some crime victims",其他法律保护，例如针对某些犯罪受害者的保护,
+serviceDescription.Work Visas,home,Visas and green cards through a job or employer,通过工作或雇主申请签证和绿卡,
 cost.free,"directory, provider",Free,免费,
 cost.low_cost,"directory, provider",Low-cost,低收费,
 cost.paid,"directory, provider",Paid,收费,
@@ -68,6 +70,11 @@ language.Bengali,"directory, provider (language names)",Bengali,孟加拉语,
 language.Burmese,"directory, provider (language names)",Burmese,缅甸语,
 language.Somali,"directory, provider (language names)",Somali,索马里语,
 language.Urdu,"directory, provider (language names)",Urdu,乌尔都语,
+language.Punjabi,"directory, provider (language names)",Punjabi,旁遮普语,
+language.Chinese,"directory, provider (language names)",Chinese,中文,"The provider says only ""Chinese"", not which dialect."
+language.Dari,"directory, provider (language names)",Dari,达利语,
+language.Pashto,"directory, provider (language names)",Pashto,普什图语,
+language.Ukrainian,"directory, provider (language names)",Ukrainian,乌克兰语,
 review.reviewedOn,"home, directory, provider","Reviewed by SacCompass, {date}",SacCompass 已于 {date} 审核,Spaces around the date follow your example. 审核 could also be 核实.
 review.reviewed,"home, directory, provider",Reviewed by SacCompass,已由 SacCompass 审核,
 review.unreviewed,"home, directory, provider",Unreviewed,未审核,
