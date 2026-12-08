@@ -17,7 +17,7 @@
     },
     {
       "source": "/zh/map",
-      "destination": "/directory.html?lang=zh-Hans",
+      "destination": "/directory.html?hl=zh-Hans",
       "permanent": false
     },
     {
@@ -32,7 +32,7 @@
     },
     {
       "source": "/zh/visa-bulletin",
-      "destination": "/visa-bulletin.html?lang=zh-Hans",
+      "destination": "/visa-bulletin.html?hl=zh-Hans",
       "permanent": false
     },
     {
@@ -47,7 +47,7 @@
     },
     {
       "source": "/zh/processing",
-      "destination": "/visa-bulletin.html?lang=zh-Hans",
+      "destination": "/visa-bulletin.html?hl=zh-Hans",
       "permanent": false
     },
     {
@@ -62,7 +62,7 @@
     },
     {
       "source": "/zh/processing-times",
-      "destination": "/visa-bulletin.html?lang=zh-Hans",
+      "destination": "/visa-bulletin.html?hl=zh-Hans",
       "permanent": false
     },
     {
@@ -77,7 +77,7 @@
     },
     {
       "source": "/zh/about",
-      "destination": "/about.html?lang=zh-Hans",
+      "destination": "/about.html?hl=zh-Hans",
       "permanent": false
     },
     {
@@ -92,7 +92,7 @@
     },
     {
       "source": "/zh/contact",
-      "destination": "/about.html?lang=zh-Hans",
+      "destination": "/about.html?hl=zh-Hans",
       "permanent": false
     },
     {
@@ -107,7 +107,7 @@
     },
     {
       "source": "/zh/how-we-verify",
-      "destination": "/about.html?lang=zh-Hans",
+      "destination": "/about.html?hl=zh-Hans",
       "permanent": false
     },
     {
@@ -122,7 +122,7 @@
     },
     {
       "source": "/zh/legal",
-      "destination": "/about.html?lang=zh-Hans",
+      "destination": "/about.html?hl=zh-Hans",
       "permanent": false
     },
     {
@@ -137,7 +137,7 @@
     },
     {
       "source": "/zh/know-your-rights",
-      "destination": "/about.html?lang=zh-Hans",
+      "destination": "/about.html?hl=zh-Hans",
       "permanent": false
     },
     {
@@ -147,7 +147,7 @@
     },
     {
       "source": "/zh",
-      "destination": "/?lang=zh-Hans",
+      "destination": "/?hl=zh-Hans",
       "permanent": false
     }
   ]

@@ -15,7 +15,7 @@ const SITE_TEXT = {
 };
 
 // Each language is named in its own script (endonyms). Translation is added in a later step;
-// for now the Chinese link only adds ?lang=zh-Hans to the current page.
+// for now the Chinese link only adds ?hl=zh-Hans (not "lang", which the directory uses for its language filter) to the current page.
 const SITE_LANGUAGES = [
   { code: "en", name: "English" },
   { code: "zh-Hans", name: "简体中文" }
@@ -33,15 +33,15 @@ const SITE_LANGUAGES = [
   function languageHref(code) {
     const params = new URLSearchParams(window.location.search);
     if (code === "en") {
-      params.delete("lang");
+      params.delete("hl");
     } else {
-      params.set("lang", code);
+      params.set("hl", code);
     }
     const query = params.toString();
     return pageName + (query ? "?" + query : "");
   }
 
-  const activeLanguage = new URLSearchParams(window.location.search).get("lang") === "zh-Hans"
+  const activeLanguage = new URLSearchParams(window.location.search).get("hl") === "zh-Hans"
     ? "zh-Hans"
     : "en";
   const languageLinks = SITE_LANGUAGES.map(function (language) {
