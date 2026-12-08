@@ -7,6 +7,7 @@
     <title data-i18n="meta.visaBulletin.title">Visa Bulletin | SacCompass</title>
     <meta name="theme-color" content="#1D4E89">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!-- Open Graph: how the page looks when a link is shared. -->
     <meta property="og:type" content="website">
@@ -58,14 +59,15 @@
             <a href="?chart=datesForFiling" data-chart="datesForFiling" data-i18n="visaBulletin.chart.datesForFiling">Dates for filing</a>
           </nav>
           <p class="small muted" id="chart-explainer"></p>
-          <div class="table-scroll">
+          <!-- tabindex lets keyboard users scroll a wide table on small screens; the caption names the region. -->
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="family-caption">
             <table class="bulletin-table" id="family-table">
-              <caption data-i18n="visaBulletin.familyGroup">Family-sponsored</caption>
+              <caption id="family-caption" data-i18n="visaBulletin.familyGroup">Family-sponsored</caption>
             </table>
           </div>
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="employment-caption">
             <table class="bulletin-table" id="employment-table">
-              <caption data-i18n="visaBulletin.employmentGroup">Employment-based</caption>
+              <caption id="employment-caption" data-i18n="visaBulletin.employmentGroup">Employment-based</caption>
             </table>
           </div>
         </section>

@@ -1438,6 +1438,65 @@ input[type="checkbox"] {
   }
 }
 
+/* Phones: every link or button you tap alone is at least 44px tall (WCAG 2.5.5).
+   Links inside running text are left as they are. */
+@media (max-width: 767px) {
+  .skip-link {
+    padding-block: 12px;
+  }
+
+  .language-switch a,
+  .footer-links a,
+  .home-list-more a,
+  .provider-back-link,
+  .not-found-page li > a,
+  #provider-content > a,
+  .text-button,
+  .filter-remove {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .footer-links {
+    column-gap: 20px;
+  }
+
+  .filter-option {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  /* Two equal halves, so long labels (such as the Chinese chart names) wrap
+     inside the switch instead of pushing the second half onto its own line. */
+  .view-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 420px;
+  }
+
+  .view-toggle a {
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Website links in result rows and on the provider page: a taller tap area
+     that does not move the text (the negative margin cancels the padding). */
+  .provider-row-facts dd > a,
+  .provider-fact dd > a {
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+
+  .provider-map .leaflet-control-zoom a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+  }
+}
+
 /* Very narrow phones: stack the fact labels above their values. */
 @media (max-width: 420px) {
   .provider-row-facts {

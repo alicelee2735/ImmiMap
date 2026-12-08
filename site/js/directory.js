@@ -447,6 +447,14 @@
     filtersToggle.focus();
   });
 
+  // Escape closes the open filter panel on small screens and returns focus to the Filters button.
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && filtersToggle.getAttribute("aria-expanded") === "true") {
+      toggleFilterPanel(false);
+      filtersToggle.focus();
+    }
+  });
+
   languageToggle.addEventListener("click", function () {
     allLanguagesExpanded = !allLanguagesExpanded;
     updateLanguageToggle();

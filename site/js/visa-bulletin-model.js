@@ -70,10 +70,32 @@
     if (cutoff === "U") {
       return { status: "unavailable" };
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(priorityDate || "") || !/^\d{4}-\d{2}-\d{2}$/.test(cutoff || "")) {
+    if (!isRealDate(priorityDate) || !isRealDate(cutoff)) {
       return { status: "invalid" };
     }
     return priorityDate < cutoff ? { status: "eligible" } : { status: "waiting" };
+  }
+
+  // True for a real calendar date written YYYY-MM-DD (so "2020-02-30" or "2020-13-01" is false).
+  function isRealDate(value) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+    if (!match) {
+      return false;
+    }
+    const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+    return date.getUTCFullYear() === Number(match[1]) &&
+      date.getUTCMonth() === Number(match[2]) - 1 &&
+      date.getUTCDate() === Number(match[3]);
+  }
+
+  // Checks what the reader typed before comparing: "ok", "invalid" (not a full real date,
+  // for example a six-digit year) or "future" (after today; a priority date is always in the past).
+  // today is "YYYY-MM-DD".
+  function validatePriorityDate(value, today) {
+    if (!isRealDate(value)) {
+      return "invalid";
+    }
+    return value > today ? "future" : "ok";
   }
 
   window.SacBulletin = Object.freeze({
@@ -82,6 +104,8 @@
     CHART_LABELS: CHART_LABELS,
     formatCutoff: formatCutoff,
     formatMonth: formatMonth,
-    checkPriorityDate: checkPriorityDate
+    checkPriorityDate: checkPriorityDate,
+    isRealDate: isRealDate,
+    validatePriorityDate: validatePriorityDate
   });
 })();

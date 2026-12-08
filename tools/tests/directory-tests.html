@@ -288,9 +288,55 @@
           JSON.stringify(model.readinessSummary([])) ===
             JSON.stringify({ total: 0, reviewed: 0, unreviewed: 0, readyToPublish: 0 }));
 
-        const summary = document.getElementById("test-summary");
-        summary.textContent = passed + " passed, " + failed + " failed.";
-        summary.setAttribute("role", failed ? "alert" : "status");
+        // Page checks: load real site pages in a phone-width frame and try the controls.
+        function loadFrame(src) {
+          return new Promise(function (resolve) {
+            const frame = document.createElement("iframe");
+            frame.title = "Page under test";
+            frame.style.width = "390px";
+            frame.style.height = "600px";
+            frame.addEventListener("load", function () { resolve(frame); }, { once: true });
+            frame.src = src;
+            document.body.appendChild(frame);
+          });
+        }
+        function waitFor(check) {
+          return new Promise(function (resolve) {
+            const started = Date.now();
+            (function poll() {
+              if (check() || Date.now() - started > 5000) { resolve(); } else { setTimeout(poll, 50); }
+            })();
+          });
+        }
+
+        async function pageChecks() {
+          const directory = await loadFrame("../../site/directory.html?hl=en");
+          const doc = directory.contentDocument;
+          await waitFor(function () { return !doc.getElementById("provider-results").hidden; });
+          const toggle = doc.getElementById("filters-toggle");
+          toggle.click();
+          const opened = toggle.getAttribute("aria-expanded") === "true";
+          doc.getElementById("directory-search").focus();
+          doc.dispatchEvent(new directory.contentWindow.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+          assert("Escape closes the open filter panel and returns focus to the Filters button",
+            opened && toggle.getAttribute("aria-expanded") === "false" && doc.activeElement === toggle);
+
+          // The language links keep the full path, so the 404 page (with <base href="/">) links to the same address.
+          const about = await loadFrame("../../site/about.html?hl=en");
+          const chineseLink = about.contentDocument.querySelector('.language-switch a[hreflang="zh-Hans"]');
+          assert("language link keeps the full page path",
+            chineseLink.getAttribute("href") === about.contentWindow.location.pathname + "?hl=zh-Hans");
+          directory.remove();
+          about.remove();
+        }
+
+        pageChecks().catch(function (error) {
+          assert("page checks ran without errors (" + error.message + ")", false);
+        }).then(function () {
+          const summary = document.getElementById("test-summary");
+          summary.textContent = passed + " passed, " + failed + " failed.";
+          summary.setAttribute("role", failed ? "alert" : "status");
+        });
       });
     </script>
   </head>

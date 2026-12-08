@@ -151,6 +151,20 @@
       return;
     }
     result.textContent = "";
+
+    // A date that is not real or is in the future gets a plain message instead of a comparison.
+    const now = new Date();
+    const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0")].join("-");
+    const validity = model.validatePriorityDate(priorityDate, today);
+    dateInput.setAttribute("aria-invalid", String(validity !== "ok"));
+    if (validity !== "ok") {
+      result.appendChild(document.createElement("p")).textContent =
+        t(validity === "future" ? "visaBulletin.dateFuture" : "visaBulletin.dateInvalid");
+      result.hidden = false;
+      return;
+    }
+
     ["finalAction", "datesForFiling"].forEach(function (chartKey) {
       const line = document.createElement("p");
       line.textContent = sentenceFor(chartKey, category, countrySelect.value, priorityDate);

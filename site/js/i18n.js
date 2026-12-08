@@ -418,6 +418,14 @@ const SAC_STRINGS = {
     en: "{chart}: not yet. The cutoff is {cutoff}, and your date needs to be earlier than that.",
     "zh-Hans": "{chart}：还没有排到。截止日期是 {cutoff}，您的日期需要早于这个日期。"
   },
+  "visaBulletin.dateInvalid": {
+    en: "Please enter your priority date as a full date: month, day and year.",
+    "zh-Hans": "请输入完整的优先日期：年、月、日。"
+  },
+  "visaBulletin.dateFuture": {
+    en: "That date is in the future. A priority date is always in the past. Please check the date on your notice.",
+    "zh-Hans": "这个日期还没有到。优先日期一定是过去的日期，请核对您通知书上的日期。"
+  },
   "visaBulletin.resultNote": {
     en: "This compares dates only. It cannot tell you whether you qualify. Ask a licensed attorney or DOJ-accredited representative about your case.",
     "zh-Hans": "这里只比较日期，无法判断您是否符合申请条件。请就您的案件咨询持牌律师或美国司法部认证代表。"

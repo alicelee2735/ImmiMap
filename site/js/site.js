@@ -19,10 +19,12 @@ const SITE_LANGUAGES = [
 
   // Link to the same page in another language, keeping other query values (such as a provider id
   // or directory filters). English also gets ?hl=en, so it replaces a saved Chinese choice.
+  // The full path is used (not just the file name) so the 404 page, which has <base href="/">,
+  // links back to the same missing address instead of a different one.
   function languageHref(code) {
     const params = new URLSearchParams(window.location.search);
     params.set("hl", code);
-    return pageName + "?" + params.toString().replace(/\+/g, "%20");
+    return window.location.pathname + "?" + params.toString().replace(/\+/g, "%20");
   }
 
   // Internal link in the reader's language (adds ?hl=zh-Hans when Chinese is active).
