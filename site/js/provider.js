@@ -3,6 +3,7 @@
   const heading = document.getElementById("provider-heading");
   const content = document.getElementById("provider-content");
   const backLink = document.getElementById("provider-back-link");
+  const metaLine = document.getElementById("provider-meta");
   const providerId = new URLSearchParams(window.location.search).get("id");
 
   function element(tagName, className, text) {
@@ -93,14 +94,17 @@
   function renderProvider(provider) {
     document.title = provider.name + " | SacCompass";
     heading.textContent = provider.name;
+    const row = window.SacDirectory.rowModel(provider);
+    if (row.metaLine) {
+      metaLine.textContent = row.metaLine;
+      metaLine.hidden = false;
+    }
+
+    // Review status first, so people know how far to trust the details below.
+    content.appendChild(window.SacProviderRow.statusLine(row));
+
     const credential = addCredentialBlock(provider);
     content.appendChild(credential);
-
-    if (SAC_CONFIG.SHOW_UNREVIEWED && provider.reviewed !== true) {
-      const notice = element("div", "provider-unreviewed-note");
-      notice.appendChild(element("p", "", "Unreviewed"));
-      content.appendChild(notice);
-    }
 
     const description = valueOrMissing(provider.description);
     if (description) {
@@ -109,10 +113,11 @@
 
     const glance = addSection(content, "At a glance", "provider-glance");
     const facts = element("dl", "provider-facts");
-    const cost = COST_LABELS[provider.cost] || "";
+    // Imported cost data is unverified, so cost is only shown once a provider is reviewed.
+    const cost = row.shownCost;
     const languages = Array.isArray(provider.languages) ? provider.languages.join(", ") : "";
-    addDefinitionRow(facts, "Cost", cost);
-    addDefinitionRow(facts, "Languages", languages);
+    addDefinitionRow(facts, UI_TEXT.cost, cost);
+    addDefinitionRow(facts, UI_TEXT.languages, languages);
     addDefinitionRow(facts, "Who can use this service", valueOrMissing(provider.eligibility));
     addDefinitionRow(facts, "Office", valueOrMissing(provider.address));
     addDefinitionRow(facts, "Service area", valueOrMissing(provider.serviceAreaNote));
@@ -124,7 +129,7 @@
       addExternalAttributes(websiteValue, website);
       websiteValue.appendChild(element("span", "visually-hidden", " (opens in a new tab)"));
     }
-    addDefinitionRow(facts, "Website", website ? website : "", websiteValue);
+    addDefinitionRow(facts, UI_TEXT.website, website ? website : "", websiteValue);
     glance.appendChild(facts);
 
     const help = addSection(content, "Help offered", "provider-help");

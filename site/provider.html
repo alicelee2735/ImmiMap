@@ -5,11 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Provider information from SacCompass.">
     <title>Provider | SacCompass</title>
+    <meta name="theme-color" content="#1D4E89">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <!-- Open Graph: how the page looks when a link is shared. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Provider | SacCompass">
+    <meta property="og:description" content="Provider information from SacCompass.">
+    <meta property="og:image" content="https://saccompass.vercel.app/og-image.png">
     <link rel="stylesheet" href="css/styles.css">
     <script defer src="js/config.js"></script>
     <script defer src="js/site.js"></script>
     <script defer src="js/labels.js"></script>
     <script defer src="js/directory-model.js"></script>
+    <script defer src="js/provider-row.js"></script>
     <script defer src="js/provider.js"></script>
   </head>
   <body>
@@ -20,6 +29,7 @@
       <article class="container provider-reading-column">
         <a id="provider-back-link" class="provider-back-link" href="directory.html">← Back to results</a>
         <h1 id="provider-heading">Loading provider…</h1>
+        <p id="provider-meta" class="provider-meta" hidden></p>
         <div id="provider-content"></div>
       </article>
     </main>

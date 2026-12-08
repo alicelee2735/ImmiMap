@@ -1,6 +1,26 @@
-// Add visible provider counts to the service links when local data is available.
+// Add visible provider counts to the service links, and list the reviewed providers under the search.
 (function () {
   const serviceList = document.getElementById("service-list");
+  const reviewedList = document.getElementById("reviewed-providers");
+  const reviewedEmpty = document.getElementById("reviewed-empty");
+  const allLink = document.getElementById("all-providers-link");
+
+  // Reviewed providers first, A to Z. The full list stays on the directory page.
+  function renderReviewed(visibleProviders) {
+    const reviewed = visibleProviders.filter(function (provider) {
+      return provider.reviewed === true;
+    }).sort(function (first, second) {
+      return first.name.localeCompare(second.name);
+    });
+    reviewedList.replaceChildren();
+    reviewed.forEach(function (provider) {
+      reviewedList.appendChild(window.SacProviderRow.create(provider, 3));
+    });
+    reviewedList.hidden = reviewed.length === 0;
+    reviewedEmpty.textContent = UI_TEXT.noReviewedYet;
+    reviewedEmpty.hidden = reviewed.length > 0;
+    allLink.textContent = fillText(UI_TEXT.seeAllProviders, { total: visibleProviders.length });
+  }
 
   fetch("data/providers.json")
     .then(function (response) {
@@ -16,6 +36,8 @@
         : providers.filter(function (provider) {
             return provider.reviewed === true;
           });
+
+      renderReviewed(visibleProviders);
 
       let visibleCategories = 0;
       serviceList.querySelectorAll("li").forEach(function (item) {

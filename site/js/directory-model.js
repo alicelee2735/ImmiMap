@@ -255,7 +255,8 @@
         return false;
       }
 
-      if (costs.length && !costs.includes(provider.cost)) {
+      // Imported cost data is unverified, so the cost filter only matches reviewed providers.
+      if (costs.length && !(provider.reviewed === true && costs.includes(provider.cost))) {
         return false;
       }
 
@@ -307,7 +308,8 @@
           counts.service[tag] += 1;
         }
       });
-      if (costTags.has(provider.cost)) {
+      // Count cost only for reviewed providers, to match the cost filter above.
+      if (provider.reviewed === true && costTags.has(provider.cost)) {
         counts.cost[provider.cost] += 1;
       }
       if (typeTags.has(provider.importedType)) {
@@ -340,6 +342,27 @@
     return "Last checked " + formatted;
   }
 
+  // "December 2026" from "2026-12-06"; empty when the date is missing or invalid.
+  function monthYear(value) {
+    if (!formatDate(value)) {
+      return "";
+    }
+    return new Intl.DateTimeFormat("en-US", {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC"
+    }).format(new Date(value.trim()));
+  }
+
+  // The status line under each provider: a reviewed tag with its month, or the unreviewed note.
+  function reviewLine(provider) {
+    if (provider.reviewed !== true) {
+      return REVIEW_LABELS.unreviewed;
+    }
+    const month = monthYear(provider.lastVerified);
+    return month ? fillText(REVIEW_LABELS.reviewedOn, { date: month }) : REVIEW_LABELS.reviewed;
+  }
+
   function rowModel(provider) {
     const services = (Array.isArray(provider.services) ? provider.services : [])
       .filter(function (tag) {
@@ -368,7 +391,20 @@
           ? "Check date not recorded"
           : "",
       unreviewed: provider.reviewed !== true,
-      reviewNote: provider.reviewNote
+      reviewNote: provider.reviewNote,
+      // Fields for the redesigned result row.
+      metaLine: [
+        TYPE_LABELS[provider.importedType] || "",
+        CREDENTIAL_LABELS[provider.providerType] || "",
+        locationParts.join(", ")
+      ].filter(Boolean).join(" \u00b7 "),
+      servicesList: services.join(", "),
+      languagesList: languages.join(", "),
+      websiteUrl: typeof provider.website === "string" ? provider.website.trim() : "",
+      websiteHost: hostnameOf(provider.website),
+      // Imported cost data is unverified: only reviewed providers show a cost.
+      shownCost: provider.reviewed === true ? (COST_LABELS[provider.cost] || "") : "",
+      reviewLine: reviewLine(provider)
     };
   }
 
@@ -383,6 +419,7 @@
     groupByLocation: groupByLocation,
     hostnameOf: hostnameOf,
     formatDate: formatDate,
+    monthYear: monthYear,
     missingFields: missingFields,
     readinessSummary: readinessSummary,
     filterProviders: filterProviders,

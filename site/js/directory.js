@@ -107,8 +107,8 @@
     const hiddenCount = Math.max(0, languageRows.length - 6);
     languageToggle.setAttribute("aria-expanded", String(allLanguagesExpanded));
     languageToggle.textContent = allLanguagesExpanded
-      ? "Show fewer languages"
-      : "Show all languages (" + hiddenCount + ")";
+      ? UI_TEXT.showFewerLanguages
+      : fillText(UI_TEXT.showAllLanguages, { count: hiddenCount });
     languageRows.forEach(function (row, index) {
       row.hidden = index >= 6 && !allLanguagesExpanded;
     });
@@ -150,7 +150,7 @@
 
   function updateMobileControls() {
     const count = activeFilterCount();
-    filtersToggle.textContent = count ? "Filters (" + count + ")" : "Filters";
+    filtersToggle.textContent = count ? fillText(UI_TEXT.filtersWithCount, { count: count }) : UI_TEXT.filters;
   }
 
   function updateViewToggle() {
@@ -181,7 +181,12 @@
     button.className = "text-button filter-remove";
     button.dataset.filterGroup = group;
     button.dataset.filterValue = value;
-    button.textContent = label + " (remove)";
+    button.textContent = label;
+    // The visible chip shows the filter name; screen readers also hear "(remove)".
+    button.appendChild(Object.assign(document.createElement("span"), {
+      className: "visually-hidden",
+      textContent: UI_TEXT.removeSuffix
+    }));
     return button;
   }
 
@@ -194,11 +199,12 @@
 
     activeFilters.hidden = false;
     const prefix = document.createElement("span");
-    prefix.textContent = "Filtered by:";
+    prefix.className = "active-filters-label";
+    prefix.textContent = UI_TEXT.filteredBy;
     activeFilters.appendChild(prefix);
 
     if (state.filters.q.trim()) {
-      activeFilters.appendChild(makeRemoveButton("q", state.filters.q, "Search: " + state.filters.q));
+      activeFilters.appendChild(makeRemoveButton("q", state.filters.q, fillText(UI_TEXT.searchChip, { query: state.filters.q })));
     }
     state.filters.service.forEach(function (tag) {
       activeFilters.appendChild(makeRemoveButton("service", tag, SERVICE_LABELS[tag]));
@@ -219,41 +225,40 @@
     const clearButton = document.createElement("button");
     clearButton.type = "button";
     clearButton.className = "text-button clear-filters";
-    clearButton.textContent = "Clear all";
+    clearButton.textContent = UI_TEXT.clearAll;
     activeFilters.appendChild(clearButton);
   }
 
-  function appendParagraph(parent, text, className) {
-    if (!text) {
-      return;
-    }
-    const paragraph = document.createElement("p");
-    paragraph.className = className || "";
-    paragraph.textContent = text;
-    parent.appendChild(paragraph);
+  // Names of the active filters, in the order they appear in the sidebar, for the count sentence.
+  function activeFilterNames() {
+    return [].concat(
+      state.filters.county.map(function (tag) { return COUNTY_LABELS[tag]; }),
+      state.filters.service.map(function (tag) { return SERVICE_LABELS[tag]; }),
+      state.filters.cost.map(function (tag) { return COST_LABELS[tag]; }),
+      state.filters.lang.slice(),
+      state.filters.type.map(function (tag) { return TYPE_LABELS[tag]; })
+    ).filter(Boolean);
   }
 
-  function createProviderRow(provider) {
-    const row = window.SacDirectory.rowModel(provider);
-    const item = document.createElement("li");
-    const nameLink = document.createElement("a");
-    const typeLine = [row.typeLine, row.credentialLine].filter(Boolean).join(" · ");
-    const metaLine = [row.costLabel, row.languagesLine, row.checkedLine].filter(Boolean).join(" · ");
-
-    nameLink.className = "provider-name";
-    nameLink.href = row.href;
-    nameLink.textContent = row.name;
-    item.appendChild(nameLink);
-    appendParagraph(item, row.locationLine, "provider-location");
-    appendParagraph(item, row.servicesLine, "provider-services");
-    appendParagraph(item, typeLine, "provider-type");
-    appendParagraph(item, metaLine, "provider-meta");
-
-    if (SAC_CONFIG.SHOW_UNREVIEWED && row.unreviewed) {
-      appendParagraph(item, "Unreviewed", "provider-unreviewed");
+  // A plain sentence, for example: Showing 1 to 10 of 34 providers matching "davis", filtered by: Spanish.
+  function countSentence(page) {
+    let sentence;
+    if (page.total === 0) {
+      sentence = UI_TEXT.countNone;
+    } else if (page.pageCount > 1) {
+      sentence = fillText(UI_TEXT.countPage, { from: page.from, to: page.to, total: page.total });
+    } else {
+      sentence = page.total === 1 ? UI_TEXT.countOne : fillText(UI_TEXT.countMany, { total: page.total });
     }
-
-    return item;
+    const query = state.filters.q.trim();
+    if (query) {
+      sentence += fillText(UI_TEXT.countQuery, { query: query });
+    }
+    const names = activeFilterNames();
+    if (names.length) {
+      sentence += UI_TEXT.countFilters + names.join(", ");
+    }
+    return sentence + ".";
   }
 
   function createPaginationButton(label, page, disabled) {
@@ -306,7 +311,7 @@
       return;
     }
 
-    pagination.appendChild(createPaginationButton("Previous", page.page - 1, page.page === 1));
+    pagination.appendChild(createPaginationButton(UI_TEXT.previous, page.page - 1, page.page === 1));
     const numbers = pageNumbers(page.page, page.pageCount);
     numbers.forEach(function (number, index) {
       if (index > 0 && number - numbers[index - 1] > 1) {
@@ -318,7 +323,7 @@
       }
       pagination.appendChild(createPageLink(number, page.page));
     });
-    pagination.appendChild(createPaginationButton("Next", page.page + 1, page.page === page.pageCount));
+    pagination.appendChild(createPaginationButton(UI_TEXT.next, page.page + 1, page.page === page.pageCount));
   }
 
   function renderResults(updateMap) {
@@ -331,15 +336,13 @@
       updateUrl();
     }
 
-    resultsStatus.textContent = page.pageCount > 1
-      ? "Showing " + page.from + " to " + page.to + " of " + page.total + " providers"
-      : page.total + " " + (page.total === 1 ? "provider" : "providers");
+    resultsStatus.textContent = countSentence(page);
     resultsError.hidden = true;
     emptyState.hidden = matchingProviders.length > 0;
     resultsList.hidden = matchingProviders.length === 0;
     resultsList.replaceChildren();
     page.items.forEach(function (provider) {
-      resultsList.appendChild(createProviderRow(provider));
+      resultsList.appendChild(window.SacProviderRow.create(provider, 3));
     });
     updateActiveFilters();
     updateMobileControls();
@@ -394,7 +397,8 @@
   }
 
   function focusSearch() {
-    if (window.innerWidth < 1024) {
+    // Below the sidebar breakpoint the filters are collapsed, so open them first.
+    if (!window.matchMedia("(min-width: 900px)").matches) {
       toggleFilterPanel(true);
     }
     searchInput.focus();
