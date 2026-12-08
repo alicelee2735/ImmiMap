@@ -7,6 +7,7 @@
     <title data-i18n="meta.home.title">SacCompass | Immigration help in Sacramento</title>
     <meta name="theme-color" content="#1D4E89">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!-- Open Graph: how the page looks when a link is shared. -->
     <meta property="og:type" content="website">
@@ -109,8 +110,10 @@
         </div>
       </section>
 
-      <!-- REVIEW: do not publish this section until listings actually show a check date and source. -->
-      <section class="band listing-method" aria-labelledby="listing-heading">
+      <!-- REVIEW: do not publish this section until listings actually show a check date and source.
+           Hidden for launch: no listing has a sourceUrl yet, and unreviewed listings have no check date.
+           Remove "hidden" once that is true. The footer already says a listing is not an endorsement. -->
+      <section class="band listing-method" aria-labelledby="listing-heading" hidden>
         <div class="container">
           <h2 id="listing-heading" data-i18n="home.methodHeading">How we list providers</h2>
           <p data-i18n="home.methodText">Each listing shows where its information came from and when we last checked it. Listing a provider is not an endorsement, and we cannot promise that any provider will take your case.</p>
