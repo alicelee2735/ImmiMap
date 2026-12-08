@@ -1657,3 +1657,10 @@ input[type="checkbox"] {
     transition: none !important;
   }
 }
+
+/* About and 404 pages: give the page heading room below the blue header, like the other pages. */
+.about-page,
+.not-found-page {
+  padding-top: clamp(32px, 4vw, 48px);
+  padding-bottom: 48px;
+}
