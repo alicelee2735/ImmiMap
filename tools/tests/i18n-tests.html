@@ -111,6 +111,16 @@
           i18n.t("visaBulletin.option", { code: "F1", label: i18n.t("visaBulletin.category.F1", null, "zh-Hans") }, "zh-Hans") ===
           "F1：美国公民的未婚成年子女（21岁及以上）");
 
+        // ---------- Kind of help and community tags ----------
+        assert("help type tags in Chinese", i18n.t("helpType.legal", null, "zh-Hans") === "法律帮助" &&
+          i18n.t("helpType.community", null, "zh-Hans") === "社区服务");
+        assert("Kind of help filter in Chinese", i18n.t("directory.kindOfHelp", null, "zh-Hans") === "帮助类型");
+        const communityTags = Object.keys(i18n.group("communityService"));
+        const undescribed = communityTags.filter(function (tag) { return !i18n.has("communityServiceDescription." + tag); });
+        assert("every community tag has a home page description" + (undescribed.length ? " (" + undescribed.join(", ") + ")" : ""),
+          communityTags.length === 10 && undescribed.length === 0);
+        assert("no community tag shares a key with a legal tag", communityTags.every(function (tag) { return !i18n.has("service." + tag); }));
+        assert("the community provider note is in Chinese", i18n.t("provider.communityNote", null, "zh-Hans") === "本机构不提供移民法律建议。");
         // ---------- Language names ----------
         assert("Spanish is shown in Chinese", i18n.languageName("Spanish", "zh-Hans") === "西班牙语");
         assert("Cantonese is shown in Chinese", i18n.languageName("Cantonese", "zh-Hans") === "粤语");
@@ -125,6 +135,29 @@
           assert("every language in providers.json has a Chinese name" + (untranslated.length ? " (" + untranslated.join(", ") + ")" : ""),
             untranslated.length === 0);
           // Extra language names (for providers held back from the site) may stay in the dictionary.
+          // Every service tag has a name: legal tags under "service.", community tags under "communityService.".
+          const unnamedTags = [];
+          const badHelpTypes = [];
+          const wrongGroup = [];
+          providerData.providers.forEach(function (provider) {
+            if (provider.helpType !== "legal" && provider.helpType !== "community") {
+              badHelpTypes.push(provider.id);
+            }
+            const prefix = provider.helpType === "community" ? "communityService." : "service.";
+            (provider.services || []).forEach(function (tag) {
+              if (!i18n.has("service." + tag) && !i18n.has("communityService." + tag)) {
+                unnamedTags.push(tag);
+              } else if (!i18n.has(prefix + tag)) {
+                wrongGroup.push(provider.id + ": " + tag);
+              }
+            });
+          });
+          assert("every service tag in providers.json has an English and Chinese name" + (unnamedTags.length ? " (" + unnamedTags.join(", ") + ")" : ""),
+            unnamedTags.length === 0);
+          assert("every provider has helpType legal or community" + (badHelpTypes.length ? " (" + badHelpTypes.join(", ") + ")" : ""),
+            badHelpTypes.length === 0);
+          assert("legal providers use legal tags and community providers use community tags" + (wrongGroup.length ? " (" + wrongGroup.join(", ") + ")" : ""),
+            wrongGroup.length === 0);
         } catch (error) {
           assert("providers.json loads for the language name check", false);
         }
@@ -244,6 +277,31 @@
         assert("every internal link on the Chinese directory keeps hl=zh-Hans" +
           (directoryLinksWithoutHl.length ? " missing: " + directoryLinksWithoutHl.join(", ") : ""), directoryLinksWithoutHl.length === 0);
         directory.remove();
+
+        // Community help in Chinese: the directory filter and a community provider page.
+        const communityDirectory = await loadFrame("../../site/directory.html?kind=community&hl=zh-Hans", function (doc) {
+          return doc.querySelectorAll("#provider-results li").length > 0;
+        });
+        const communityDoc = communityDirectory.contentDocument;
+        const communityOption = communityDoc.querySelector('#kind-filters input[value="community"]');
+        assert("the Chinese kind filter reads 社区服务 and the sentence names it",
+          communityOption.checked && /^社区服务 \(\d+\)$/.test(communityOption.nextElementSibling.textContent) &&
+          /筛选条件：社区服务。$/.test(communityDoc.getElementById("results-status").textContent));
+        const descriptionLine = communityDoc.querySelector(".provider-row-description");
+        assert("community descriptions stay in English with lang=\"en\" on the Chinese page",
+          descriptionLine && descriptionLine.lang === "en");
+        communityDirectory.remove();
+        const weave = await loadFrame("../../site/provider.html?id=weave-legal-services&hl=zh-Hans", function (doc) {
+          return doc.querySelector(".provider-credential");
+        });
+        const weaveDoc = weave.contentDocument;
+        const note = weaveDoc.querySelector(".provider-credential-community");
+        assert("a community provider page shows the no-legal-advice note in Chinese, linking to legal help",
+          note && /本机构不提供移民法律建议/.test(note.textContent) &&
+          /directory\.html\?kind=legal&hl=zh-Hans$/.test(note.querySelector("a").getAttribute("href")));
+        assert("a community provider page tags itself 社区服务",
+          weaveDoc.querySelector("#provider-meta .kind-tag-community").textContent === "社区服务");
+        weave.remove();
 
         // Put back whatever language was saved before the tests.
         try {

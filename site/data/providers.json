@@ -33,7 +33,8 @@
       "serviceAreaNote": "Immigrant clients in Sacramento and the broader Northern California region.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "asian-resources-inc",
@@ -61,7 +62,8 @@
       "serviceAreaNote": "Refugee, immigrant, and limited-English communities in Sacramento.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "cair-california-sacramento-valley",
@@ -92,7 +94,8 @@
       "serviceAreaNote": "Muslim and immigrant communities across the Sacramento Valley and Central California.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "california-immigration-project",
@@ -120,7 +123,8 @@
       "serviceAreaNote": "Low-income immigrants across California, with a Sacramento-area hub.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "california-rural-legal-assistance-foundation",
@@ -153,7 +157,8 @@
       "serviceAreaNote": "Farmworkers, low-income immigrants, and rural residents across Northern California.",
       "description": null,
       "eligibility": "Household income under 125% of the federal poverty guidelines.",
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "international-rescue-committee-in-sacramento",
@@ -187,7 +192,8 @@
       "serviceAreaNote": "Refugees, asylees, and immigrants across the greater Sacramento region.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "kilo-immigration",
@@ -220,7 +226,8 @@
       "serviceAreaNote": "Immigrant communities in Sacramento and surrounding counties.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "law-office-of-hitomi-lisa-kobayashi",
@@ -256,7 +263,73 @@
       "serviceAreaNote": "Clients nationwide with a Sacramento-area office.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
+    },
+    {
+      "id": "legal-services-of-northern-california-sacramento-office",
+      "legacyId": "6714ac8c-76ed-4a29-9554-c43dc26e2ee0",
+      "name": "Legal Services of Northern California (Sacramento Office)",
+      "importedType": "NGO",
+      "providerType": "licensed_attorney",
+      "reviewed": true,
+      "lastVerified": "2026-12-08",
+      "sourceUrl": "https://lsnc.net/what-we-do",
+      "website": "https://lsnc.net/office/sacramento",
+      "address": "515 12th Street, Sacramento, CA 95814",
+      "city": "Sacramento",
+      "state": "CA",
+      "county": "Sacramento",
+      "lat": 38.5848814,
+      "lng": -121.4883933,
+      "services": [
+        "Citizenship"
+      ],
+      "cost": "free",
+      "languages": [
+        "English"
+      ],
+      "serviceAreaNote": "Low-income Sacramento County residents below federal poverty guidelines.",
+      "description": "Free civil legal help for low-income residents, including naturalization petitions, housing and public benefits such as CalFresh and Medi-Cal.",
+      "eligibility": "Low-income residents of Sacramento County.",
+      "reviewNote": null,
+      "helpType": "legal"
+    },
+    {
+      "id": "martinez-law-group",
+      "legacyId": "a1694104-fdff-4c62-80b3-36ff874e7c50",
+      "name": "Martinez Law Group",
+      "importedType": "Law Firm",
+      "providerType": "licensed_attorney",
+      "reviewed": true,
+      "lastVerified": "2026-12-08",
+      "sourceUrl": "https://martinez-law-group.com/index.php/practice/immigration/",
+      "website": "https://martinez-law-group.com/",
+      "address": "2501 Heritage Park Lane, Sacramento, CA 95835",
+      "city": "Sacramento",
+      "state": "CA",
+      "county": "Sacramento",
+      "lat": 38.682493,
+      "lng": -121.51893,
+      "services": [
+        "Citizenship",
+        "Family",
+        "Asylum",
+        "DACA",
+        "Removal Defense",
+        "Humanitarian Relief",
+        "Work Visas"
+      ],
+      "cost": "paid",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "serviceAreaNote": "Immigrant and Latino communities in the Sacramento area.",
+      "description": null,
+      "eligibility": null,
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "mcgeorge-school-of-law-immigration-clinic",
@@ -287,7 +360,8 @@
       "serviceAreaNote": "Low-income non-citizens residing in Sacramento County.",
       "description": null,
       "eligibility": "People with low to modest income who live in Sacramento County. Request help by phone; no walk-ins.",
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "mendoza-immigration",
@@ -322,7 +396,8 @@
       "serviceAreaNote": "Immigrant families throughout Sacramento County and Northern California.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "morris-law-group",
@@ -355,7 +430,8 @@
       "serviceAreaNote": "Immigrants seeking humanitarian and removal defense representation in Sacramento.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "opening-doors-inc",
@@ -388,7 +464,48 @@
       "serviceAreaNote": "Greater Sacramento area, including Sacramento, Placer, Yolo, and Sutter counties.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
+    },
+    {
+      "id": "refugees-enrichment-and-development-association-inc",
+      "legacyId": "irs-eo-822023971",
+      "name": "Refugees Enrichment & Development Association Inc.",
+      "importedType": "NGO",
+      "providerType": "community",
+      "reviewed": true,
+      "lastVerified": "2026-12-08",
+      "sourceUrl": "https://www.redacenter.org/pages/social-services",
+      "website": "https://www.redacenter.org/",
+      "address": "3425 ARDEN WAY, SACRAMENTO, CA 95825",
+      "city": "Sacramento",
+      "state": "CA",
+      "county": "Sacramento",
+      "lat": 38.595813118245,
+      "lng": -121.38439007736,
+      "services": [
+        "Refugee and newcomer support",
+        "Education",
+        "Health",
+        "Mental health",
+        "Family and youth",
+        "Jobs",
+        "Housing",
+        "Referrals"
+      ],
+      "cost": null,
+      "languages": [
+        "English",
+        "Arabic",
+        "Farsi",
+        "Dari",
+        "Pashto"
+      ],
+      "serviceAreaNote": "IRS EO BMF HQ mailing address, not a confirmed service office.",
+      "description": "Case management, free counseling, English classes, tutoring, youth programs and job help for refugee communities. Legal help is by referral to partners.",
+      "eligibility": null,
+      "reviewNote": null,
+      "helpType": "community"
     },
     {
       "id": "sacramento-food-bank-and-family-services",
@@ -421,7 +538,41 @@
       "serviceAreaNote": "Low-income individuals throughout Sacramento County and surrounding areas.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
+    },
+    {
+      "id": "weave-legal-services",
+      "legacyId": "99ec4b54-2097-4b3c-8414-7d08516a66c6",
+      "name": "WEAVE",
+      "importedType": "NGO",
+      "providerType": "community",
+      "reviewed": true,
+      "lastVerified": "2026-12-08",
+      "sourceUrl": "https://www.weaveinc.org/services-counseling",
+      "website": "https://www.weaveinc.org/",
+      "address": "1900 K Street, Sacramento, CA 95811",
+      "city": "Sacramento",
+      "state": "CA",
+      "county": "Sacramento",
+      "lat": 38.575829,
+      "lng": -121.481592,
+      "services": [
+        "Safety and abuse support",
+        "Mental health",
+        "Housing",
+        "Referrals"
+      ],
+      "cost": "free",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "serviceAreaNote": "Survivors of domestic violence, sexual assault, and trafficking in Sacramento County.",
+      "description": "Crisis help, counseling and safe shelter for survivors of domestic violence and sexual assault in Sacramento County.",
+      "eligibility": null,
+      "reviewNote": null,
+      "helpType": "community"
     },
     {
       "id": "wilner-and-o-reilly-aplc",
@@ -457,7 +608,8 @@
       "serviceAreaNote": "Individuals and employers in Sacramento and throughout California.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "world-relief-sacramento",
@@ -493,7 +645,8 @@
       "serviceAreaNote": "Immigrants in Sacramento, Placer, Yolo, Solano, and Sutter counties.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "yasrebi-law-roseville",
@@ -531,7 +684,8 @@
       "serviceAreaNote": null,
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     },
     {
       "id": "yasrebi-law",
@@ -569,7 +723,8 @@
       "serviceAreaNote": "Immigrants throughout Sacramento and California.",
       "description": null,
       "eligibility": null,
-      "reviewNote": null
+      "reviewNote": null,
+      "helpType": "legal"
     }
   ]
 }

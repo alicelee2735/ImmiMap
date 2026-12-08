@@ -51,9 +51,16 @@
           </p>
           <p class="small muted scope-note" data-i18n="home.scopeNote">SacCompass covers the seven counties of Greater Sacramento. Most listings so far are in Sacramento County; we add others as we confirm them.</p>
 
+          <!-- The second kind of listing. js/home.js adds the count to the link. -->
+          <section class="home-community" aria-labelledby="community-heading">
+            <h2 id="community-heading" data-i18n="home.communitySectionHeading">Community help</h2>
+            <p data-i18n="home.communitySectionText">Groups that help with English classes, counseling, safety, housing, health and more. They do not give immigration legal advice.</p>
+            <p><a id="community-link" href="directory.html?kind=community" data-i18n="home.communitySectionLink">See community help</a></p>
+          </section>
+
           <!-- Reviewed providers, filled in by js/home.js using the same row layout as the directory. -->
           <section class="home-list" aria-labelledby="reviewed-heading">
-            <h2 id="reviewed-heading" data-i18n="home.reviewedHeading">Providers we have reviewed</h2>
+            <h2 id="reviewed-heading" data-i18n="home.reviewedHeading">A few providers we have reviewed</h2>
             <ul id="reviewed-providers" class="provider-list" hidden></ul>
             <p id="reviewed-empty" class="muted" hidden></p>
             <p class="home-list-more"><a id="all-providers-link" href="directory.html" data-i18n="home.seeAllProviders">See all providers</a></p>
@@ -81,6 +88,8 @@
       <section class="band band-stone browse-section" aria-labelledby="browse-heading">
         <div class="container">
           <h2 id="browse-heading" data-i18n="home.browseHeading">Browse by type of help</h2>
+          <!-- Two groups: legal help first, then community help. js/home.js adds counts and hides empty tags. -->
+          <h3 class="service-group-heading" data-i18n="home.browseLegal">Legal help</h3>
           <ul id="service-list" class="service-list">
             <li data-service="Citizenship">
               <a href="directory.html?service=Citizenship" data-i18n="service.Citizenship">Citizenship</a>
@@ -109,6 +118,49 @@
             <li data-service="Work Visas">
               <a href="directory.html?service=Work%20Visas" data-i18n="service.Work Visas">Work visas</a>
               <span class="service-description" data-i18n="serviceDescription.Work Visas">Visas and green cards through a job or employer</span>
+            </li>
+          </ul>
+          <h3 class="service-group-heading" data-i18n="home.browseCommunity">Community help (does not give immigration legal advice)</h3>
+          <ul id="community-service-list" class="service-list">
+            <li data-service="Refugee and newcomer support">
+              <a href="directory.html?kind=community&amp;service=Refugee%20and%20newcomer%20support" data-i18n="communityService.Refugee and newcomer support">Refugee and newcomer support</a>
+              <span class="service-description" data-i18n="communityServiceDescription.Refugee and newcomer support">Settling in after arriving in the U.S.</span>
+            </li>
+            <li data-service="Education">
+              <a href="directory.html?kind=community&amp;service=Education" data-i18n="communityService.Education">Education</a>
+              <span class="service-description" data-i18n="communityServiceDescription.Education">English classes, tutoring and school help</span>
+            </li>
+            <li data-service="Health">
+              <a href="directory.html?kind=community&amp;service=Health" data-i18n="communityService.Health">Health</a>
+              <span class="service-description" data-i18n="communityServiceDescription.Health">Health care and health coverage such as Medi-Cal</span>
+            </li>
+            <li data-service="Mental health">
+              <a href="directory.html?kind=community&amp;service=Mental%20health" data-i18n="communityService.Mental health">Mental health</a>
+              <span class="service-description" data-i18n="communityServiceDescription.Mental health">Counseling and emotional support</span>
+            </li>
+            <li data-service="Family and youth">
+              <a href="directory.html?kind=community&amp;service=Family%20and%20youth" data-i18n="communityService.Family and youth">Family and youth</a>
+              <span class="service-description" data-i18n="communityServiceDescription.Family and youth">Programs for children, young people and families</span>
+            </li>
+            <li data-service="Jobs">
+              <a href="directory.html?kind=community&amp;service=Jobs" data-i18n="communityService.Jobs">Jobs</a>
+              <span class="service-description" data-i18n="communityServiceDescription.Jobs">Finding work and job training</span>
+            </li>
+            <li data-service="Housing">
+              <a href="directory.html?kind=community&amp;service=Housing" data-i18n="communityService.Housing">Housing</a>
+              <span class="service-description" data-i18n="communityServiceDescription.Housing">Shelter, renting and housing problems</span>
+            </li>
+            <li data-service="Food">
+              <a href="directory.html?kind=community&amp;service=Food" data-i18n="communityService.Food">Food</a>
+              <span class="service-description" data-i18n="communityServiceDescription.Food">Food help such as CalFresh</span>
+            </li>
+            <li data-service="Safety and abuse support">
+              <a href="directory.html?kind=community&amp;service=Safety%20and%20abuse%20support" data-i18n="communityService.Safety and abuse support">Safety and abuse support</a>
+              <span class="service-description" data-i18n="communityServiceDescription.Safety and abuse support">Help for survivors of domestic violence or sexual assault</span>
+            </li>
+            <li data-service="Referrals">
+              <a href="directory.html?kind=community&amp;service=Referrals" data-i18n="communityService.Referrals">Referrals</a>
+              <span class="service-description" data-i18n="communityServiceDescription.Referrals">Connecting you with other services</span>
             </li>
           </ul>
         </div>

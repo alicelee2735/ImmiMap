@@ -84,6 +84,37 @@ const SAC_STRINGS = {
   "serviceDescription.Humanitarian Relief": { en: "Other legal protections, such as for some crime victims", "zh-Hans": "其他法律保护，例如针对某些犯罪受害者的保护" },
   "serviceDescription.Work Visas": { en: "Visas and green cards through a job or employer", "zh-Hans": "通过工作或雇主申请签证和绿卡" },
 
+  // Two kinds of listing. Every provider has helpType "legal" or "community" in providers.json.
+  "helpType.legal": { en: "Legal help", "zh-Hans": "法律帮助", note: "Tag on immigration legal help listings (lawyers and DOJ-recognized organizations)." },
+  "helpType.community": { en: "Community help", "zh-Hans": "社区服务", note: "Tag on groups that help with things like English classes, counseling, housing or health. They do not give immigration legal advice." },
+
+  // Types of community help. Keys match the community tags in providers.json.
+  "communityService.Refugee and newcomer support": { en: "Refugee and newcomer support", "zh-Hans": "难民与新移民支持" },
+  "communityService.Education": { en: "Education", "zh-Hans": "教育（英语课程、辅导）", note: "Adds the examples in brackets so 教育 is not read as schools or degrees." },
+  "communityService.Health": { en: "Health", "zh-Hans": "医疗健康" },
+  "communityService.Mental health": { en: "Mental health", "zh-Hans": "心理健康" },
+  "communityService.Family and youth": { en: "Family and youth", "zh-Hans": "家庭与青少年" },
+  "communityService.Jobs": { en: "Jobs", "zh-Hans": "就业" },
+  "communityService.Housing": { en: "Housing", "zh-Hans": "住房" },
+  "communityService.Food": { en: "Food", "zh-Hans": "食物" },
+  "communityService.Safety and abuse support": {
+    en: "Safety and abuse support",
+    "zh-Hans": "家暴与性侵支持",
+    note: "Chosen over 安全与受虐支持: 受虐 can read oddly (as in 受虐狂), and 家暴 / 性侵 are the words people search for. If a provider later covers other abuse (for example elder abuse), consider 人身安全与受虐待支持."
+  },
+  "communityService.Referrals": { en: "Referrals", "zh-Hans": "转介服务" },
+
+  "communityServiceDescription.Refugee and newcomer support": { en: "Settling in after arriving in the U.S.", "zh-Hans": "抵达美国后的安顿与适应" },
+  "communityServiceDescription.Education": { en: "English classes, tutoring and school help", "zh-Hans": "英语课程、课业辅导和上学方面的帮助" },
+  "communityServiceDescription.Health": { en: "Health care and health coverage such as Medi-Cal", "zh-Hans": "医疗服务和医疗保险，例如 Medi-Cal（加州白卡）", note: "Medi-Cal is often called 加州白卡 in Chinese communities." },
+  "communityServiceDescription.Mental health": { en: "Counseling and emotional support", "zh-Hans": "心理咨询和情绪支持" },
+  "communityServiceDescription.Family and youth": { en: "Programs for children, young people and families", "zh-Hans": "面向儿童、青少年和家庭的项目" },
+  "communityServiceDescription.Jobs": { en: "Finding work and job training", "zh-Hans": "找工作和职业培训" },
+  "communityServiceDescription.Housing": { en: "Shelter, renting and housing problems", "zh-Hans": "庇护住所、租房和住房问题" },
+  "communityServiceDescription.Food": { en: "Food help such as CalFresh", "zh-Hans": "食物援助，例如 CalFresh（加州食物券）", note: "CalFresh is California's food stamp program, often called 食物券 or 粮食券." },
+  "communityServiceDescription.Safety and abuse support": { en: "Help for survivors of domestic violence or sexual assault", "zh-Hans": "为家庭暴力或性侵幸存者提供帮助" },
+  "communityServiceDescription.Referrals": { en: "Connecting you with other services", "zh-Hans": "帮您联系其他服务机构" },
+
   "cost.free": { en: "Free", "zh-Hans": "免费" },
   "cost.low_cost": { en: "Low-cost", "zh-Hans": "低收费" },
   "cost.paid": { en: "Paid", "zh-Hans": "收费" },
@@ -101,7 +132,11 @@ const SAC_STRINGS = {
 
   "credential.licensed_attorney": { en: "Licensed attorney", "zh-Hans": "持牌律师" },
   "credential.doj_recognized_org": { en: "DOJ-recognized organization", "zh-Hans": "美国司法部认可的机构", note: "Official name: DOJ Recognized Organization. Also 司法部认可组织." },
-  "credential.community": { en: "Community organization (does not give legal advice)", "zh-Hans": "社区组织（不提供法律建议）" },
+  "credential.community": {
+    en: "Community organization (does not give immigration legal advice)",
+    "zh-Hans": "社区组织（不提供移民法律建议）",
+    note: "Says immigration legal advice: Legal Services of Northern California gives civil legal help (housing, benefits) but not immigration help."
+  },
 
   // Language names as stored in providers.json. Names not listed here are shown in English.
   "language.English": { en: "English", "zh-Hans": "英语" },
@@ -136,6 +171,7 @@ const SAC_STRINGS = {
 
   // ---------- Shared interface text (directory, home page, provider page) ----------
   "ui.helpsWith": { en: "Helps with", "zh-Hans": "服务内容", note: "Provider is translated as 服务机构 (or 机构 when short) everywhere, because the list mixes nonprofits and law firms." },
+  "ui.services": { en: "Services", "zh-Hans": "服务内容", note: "Label on community help rows. Same Chinese as \"Helps with\" on legal rows." },
   "ui.languages": { en: "Languages", "zh-Hans": "语言" },
   "ui.website": { en: "Website", "zh-Hans": "网站" },
   "ui.cost": { en: "Cost", "zh-Hans": "费用" },
@@ -184,7 +220,14 @@ const SAC_STRINGS = {
     en: "SacCompass covers the seven counties of Greater Sacramento. Most listings so far are in Sacramento County; we add others as we confirm them.",
     "zh-Hans": "SacCompass 覆盖大萨克拉门托地区的七个县。目前大多数条目位于萨克拉门托县；其他县的机构经我们确认后会陆续加入。"
   },
-  "home.reviewedHeading": { en: "Providers we have reviewed", "zh-Hans": "我们已审核的服务机构" },
+  "home.communitySectionHeading": { en: "Community help", "zh-Hans": "社区服务" },
+  "home.communitySectionText": {
+    en: "Groups that help with English classes, counseling, safety, housing, health and more. They do not give immigration legal advice.",
+    "zh-Hans": "这些团体可以在英语课程、心理咨询、人身安全、住房、医疗健康等方面提供帮助，但不提供移民法律建议。"
+  },
+  "home.communitySectionLink": { en: "See community help", "zh-Hans": "查看社区服务" },
+  "home.communitySectionLinkCount": { en: "See community help ({total})", "zh-Hans": "查看社区服务（{total} 家）" },
+  "home.reviewedHeading": { en: "A few providers we have reviewed", "zh-Hans": "部分已审核的服务机构", note: "Three reviewed legal help providers, picked at random on each visit." },
   "home.seeAllProviders": { en: "See all providers", "zh-Hans": "查看全部服务机构" },
   "home.adviceHeading": { en: "Who can give immigration legal advice?", "zh-Hans": "谁可以提供移民法律建议？" },
   "home.attorneysHeading": { en: "Licensed attorneys", "zh-Hans": "持牌律师" },
@@ -209,6 +252,8 @@ const SAC_STRINGS = {
     note: "Notario fraud warning. 公证人/公证员 is explained as notary public; in China a 公证员 is a legal professional, so the point that they are NOT lawyers here matters."
   },
   "home.browseHeading": { en: "Browse by type of help", "zh-Hans": "按帮助类型浏览" },
+  "home.browseLegal": { en: "Legal help", "zh-Hans": "法律帮助" },
+  "home.browseCommunity": { en: "Community help (does not give immigration legal advice)", "zh-Hans": "社区服务（不提供移民法律建议）" },
   "home.methodHeading": { en: "How we list providers", "zh-Hans": "我们如何收录服务机构" },
   "home.methodText": {
     en: "Each listing shows where its information came from and when we last checked it. Listing a provider is not an endorsement, and we cannot promise that any provider will take your case.",
@@ -229,7 +274,9 @@ const SAC_STRINGS = {
   "directory.filterPanel": { en: "Provider filters", "zh-Hans": "服务机构筛选条件" },
   "directory.searchLabel": { en: "Search by name, city, service or language", "zh-Hans": "按名称、城市、服务类型或语言搜索" },
   "directory.county": { en: "County", "zh-Hans": "县" },
-  "directory.typeOfHelp": { en: "Type of help", "zh-Hans": "帮助类型" },
+  "directory.kindOfHelp": { en: "Kind of help", "zh-Hans": "帮助类型" },
+  "directory.typeOfLegalHelp": { en: "Type of legal help", "zh-Hans": "法律帮助类型" },
+  "directory.typeOfCommunityHelp": { en: "Type of community help", "zh-Hans": "社区服务类型" },
   "directory.costNote": {
     en: "We only show cost for providers we have reviewed, so this filter finds reviewed providers only.",
     "zh-Hans": "我们只显示已审核机构的费用，因此这项筛选只会找到已审核的机构。"
@@ -243,6 +290,8 @@ const SAC_STRINGS = {
   "directory.list": { en: "List", "zh-Hans": "列表" },
   "directory.map": { en: "Map", "zh-Hans": "地图" },
   "directory.mapNote": { en: "The list below has the same information as the map.", "zh-Hans": "下方列表与地图中的信息相同。" },
+  "directory.mapLegend": { en: "Map key", "zh-Hans": "图例" },
+  "directory.mapLegendGroup": { en: "Number: several providers at one address", "zh-Hans": "数字：同一地址有多家服务机构" },
   "directory.mapLabel": { en: "Map of provider offices", "zh-Hans": "服务机构办公地点地图" },
   "directory.mapFallback": { en: "The map could not be loaded. Use the list below.", "zh-Hans": "地图无法加载，请使用下方列表。" },
   "directory.resetMap": { en: "Reset map view", "zh-Hans": "重置地图视图" },
@@ -256,6 +305,7 @@ const SAC_STRINGS = {
     en: "Office location only. Contact the provider to confirm services and availability.",
     "zh-Hans": "此处仅显示办公地点。请联系服务机构，确认服务内容及目前能否提供服务。"
   },
+  "map.markerTitle": { en: "{name} ({kind})", "zh-Hans": "{name}（{kind}）", note: "Map marker name read by screen readers, for example WEAVE（社区服务）." },
   "map.groupTitle": { en: "{count} providers at this location", "zh-Hans": "此地点有 {count} 家服务机构" },
   "map.wheelHintMac": { en: "Use ⌘ + scroll to zoom the map", "zh-Hans": "按住 ⌘ 键并滚动可缩放地图" },
   "map.wheelHint": { en: "Use Ctrl + scroll to zoom the map", "zh-Hans": "按住 Ctrl 键并滚动可缩放地图" },
@@ -280,6 +330,12 @@ const SAC_STRINGS = {
     "zh-Hans": "美国司法部公布了获认可机构和认证代表的名单。"
   },
   "provider.dojRosterView": { en: "View the DOJ roster", "zh-Hans": "查看美国司法部名单" },
+  "provider.communityNote": {
+    en: "This organization does not give immigration legal advice.",
+    "zh-Hans": "本机构不提供移民法律建议。"
+  },
+  "provider.legalHelpBefore": { en: "For legal help, see ", "zh-Hans": "如需法律帮助，请查看" },
+  "provider.legalHelpLink": { en: "Legal help listings", "zh-Hans": "法律帮助机构列表" },
   "provider.typeNotConfirmed": { en: "Provider type not yet confirmed", "zh-Hans": "机构类型尚未确认" },
   "provider.credentialsNotConfirmed": {
     en: "Credentials not yet confirmed. Before getting legal advice, check that the person is a licensed attorney or an accredited representative at a DOJ-recognized organization.",
@@ -466,6 +522,10 @@ const SAC_STRINGS = {
   "about.whatLead": {
     en: "SacCompass is a free, independent directory of immigration legal help in Greater Sacramento.",
     "zh-Hans": "SacCompass 是大萨克拉门托地区一个免费、独立的移民法律帮助名录。"
+  },
+  "about.community": {
+    en: "It also lists community help groups. They help with things like English classes, counseling, safety, housing and health. They do not give immigration legal advice.",
+    "zh-Hans": "名录还收录了提供社区服务的团体。他们可以在英语课程、心理咨询、人身安全、住房和医疗健康等方面提供帮助，但不提供移民法律建议。"
   },
   "about.counties": {
     en: "It covers seven counties: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba, and Nevada.",

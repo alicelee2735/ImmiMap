@@ -61,7 +61,8 @@ Edit `data/providers.json` with a text editor. It has a top-level `schemaVersion
 - `id`: lowercase hyphenated name slug used by the site.
 - `legacyId`: original CSV `id`.
 - `name`: provider name; `importedType`: original CSV `type`.
-- `providerType`: curated site type, currently `null`.
+- `helpType`: the kind of listing. `legal` for immigration legal help (licensed attorneys and DOJ-recognized organizations), or `community` for groups that help with things like English classes, counseling, housing or health but do not give immigration legal advice. The site shows it as a "Legal help" or "Community help" tag, a directory filter (`?kind=legal` or `?kind=community`) and two marker styles on the map. A record without it counts as legal help.
+- `providerType`: curated site type: `licensed_attorney`, `doj_recognized_org`, `community`, or `null`.
 - `reviewed`: whether a record has been reviewed for publication.
 - `lastVerified`: date the record was last checked, currently `null`.
 - `sourceUrl`: source supporting the listing, currently `null`.
@@ -69,10 +70,10 @@ Edit `data/providers.json` with a text editor. It has a top-level `schemaVersion
 - `address`: street address or `null`; `city` and `state`: office location.
 - `county`: the office's county, one of the keys in `COUNTY_LABELS` in `js/labels.js` (Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba, Nevada). Unincorporated places such as Arden-Arcade use their county.
 - `lat` and `lng`: numeric office coordinates.
-- `services`: service tags; `cost`: `free`, `low_cost`, `paid`, or `null`.
+- `services`: service tags. Legal help uses the keys under `service.` in `js/i18n.js` (Citizenship, Family, Asylum, DACA, Removal Defense, Humanitarian Relief, Work Visas); community help uses the keys under `communityService.` (Refugee and newcomer support, Education, Health, Mental health, Family and youth, Jobs, Housing, Food, Safety and abuse support, Referrals). `cost`: `free`, `low_cost`, `paid`, or `null`.
 - `languages`: language names.
 - `serviceAreaNote`: source catchment note or `null`.
-- `description` and `eligibility`: reviewed public copy, currently `null`.
+- `description` and `eligibility`: reviewed public copy in English, or `null`. A description shows on the result row and the provider page (community help listings have one).
 - `reviewNote`: CSV flags for review, or `null`.
 
 The initial values are copied from the CSV; do not treat them as independently verified. Keep `services` and `languages` as arrays, coordinates as numbers, and unknown values as `null` rather than guessing.

@@ -31,7 +31,24 @@
     link.appendChild(suffix);
   }
 
+  // Community help listings get a plain note instead of the legal credential box,
+  // so nothing on the page suggests they give immigration legal advice.
+  function addCommunityNote() {
+    const block = element("div", "provider-credential provider-credential-community");
+    block.appendChild(element("p", "provider-credential-title", t("provider.communityNote")));
+    const legalLine = element("p", "", t("provider.legalHelpBefore"));
+    const legalLink = element("a", "", t("provider.legalHelpLink"));
+    legalLink.href = SacI18n.href("directory.html?kind=legal");
+    legalLine.append(legalLink, UI_TEXT.sentenceEnd);
+    block.appendChild(legalLine);
+    return block;
+  }
+
   function addCredentialBlock(provider) {
+    if (window.SacDirectory.helpTypeOf(provider) === "community") {
+      return addCommunityNote();
+    }
+
     const block = element("div", "provider-credential");
     const line = CREDENTIAL_LABELS[provider.providerType];
 
@@ -104,10 +121,10 @@
     document.title = provider.name + " | SacCompass";
     heading.textContent = provider.name;
     const row = window.SacDirectory.rowModel(provider);
-    if (row.metaLine) {
-      metaLine.textContent = row.metaLine;
-      metaLine.hidden = false;
-    }
+    // The "Legal help" or "Community help" tag, then type, credential and place.
+    metaLine.replaceChildren.apply(metaLine,
+      Array.from(window.SacProviderRow.metaLine(row, "").childNodes));
+    metaLine.hidden = false;
 
     // Review status first, so people know how far to trust the details below.
     content.appendChild(window.SacProviderRow.statusLine(row));

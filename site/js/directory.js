@@ -18,6 +18,9 @@
   const languageOptions = document.querySelector("#language-filters .filter-options");
   const viewLinks = document.querySelectorAll(".view-toggle a[data-view]");
 
+  // The checkbox groups, in the order the URL and the "Filtered by" chips use.
+  const FILTER_GROUPS = ["kind", "service", "cost", "lang", "type", "county"];
+
   let providers = [];
   let state = {
     filters: window.SacDirectory.readFilters(window.location.search),
@@ -44,7 +47,11 @@
   }
 
   function buildFilterOptions(counts) {
-    const serviceContainer = document.querySelector("#service-filters .filter-options");
+    const kindContainer = document.querySelector("#kind-filters .filter-options");
+    const serviceContainers = {
+      legal: document.querySelector("#service-filters .filter-options"),
+      community: document.querySelector("#community-service-filters .filter-options")
+    };
     const costContainer = document.querySelector("#cost-filters .filter-options");
     const typeContainer = document.querySelector("#type-filters .filter-options");
     const countyContainer = document.querySelector("#county-filters .filter-options");
@@ -54,11 +61,26 @@
       return second.count - first.count || first.name.localeCompare(second.name);
     });
 
-    Object.keys(SERVICE_LABELS).forEach(function (tag) {
-      const count = counts.service[tag];
+    // Legal help (n) and Community help (n).
+    Object.keys(HELP_TYPE_LABELS).forEach(function (tag) {
+      const count = counts.kind[tag];
       if (count > 0) {
-        addFilterOption(serviceContainer, "service", tag, SERVICE_LABELS[tag], count);
+        addFilterOption(kindContainer, "kind", tag, HELP_TYPE_LABELS[tag], count);
       }
+    });
+
+    // Legal service tags go under "Type of legal help", community tags under "Type of community help".
+    // Each group lists only tags that some provider has, and is hidden when it has none.
+    const tagsByKind = window.SacDirectory.serviceTagsByKind();
+    Object.keys(serviceContainers).forEach(function (kind) {
+      const container = serviceContainers[kind];
+      tagsByKind[kind].forEach(function (tag) {
+        const count = counts.service[tag];
+        if (count > 0) {
+          addFilterOption(container, "service", tag, SERVICE_LABELS[tag], count);
+        }
+      });
+      container.closest("fieldset").hidden = container.childElementCount === 0;
     });
 
     Object.keys(COST_LABELS).forEach(function (tag) {
@@ -115,12 +137,9 @@
   }
 
   function activeFilterCount() {
-    return (state.filters.q.trim() ? 1 : 0) +
-      state.filters.service.length +
-      state.filters.cost.length +
-      state.filters.lang.length +
-      state.filters.type.length +
-      state.filters.county.length;
+    return FILTER_GROUPS.reduce(function (total, group) {
+      return total + state.filters[group].length;
+    }, state.filters.q.trim() ? 1 : 0);
   }
 
   function urlForState(page, view) {
@@ -207,6 +226,9 @@
     if (state.filters.q.trim()) {
       activeFilters.appendChild(makeRemoveButton("q", state.filters.q, fillText(UI_TEXT.searchChip, { query: state.filters.q })));
     }
+    state.filters.kind.forEach(function (tag) {
+      activeFilters.appendChild(makeRemoveButton("kind", tag, HELP_TYPE_LABELS[tag]));
+    });
     state.filters.service.forEach(function (tag) {
       activeFilters.appendChild(makeRemoveButton("service", tag, SERVICE_LABELS[tag]));
     });
@@ -233,6 +255,7 @@
   // Names of the active filters, in the order they appear in the sidebar, for the count sentence.
   function activeFilterNames() {
     return [].concat(
+      state.filters.kind.map(function (tag) { return HELP_TYPE_LABELS[tag]; }),
       state.filters.county.map(function (tag) { return COUNTY_LABELS[tag]; }),
       state.filters.service.map(function (tag) { return SERVICE_LABELS[tag]; }),
       state.filters.cost.map(function (tag) { return COST_LABELS[tag]; }),
@@ -363,16 +386,18 @@
     });
   }
 
+  // A filter state with nothing chosen.
+  function emptyFilters(query) {
+    const filters = { q: query || "" };
+    FILTER_GROUPS.forEach(function (group) {
+      filters[group] = [];
+    });
+    return filters;
+  }
+
   function setFiltersFromControls() {
-    const nextFilters = {
-      q: searchInput.value,
-      service: [],
-      cost: [],
-      lang: [],
-      type: [],
-      county: []
-    };
-    ["service", "cost", "lang", "type", "county"].forEach(function (group) {
+    const nextFilters = emptyFilters(searchInput.value);
+    FILTER_GROUPS.forEach(function (group) {
       nextFilters[group] = Array.from(filterForm.querySelectorAll(
         'input[name="' + group + '"]:checked'
       )).map(function (checkbox) {
@@ -385,14 +410,7 @@
   }
 
   function clearAllFilters() {
-    state = window.SacDirectory.nextFilterState(state, {
-      q: "",
-      service: [],
-      cost: [],
-      lang: [],
-      type: [],
-      county: []
-    });
+    state = window.SacDirectory.nextFilterState(state, emptyFilters(""));
     syncControls();
     updateUrl();
     renderResults(true);
@@ -495,14 +513,10 @@
 
     const removeIndex = Array.from(activeFilters.querySelectorAll(".filter-remove")).indexOf(target);
     const group = target.dataset.filterGroup;
-    const nextFilters = {
-      q: state.filters.q,
-      service: state.filters.service.slice(),
-      cost: state.filters.cost.slice(),
-      lang: state.filters.lang.slice(),
-      type: state.filters.type.slice(),
-      county: state.filters.county.slice()
-    };
+    const nextFilters = emptyFilters(state.filters.q);
+    FILTER_GROUPS.forEach(function (key) {
+      nextFilters[key] = state.filters[key].slice();
+    });
     if (group === "q") {
       nextFilters.q = "";
     } else {

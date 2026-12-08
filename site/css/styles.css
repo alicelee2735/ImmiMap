@@ -465,6 +465,28 @@ input[type="checkbox"] {
   margin-top: 40px;
 }
 
+/* Community help on the home page: a stone panel with an ink rule, like the
+   community note on provider pages. */
+.home-community {
+  margin-top: 32px;
+  padding: 16px 18px;
+  border-left: 4px solid var(--ink);
+  background: var(--stone);
+}
+
+.home-community h2 {
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+}
+
+.home-community p {
+  margin-bottom: 8px;
+}
+
+.home-community p:last-child {
+  margin-bottom: 0;
+}
+
 .home-list h2 {
   padding-bottom: 12px;
   margin-bottom: 0;
@@ -514,6 +536,18 @@ input[type="checkbox"] {
   margin: 16px 0 0;
   padding: 0;
   list-style: none;
+}
+
+.service-list[hidden],
+.service-group-heading[hidden],
+.home-community[hidden] {
+  display: none;
+}
+
+/* "Legal help" and "Community help" groups inside Browse by type of help. */
+.service-group-heading {
+  margin: 28px 0 0;
+  font-size: 1.125rem;
 }
 
 .service-list li {
@@ -608,6 +642,39 @@ input[type="checkbox"] {
   color: var(--muted);
 }
 
+/* Kind of help tags: "Legal help" is a blue outline, "Community help" is ink on stone.
+   Calm on purpose: they say what a listing is, not how good it is. */
+.kind-tag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 7px;
+  border: 1px solid;
+  border-radius: 2px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.kind-tag-legal {
+  border-color: var(--blue);
+  background: var(--page);
+  color: var(--blue);
+}
+
+.kind-tag-community {
+  border-color: var(--line-strong);
+  background: var(--stone);
+  color: var(--ink);
+}
+
+/* A one-line description, used on community help rows. */
+.provider-row-description {
+  margin: -4px 0 10px;
+  font-size: 0.9375rem;
+}
+
 /* Directory page */
 .directory-page {
   padding-block: 40px 64px;
@@ -666,6 +733,20 @@ input[type="checkbox"] {
 
 .filter-group legend + * {
   clear: left;
+}
+
+/* "Kind of help" sits first, right under the panel's top rule, so it needs no rule of its own.
+   The search box below it gets the hairline instead. */
+.filter-group-kind {
+  border-top: 0;
+}
+
+.filter-group-kind + .filter-search {
+  border-top: 1px solid var(--line);
+}
+
+.filter-group[hidden] {
+  display: none;
 }
 
 .filter-options {
@@ -1021,6 +1102,35 @@ input[type="checkbox"] {
   font-weight: 700;
 }
 
+/* Community help: a white circle with a thick blue ring, so it reads differently from
+   the filled legal help circle in colour and in shape, also for colour-blind readers. */
+.provider-marker-community {
+  border: 3px solid var(--blue);
+  background: var(--page);
+  color: var(--blue);
+}
+
+/* The map key above the map. The swatches reuse the marker classes. */
+.map-legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.map-legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-legend-swatch {
+  flex-shrink: 0;
+}
+
 /* Provider page: one reading column with labelled facts. */
 .provider-page {
   padding-block: 32px 64px;
@@ -1072,6 +1182,11 @@ input[type="checkbox"] {
 
 .provider-credential-title {
   font-weight: 700;
+}
+
+/* Community help: the same box with an ink rule, holding the "does not give legal advice" note. */
+.provider-credential-community {
+  border-left-color: var(--ink);
 }
 
 .provider-description {
