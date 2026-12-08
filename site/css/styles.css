@@ -1553,6 +1553,30 @@ input[type="checkbox"] {
   }
 }
 
+/* Very small phones (320px): tighten the header so the wordmark, language switch and
+   Menu button stay on one line (the Chinese name 沙城指南针 fits; the English one still wraps). */
+@media (max-width: 374px) {
+  .header-inner {
+    column-gap: 12px;
+  }
+
+  .wordmark {
+    font-size: 1.125rem;
+  }
+
+  .language-switch {
+    font-size: 0.875rem;
+  }
+
+  .language-switch ul {
+    gap: 4px 12px;
+  }
+
+  .menu-button {
+    padding-inline: 10px;
+  }
+}
+
 /* Phones: every link or button you tap alone is at least 44px tall (WCAG 2.5.5).
    Links inside running text are left as they are. */
 @media (max-width: 767px) {
@@ -1632,4 +1656,11 @@ input[type="checkbox"] {
     scroll-behavior: auto !important;
     transition: none !important;
   }
+}
+
+/* About and 404 pages: give the page heading room below the blue header, like the other pages. */
+.about-page,
+.not-found-page {
+  padding-top: clamp(32px, 4vw, 48px);
+  padding-bottom: 48px;
 }

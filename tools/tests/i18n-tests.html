@@ -58,9 +58,36 @@
         assert("t() gives Chinese when asked", i18n.t("site.findHelp", null, "zh-Hans") === "寻找帮助");
         assert("t() fills placeholders", i18n.t("ui.countMany", { total: 34 }, "zh-Hans") === "共 34 家服务机构");
         assert("review tag reads naturally in Chinese",
-          i18n.t("review.reviewedOn", { date: i18n.monthYear(2026, 12, "zh-Hans") }, "zh-Hans") === "SacCompass 已于 2026年12月 审核");
+          i18n.t("review.reviewedOn", { date: i18n.monthYear(2026, 12, "zh-Hans") }, "zh-Hans") === "沙城指南针已于 2026年12月 审核");
+        assert("the reviewed tag without a date uses the Chinese site name", i18n.t("review.reviewed", null, "zh-Hans") === "已由沙城指南针审核");
         assert("group() strips the prefix and keeps the order",
           Object.keys(i18n.group("cost")).join() === "free,low_cost,paid");
+
+        // ---------- Site name, Visa Bulletin name and counties in Chinese ----------
+        assert("the Chinese wordmark is 沙城指南针", i18n.t("site.wordmark", null, "zh-Hans") === "沙城指南针");
+        assert("the English wordmark is still SacCompass", i18n.t("site.wordmark", null, "en") === "SacCompass");
+        assert("the Chinese 404 title is exactly 没有此页面 | SacCompass",
+          i18n.t("meta.notFound.title", null, "zh-Hans") === "没有此页面 | SacCompass");
+        const latinBrand = Object.keys(strings).filter(function (key) {
+          return key !== "meta.notFound.title" && /SacCompass/.test(strings[key]["zh-Hans"] || "");
+        });
+        assert("no other Chinese string uses SacCompass" + (latinBrand.length ? " (" + latinBrand.join(", ") + ")" : ""),
+          latinBrand.length === 0);
+        assert("Visa Bulletin is 排期公告板 in Chinese", i18n.t("site.visaBulletin", null, "zh-Hans") === "排期公告板" &&
+          i18n.t("visaBulletin.titleMonth", { month: i18n.monthYear(2026, 12, "zh-Hans") }, "zh-Hans") === "2026年12月排期公告板");
+        const oldBulletinName = Object.keys(strings).filter(function (key) { return /签证公告/.test(strings[key]["zh-Hans"] || ""); });
+        assert("no Chinese string still says 签证公告" + (oldBulletinName.length ? " (" + oldBulletinName.join(", ") + ")" : ""),
+          oldBulletinName.length === 0);
+        assert("Sacramento County is 萨克拉门托县 in Chinese", i18n.t("county.Sacramento", null, "zh-Hans") === "萨克拉门托县");
+        const otherCounties = ["Placer", "Yolo", "El Dorado", "Sutter", "Yuba", "Nevada"];
+        assert("the other six counties keep their English names in Chinese", otherCounties.every(function (county) {
+          return i18n.t("county." + county, null, "zh-Hans") === county + " County";
+        }));
+        assert("the county sentences list the other counties in English",
+          ["directory.countiesNote", "about.counties"].every(function (key) {
+            const text = strings[key]["zh-Hans"];
+            return /萨克拉门托县/.test(text) && otherCounties.every(function (county) { return text.indexOf(county + " County") >= 0; });
+          }));
 
         // ---------- Dates ----------
         assert("Chinese month and year", i18n.monthYear(2026, 12, "zh-Hans") === "2026年12月");
@@ -258,6 +285,11 @@
           homeDoc.querySelector('form[action="directory.html"] input[name="hl"]').value === "zh-Hans");
         assert("the English switch link sets hl=en",
           /[?&]hl=en$/.test(homeDoc.querySelector('.language-switch a[hreflang="en"]').getAttribute("href")));
+        assert("the Chinese header wordmark reads 沙城指南针", homeDoc.querySelector(".wordmark").textContent.trim() === "沙城指南针");
+        assert("the Chinese nav calls the Visa Bulletin 排期公告板",
+          Array.from(homeDoc.querySelectorAll(".site-nav a")).some(function (link) { return link.textContent.trim() === "排期公告板"; }));
+        assert("the Chinese home page shows no Latin SacCompass",
+          !/SacCompass/.test(homeDoc.body.innerText) && !/SacCompass/.test(homeDoc.title));
         home.remove();
 
         const directory = await loadFrame("../../site/directory.html?service=Asylum&lang=Spanish&hl=zh-Hans", function (doc) {
@@ -302,6 +334,29 @@
         assert("a community provider page tags itself 社区服务",
           weaveDoc.querySelector("#provider-meta .kind-tag-community").textContent === "社区服务");
         weave.remove();
+
+        // A Placer County provider: the county stays in English, the title uses the Chinese site name.
+        const roseville = await loadFrame("../../site/provider.html?id=yasrebi-law-roseville&hl=zh-Hans", function (doc) {
+          return doc.querySelector("#provider-meta") && /Yasrebi/.test(doc.title);
+        });
+        const rosevilleDoc = roseville.contentDocument;
+        assert("a Placer provider shows Placer County in English on the Chinese page",
+          /Placer County/.test(rosevilleDoc.body.innerText) && !/普莱瑟/.test(rosevilleDoc.body.innerText));
+        assert("the Chinese provider page title ends with | 沙城指南针", / \| 沙城指南针$/.test(rosevilleDoc.title));
+        roseville.remove();
+
+        const sacramentoDirectory = await loadFrame("../../site/directory.html?county=Sacramento&hl=zh-Hans", function (doc) {
+          return doc.querySelectorAll("#provider-results li").length > 0;
+        });
+        const sacramentoDoc = sacramentoDirectory.contentDocument;
+        const sacramentoOption = sacramentoDoc.querySelector('input[name="county"][value="Sacramento"]');
+        const placerOption = sacramentoDoc.querySelector('input[name="county"][value="Placer"]');
+        assert("the Chinese county filter shows 萨克拉门托县 and Placer County",
+          sacramentoOption && /^萨克拉门托县/.test(sacramentoOption.nextElementSibling.textContent) &&
+          placerOption && /^Placer County/.test(placerOption.nextElementSibling.textContent));
+        assert("the Chinese result sentence names 萨克拉门托县",
+          /筛选条件：萨克拉门托县。$/.test(sacramentoDoc.getElementById("results-status").textContent));
+        sacramentoDirectory.remove();
 
         // Put back whatever language was saved before the tests.
         try {

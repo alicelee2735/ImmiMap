@@ -118,7 +118,7 @@
   }
 
   function renderProvider(provider) {
-    document.title = provider.name + " | SacCompass";
+    document.title = provider.name + " | " + t("site.wordmark");
     heading.textContent = provider.name;
     const row = window.SacDirectory.rowModel(provider);
     // The "Legal help" or "Community help" tag, then type, credential and place.
@@ -230,7 +230,7 @@
   }
 
   function showNotFound() {
-    document.title = t("provider.notFound") + " | SacCompass";
+    document.title = t("provider.notFound") + " | " + t("site.wordmark");
     heading.textContent = t("provider.notFound");
     content.replaceChildren(
       element("p", "", t("provider.notFoundText")),
@@ -276,7 +276,7 @@
       renderProvider(provider);
     })
     .catch(function () {
-      document.title = t("provider.unavailable") + " | SacCompass";
+      document.title = t("provider.unavailable") + " | " + t("site.wordmark");
       heading.textContent = t("provider.unavailable");
       content.replaceChildren(element("p", "", t("provider.unavailableText")));
     });

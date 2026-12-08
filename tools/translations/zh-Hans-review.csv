@@ -1,28 +1,28 @@
 ﻿key,page,english,chinese,notes
-site.wordmark,all pages (header and footer),SacCompass,SacCompass,"Brand name, not translated."
+site.wordmark,all pages (header and footer),SacCompass,沙城指南针,"Chinese site name chosen by the owner. Also used in page titles, except the 404 title."
 site.skipTo,all pages (header and footer),Skip to main content,跳到主要内容,
 site.menu,all pages (header and footer),Menu,菜单,
 site.mainNavigation,all pages (header and footer),Main navigation,主导航,
 site.languageNavigation,all pages (header and footer),Language,语言,
 site.findHelp,all pages (header and footer),Find help,寻找帮助,
-site.visaBulletin,all pages (header and footer),Visa Bulletin,签证公告,
+site.visaBulletin,all pages (header and footer),Visa Bulletin,排期公告板,"Owner's chosen name for the Visa Bulletin, used for the page and inside sentences."
 site.about,all pages (header and footer),About,关于我们,
 site.home,all pages (header and footer),Home,首页,
 site.footerNavigation,all pages (header and footer),Footer,页脚导航,
-site.disclaimer,all pages (header and footer),"SacCompass provides information only, not legal advice. A listing is not an endorsement, and we cannot promise any provider will accept your case. Always confirm details with the provider.",SacCompass 仅提供信息，不提供法律建议。收录某家机构不代表我们推荐它，我们也无法保证任何机构会接受您的案件。请务必直接向服务机构核实详情。,Legal disclaimer. Please check the meaning is exactly the same.
-meta.home.title,home page: browser tab title / search result text,SacCompass | Immigration help in Sacramento,SacCompass | 萨克拉门托移民帮助,
+site.disclaimer,all pages (header and footer),"SacCompass provides information only, not legal advice. A listing is not an endorsement, and we cannot promise any provider will accept your case. Always confirm details with the provider.",沙城指南针仅提供信息，不提供法律建议。收录某家机构不代表我们推荐它，我们也无法保证任何机构会接受您的案件。请务必直接向服务机构核实详情。,Legal disclaimer. Please check the meaning is exactly the same.
+meta.home.title,home page: browser tab title / search result text,SacCompass | Immigration help in Sacramento,沙城指南针 | 萨克拉门托移民帮助,
 meta.home.description,home page: browser tab title / search result text,"Compare immigration legal help and citizenship services in Sacramento by services, cost, and who they serve.",按服务内容、费用和服务对象，比较萨克拉门托的移民法律帮助和入籍服务。,
-meta.directory.title,directory page: browser tab title / search result text,Find help | SacCompass,寻找帮助 | SacCompass,
+meta.directory.title,directory page: browser tab title / search result text,Find help | SacCompass,寻找帮助 | 沙城指南针,
 meta.directory.description,directory page: browser tab title / search result text,Find immigration legal help and citizenship services in Greater Sacramento.,在大萨克拉门托地区寻找移民法律帮助和入籍服务。,
-meta.provider.title,provider page: browser tab title / search result text,Provider | SacCompass,服务机构 | SacCompass,
-meta.provider.description,provider page: browser tab title / search result text,Provider information from SacCompass.,SacCompass 提供的服务机构信息。,
-meta.visaBulletin.title,visaBulletin page: browser tab title / search result text,Visa Bulletin | SacCompass,签证公告 | SacCompass,
-meta.visaBulletin.description,visaBulletin page: browser tab title / search result text,"This month's Visa Bulletin green card dates, explained in plain language, with a priority date check.",用通俗易懂的语言解读本月签证公告的绿卡排期，并可查询您的优先日期。,
-meta.about.title,about page: browser tab title / search result text,About | SacCompass,关于我们 | SacCompass,
-meta.about.description,about page: browser tab title / search result text,"About SacCompass: a free, independent directory of immigration legal help in Greater Sacramento. How we list providers, privacy, and how to report a problem.",关于 SacCompass：大萨克拉门托地区免费、独立的移民法律帮助名录。介绍我们如何收录服务机构、隐私政策以及如何报告问题。,
-meta.about.shareTitle,about page: browser tab title / search result text,About SacCompass,关于 SacCompass,
+meta.provider.title,provider page: browser tab title / search result text,Provider | SacCompass,服务机构 | 沙城指南针,
+meta.provider.description,provider page: browser tab title / search result text,Provider information from SacCompass.,沙城指南针提供的服务机构信息。,
+meta.visaBulletin.title,visaBulletin page: browser tab title / search result text,Visa Bulletin | SacCompass,排期公告板 | 沙城指南针,
+meta.visaBulletin.description,visaBulletin page: browser tab title / search result text,"This month's Visa Bulletin green card dates, explained in plain language, with a priority date check.",用通俗易懂的语言解读本月排期公告板上的绿卡排期，并可查询您的优先日期。,
+meta.about.title,about page: browser tab title / search result text,About | SacCompass,关于我们 | 沙城指南针,
+meta.about.description,about page: browser tab title / search result text,"About SacCompass: a free, independent directory of immigration legal help in Greater Sacramento. How we list providers, privacy, and how to report a problem.",关于沙城指南针：大萨克拉门托地区免费、独立的移民法律帮助名录。介绍我们如何收录服务机构、隐私政策以及如何报告问题。,
+meta.about.shareTitle,about page: browser tab title / search result text,About SacCompass,关于沙城指南针,
 meta.about.shareDescription,about page: browser tab title / search result text,"A free, independent directory of immigration legal help in Greater Sacramento.",大萨克拉门托地区免费、独立的移民法律帮助名录。,
-meta.notFound.title,notFound page: browser tab title / search result text,Page not found | SacCompass,找不到页面 | SacCompass,
+meta.notFound.title,notFound page: browser tab title / search result text,Page not found | SacCompass,没有此页面 | SacCompass,Owner's exact wording: keeps the English site name here.
 service.Citizenship,"home, directory, provider",Citizenship,入籍,入籍 = naturalization; 公民身份 is the other common wording.
 service.Family,"home, directory, provider",Family and green cards,亲属移民与绿卡,
 service.Asylum,"home, directory, provider",Asylum and refugees,庇护与难民,
@@ -65,12 +65,12 @@ cost.paid,"directory, provider",Paid,收费,
 type.NGO,"directory, provider, map",Nonprofit organization,非营利组织,
 type.Law Firm,"directory, provider, map",Law firm or private practice,律师事务所或私人执业律师,Private practice = 私人执业律师 (a lawyer working on their own).
 county.Sacramento,"directory, provider",Sacramento County,萨克拉门托县,Also written 沙加缅度县 (common in Cantonese-speaking communities).
-county.Placer,"directory, provider",Placer County,普莱瑟县,
-county.Yolo,"directory, provider",Yolo County,约洛县,Also written 优洛县.
-county.El Dorado,"directory, provider",El Dorado County,埃尔多拉多县,
-county.Sutter,"directory, provider",Sutter County,萨特县,
-county.Yuba,"directory, provider",Yuba County,尤巴县,
-county.Nevada,"directory, provider",Nevada County,内华达县,"California's Nevada County, not the state of Nevada."
+county.Placer,"directory, provider",Placer County,Placer County,"Kept in English, as asked. Only Sacramento County is translated."
+county.Yolo,"directory, provider",Yolo County,Yolo County,"Kept in English, as asked."
+county.El Dorado,"directory, provider",El Dorado County,El Dorado County,"Kept in English, as asked."
+county.Sutter,"directory, provider",Sutter County,Sutter County,"Kept in English, as asked."
+county.Yuba,"directory, provider",Yuba County,Yuba County,"Kept in English, as asked."
+county.Nevada,"directory, provider",Nevada County,Nevada County,"Kept in English, as asked. California's Nevada County, not the state of Nevada."
 credential.licensed_attorney,"directory, provider, map",Licensed attorney,持牌律师,
 credential.doj_recognized_org,"directory, provider, map",DOJ-recognized organization,美国司法部认可的机构,Official name: DOJ Recognized Organization. Also 司法部认可组织.
 credential.community,"directory, provider, map",Community organization (does not give immigration legal advice),社区组织（不提供移民法律建议）,"Says immigration legal advice: Legal Services of Northern California gives civil legal help (housing, benefits) but not immigration help."
@@ -97,8 +97,8 @@ language.Chinese,"directory, provider (language names)",Chinese,中文,"The prov
 language.Dari,"directory, provider (language names)",Dari,达利语,
 language.Pashto,"directory, provider (language names)",Pashto,普什图语,
 language.Ukrainian,"directory, provider (language names)",Ukrainian,乌克兰语,
-review.reviewedOn,"home, directory, provider","Reviewed by SacCompass, {date}",SacCompass 已于 {date} 审核,Spaces around the date follow your example. 审核 could also be 核实.
-review.reviewed,"home, directory, provider",Reviewed by SacCompass,已由 SacCompass 审核,
+review.reviewedOn,"home, directory, provider","Reviewed by SacCompass, {date}",沙城指南针已于 {date} 审核,Spaces around the date follow your example. 审核 could also be 核实.
+review.reviewed,"home, directory, provider",Reviewed by SacCompass,已由沙城指南针审核,
 review.unreviewed,"home, directory, provider",Unreviewed,未审核,
 review.unreviewedNote,"home, directory, provider",Details not yet checked. Confirm with the provider.,信息尚未核实，请向服务机构确认。,
 ui.helpsWith,"home, directory, provider",Helps with,服务内容,"Provider is translated as 服务机构 (or 机构 when short) everywhere, because the list mixes nonprofits and law firms."
@@ -138,7 +138,7 @@ home.lead,home (index.html),"Compare local legal help and citizenship services b
 home.searchLabel,home (index.html),What kind of help are you looking for?,您需要哪方面的帮助？,
 home.searchButton,home (index.html),Search,搜索,
 home.startWith,home (index.html),Or start with:,或从这里开始：,
-home.scopeNote,home (index.html),SacCompass covers the seven counties of Greater Sacramento. Most listings so far are in Sacramento County; we add others as we confirm them.,SacCompass 覆盖大萨克拉门托地区的七个县。目前大多数条目位于萨克拉门托县；其他县的机构经我们确认后会陆续加入。,
+home.scopeNote,home (index.html),SacCompass covers the seven counties of Greater Sacramento. Most listings so far are in Sacramento County; we add others as we confirm them.,沙城指南针覆盖大萨克拉门托地区的七个县。目前大多数条目位于萨克拉门托县；其他县的机构经我们确认后会陆续加入。,
 home.communitySectionHeading,home (index.html),Community help,社区服务,
 home.communitySectionText,home (index.html),"Groups that help with English classes, counseling, safety, housing, health and more. They do not give immigration legal advice.",这些团体可以在英语课程、心理咨询、人身安全、住房、医疗健康等方面提供帮助，但不提供移民法律建议。,
 home.communitySectionLink,home (index.html),See community help,查看社区服务,
@@ -150,7 +150,7 @@ home.attorneysHeading,home (index.html),Licensed attorneys,持牌律师,
 home.attorneysText,home (index.html),Lawyers licensed by a state bar. They can give legal advice and represent you. Most charge fees; some offer low-cost or free help.,持有州律师协会执照的律师。他们可以提供法律建议，并代表您处理案件。大多数律师收费，也有一些提供低收费或免费帮助。,
 home.dojHeading,home (index.html),DOJ-recognized organizations,美国司法部认可的机构,
 home.dojText,home (index.html),"Nonprofits approved by the U.S. Department of Justice. Their accredited representatives can give immigration legal advice and represent you, often free or low-cost.",经美国司法部批准的非营利组织。这些机构的认证代表可以提供移民法律建议，并代表您处理案件，通常免费或低收费。,Accredited representative = 认证代表 (also 获认证代表).
-home.communityHeading,home (index.html),Other community help,其他社区帮助,
+home.communityHeading,home (index.html),Other community help,其他社区服务,
 home.communityText,home (index.html),"Some groups help with information, forms, or referrals but cannot give legal advice. They can still be a good first step.",有些团体可以提供信息、协助填写表格或帮忙转介，但不能提供法律建议。先找他们了解情况，仍不失为好的第一步。,
 home.caution,home (index.html),"Be careful with notarios and immigration consultants. A notary public is not a lawyer, and no one can guarantee a result.",请提防“notario”（公证人）和移民顾问。在美国，公证员（notary public）不是律师，任何人都无法保证案件结果。,"Notario fraud warning. 公证人/公证员 is explained as notary public; in China a 公证员 is a legal professional, so the point that they are NOT lawyers here matters."
 home.browseHeading,home (index.html),Browse by type of help,按帮助类型浏览,
@@ -160,7 +160,7 @@ home.methodHeading,home (index.html),How we list providers,我们如何收录服
 home.methodText,home (index.html),"Each listing shows where its information came from and when we last checked it. Listing a provider is not an endorsement, and we cannot promise that any provider will take your case.",每个条目都会注明信息来源和我们最近一次核实的时间。收录某家机构不代表我们推荐它，我们也无法保证任何机构会接受您的案件。,
 directory.heading,directory.html,Find immigration help,寻找移民帮助,
 directory.locationNote,directory.html,"A listed office location does not confirm a provider's service area, eligibility, or current availability.",列出的办公地点并不代表该机构的服务地区、受理条件或目前能否提供服务。,
-directory.countiesNote,directory.html,"SacCompass covers the seven counties of Greater Sacramento: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba and Nevada. Counties appear in the filter once a provider there has been added.",SacCompass 覆盖大萨克拉门托地区的七个县：萨克拉门托（Sacramento）、普莱瑟（Placer）、约洛（Yolo）、埃尔多拉多（El Dorado）、萨特（Sutter）、尤巴（Yuba）和内华达（Nevada）。某个县有服务机构加入名录后，该县才会出现在筛选条件中。,County names keep the English in brackets because addresses are in English.
+directory.countiesNote,directory.html,"SacCompass covers the seven counties of Greater Sacramento: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba and Nevada. Counties appear in the filter once a provider there has been added.",沙城指南针覆盖大萨克拉门托地区的七个县：萨克拉门托县、Placer County、Yolo County、El Dorado County、Sutter County、Yuba County 和 Nevada County。某个县有服务机构加入名录后，该县才会出现在筛选条件中。,"Sacramento County in Chinese; the other six in English, as in the county filter."
 directory.filterPanel,directory.html,Provider filters,服务机构筛选条件,
 directory.searchLabel,directory.html,"Search by name, city, service or language",按名称、城市、服务类型或语言搜索,
 directory.county,directory.html,County,县,
@@ -195,7 +195,7 @@ map.zoomIn,directory.html (map view),Zoom in,放大,
 map.zoomOut,directory.html (map view),Zoom out,缩小,
 provider.back,provider.html,← Back to results,← 返回搜索结果,
 provider.loading,provider.html,Loading provider…,正在加载服务机构信息…,
-provider.originalEnglish,provider.html,Provider details are shown in the original English.,机构信息以英文原文为准。,"Shown only in Chinese mode, above provider details that stay in English."
+provider.originalEnglish,provider.html,Provider details are shown in the original English.,机构详细信息以英文原文显示。,"Shown only in Chinese mode, above provider details that stay in English."
 provider.stateBarNote,provider.html,You can check an attorney's license on the State Bar of California website.,您可以在加州律师协会网站上查询律师的执照。,
 provider.stateBarSearch,provider.html,Search the State Bar,前往加州律师协会查询,
 provider.dojNote,provider.html,The U.S. Department of Justice publishes a list of recognized organizations and accredited representatives.,美国司法部公布了获认可机构和认证代表的名单。,
@@ -230,8 +230,8 @@ provider.notFoundText,provider.html,This listing may have been removed or the li
 provider.notFoundLink,provider.html,Find help in the directory,在名录中寻找帮助,
 provider.unavailable,provider.html,Provider details unavailable,无法显示服务机构信息,
 provider.unavailableText,provider.html,We could not load this listing. Please refresh the page.,无法加载此条目，请刷新页面。,
-visaBulletin.heading,visa-bulletin.html,Visa Bulletin: green card dates,签证公告：绿卡排期,
-visaBulletin.lead,visa-bulletin.html,"Each month the U.S. State Department publishes the dates that decide who can move forward on a family or employment green card. This page shows <span id=""bulletin-title"">this month's bulletin</span> in plain language.","美国国务院每月公布的日期，决定了哪些亲属移民和职业移民绿卡申请人可以进入下一步。本页用通俗易懂的语言介绍<span id=""bulletin-title"">本月签证公告</span>。",Contains HTML. Keep the <span> tags.
+visaBulletin.heading,visa-bulletin.html,Visa Bulletin: green card dates,排期公告板：绿卡排期,
+visaBulletin.lead,visa-bulletin.html,"Each month the U.S. State Department publishes the dates that decide who can move forward on a family or employment green card. This page shows <span id=""bulletin-title"">this month's bulletin</span> in plain language.","美国国务院每月公布的日期，决定了哪些亲属移民和职业移民绿卡申请人可以进入下一步。本页用通俗易懂的语言介绍<span id=""bulletin-title"">本月排期公告板</span>。",Contains HTML. Keep the <span> tags.
 visaBulletin.loading,visa-bulletin.html,Loading…,正在加载…,
 visaBulletin.checkHeading,visa-bulletin.html,Check your priority date,查询您的优先日期,
 visaBulletin.checkHint,visa-bulletin.html,"Your priority date is on your I-797 receipt notice for the I-130 or I-140 petition, or on your labor certification.",您的优先日期印在 I-130 或 I-140 申请的 I-797 收据通知上，或您的劳工证（labor certification）上。,"Labor certification = 劳工证 (PERM), English kept in brackets."
@@ -249,24 +249,24 @@ visaBulletin.readDate,visa-bulletin.html,"<strong>A date</strong> is the cutoff.
 visaBulletin.readCurrent,visa-bulletin.html,"<strong>Current</strong> means everyone in that category can move forward, whatever their priority date.",<strong>无排期</strong>（Current，官方公告中写作 C）表示该类别中的所有人都可以进入下一步，与优先日期无关。,Contains HTML. 无排期 is the usual community term for Current.
 visaBulletin.readUnavailable,visa-bulletin.html,<strong>Unavailable</strong> means no visas can be given in that category this month.,<strong>暂无名额</strong>（Unavailable，官方公告中写作 U）表示该类别本月不能签发任何签证。,Contains HTML.
 visaBulletin.readCharts,visa-bulletin.html,<strong>Final action dates</strong> decide when a green card can actually be approved. <strong>Dates for filing</strong> decide when you may submit your application early. USCIS says each month which chart people inside the U.S. use to file.,<strong>最终行动日期（表A）</strong>决定绿卡何时可以真正获批。<strong>递件日期（表B）</strong>决定您何时可以提前递交申请。美国移民局（USCIS）每月会说明在美国境内的申请人应使用哪一张表递交申请。,Contains HTML. Chart names: see visaBulletin.chart.* notes.
-visaBulletin.caution,visa-bulletin.html,"This page is information, not legal advice. Always confirm with the official bulletin and talk to a licensed attorney or DOJ-accredited representative about your case.",本页仅提供信息，不构成法律建议。请务必以官方签证公告为准，并就您的案件咨询持牌律师或美国司法部认证代表。,Legal disclaimer.
+visaBulletin.caution,visa-bulletin.html,"This page is information, not legal advice. Always confirm with the official bulletin and talk to a licensed attorney or DOJ-accredited representative about your case.",本页仅提供信息，不构成法律建议。请务必以官方排期公告板为准，并就您的案件咨询持牌律师或美国司法部认证代表。,Legal disclaimer.
 visaBulletin.chart.finalAction,visa-bulletin.html,Final action dates,最终行动日期（表A）,Also 最终审批日期 or 最终裁决日期. Many Chinese readers simply say 表A.
 visaBulletin.chart.datesForFiling,visa-bulletin.html,Dates for filing,递件日期（表B）,Also 递交申请日期 or 提交申请日期. Many Chinese readers simply say 表B.
 visaBulletin.chartInline.finalAction,visa-bulletin.html,final action dates,最终行动日期（表A）,
 visaBulletin.chartInline.datesForFiling,visa-bulletin.html,dates for filing,递件日期（表B）,
 visaBulletin.current,visa-bulletin.html,Current,无排期,Shown in table cells for C.
 visaBulletin.unavailable,visa-bulletin.html,Unavailable,暂无名额,Shown in table cells for U.
-visaBulletin.titleMonth,visa-bulletin.html,the {month} bulletin,{month}签证公告,
+visaBulletin.titleMonth,visa-bulletin.html,the {month} bulletin,{month}排期公告板,
 visaBulletin.source,visa-bulletin.html,Source: ,来源：,
-visaBulletin.sourceLink,visa-bulletin.html,"U.S. State Department, Visa Bulletin for {month}",美国国务院《{month}签证公告》,
+visaBulletin.sourceLink,visa-bulletin.html,"U.S. State Department, Visa Bulletin for {month}",美国国务院《{month}排期公告板》,
 visaBulletin.entered,visa-bulletin.html,. Entered {date}. ,。录入日期：{date}。,
-visaBulletin.checkNote,visa-bulletin.html,Typed from the State Department PDF and cross-checked against two law-firm copies of the same bulletin.,根据美国国务院发布的 PDF 录入，并与两家律师事务所转载的同期公告进行了核对。,"If the note in data/visa-bulletin.json changes, the English note is shown until this entry is updated."
+visaBulletin.checkNote,visa-bulletin.html,Typed from the State Department PDF and cross-checked against two law-firm copies of the same bulletin.,根据美国国务院发布的 PDF 录入，并与两家律师事务所转载的同一期排期公告板进行了核对。,"If the note in data/visa-bulletin.json changes, the English note is shown until this entry is updated."
 visaBulletin.explainShowing,visa-bulletin.html,Showing {chart}. ,当前显示：{chart}。,
 visaBulletin.explainSame,visa-bulletin.html,"This month, USCIS says applicants inside the U.S. file using this chart. ",美国移民局（USCIS）表示，本月在美国境内的申请人使用此表递交申请。,
 visaBulletin.explainOther,visa-bulletin.html,"This month, USCIS says applicants inside the U.S. file using the {chart} chart. ",美国移民局（USCIS）表示，本月在美国境内的申请人使用{chart}递交申请。,
 visaBulletin.uscisLink,visa-bulletin.html,USCIS filing chart page,USCIS 递件排期表说明页面,
 visaBulletin.checkedOn,visa-bulletin.html, (checked {date}).,（核实日期：{date}）。,
-visaBulletin.loadError,visa-bulletin.html,"We couldn't load the bulletin data. Please refresh the page, or see the official Visa Bulletin at travel.state.gov.",无法加载签证公告数据。请刷新页面，或前往 travel.state.gov 查看官方签证公告。,
+visaBulletin.loadError,visa-bulletin.html,"We couldn't load the bulletin data. Please refresh the page, or see the official Visa Bulletin at travel.state.gov.",无法加载排期公告板数据。请刷新页面，或前往 travel.state.gov 查看官方排期公告板。,
 visaBulletin.option,visa-bulletin.html,{code}: {label},{code}：{label},"Category menu item, for example F1：美国公民的未婚成年子女."
 visaBulletin.resultCurrent,visa-bulletin.html,{chart}: Current. Everyone in this category can move forward this month.,{chart}：无排期。该类别中的所有人本月都可以进入下一步。,
 visaBulletin.resultUnavailable,visa-bulletin.html,{chart}: Unavailable. No visas in this category this month.,{chart}：暂无名额。该类别本月没有签证名额。,
@@ -295,12 +295,12 @@ visaBulletin.category.EB5-U,visa-bulletin.html,Investors (unreserved),投资移�
 visaBulletin.category.EB5-RURAL,visa-bulletin.html,Investors: rural set-aside,投资移民：农村地区预留名额,
 visaBulletin.category.EB5-HU,visa-bulletin.html,Investors: high-unemployment set-aside,投资移民：高失业率地区预留名额,
 visaBulletin.category.EB5-INFRA,visa-bulletin.html,Investors: infrastructure set-aside,投资移民：基础设施项目预留名额,
-about.heading,about.html,About SacCompass,关于 SacCompass,
-about.whatHeading,about.html,What SacCompass is,SacCompass 是什么,
-about.whatLead,about.html,"SacCompass is a free, independent directory of immigration legal help in Greater Sacramento.",SacCompass 是大萨克拉门托地区一个免费、独立的移民法律帮助名录。,
+about.heading,about.html,About SacCompass,关于沙城指南针,
+about.whatHeading,about.html,What SacCompass is,沙城指南针是什么,
+about.whatLead,about.html,"SacCompass is a free, independent directory of immigration legal help in Greater Sacramento.",沙城指南针是大萨克拉门托地区一个免费、独立的移民法律帮助名录。,
 about.community,about.html,"It also lists community help groups. They help with things like English classes, counseling, safety, housing and health. They do not give immigration legal advice.",名录还收录了提供社区服务的团体。他们可以在英语课程、心理咨询、人身安全、住房和医疗健康等方面提供帮助，但不提供移民法律建议。,
-about.counties,about.html,"It covers seven counties: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba, and Nevada.",名录覆盖七个县：萨克拉门托（Sacramento）、普莱瑟（Placer）、约洛（Yolo）、埃尔多拉多（El Dorado）、萨特（Sutter）、尤巴（Yuba）和内华达（Nevada）。,
-about.search,about.html,"You can search for help by service, cost, language, and county. You can also check this month's Visa Bulletin dates.",您可以按服务内容、费用、语言和县来搜索帮助，也可以查看本月签证公告的排期。,
+about.counties,about.html,"It covers seven counties: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba, and Nevada.",名录覆盖七个县：萨克拉门托县、Placer County、Yolo County、El Dorado County、Sutter County、Yuba County 和 Nevada County。,
+about.search,about.html,"You can search for help by service, cost, language, and county. You can also check this month's Visa Bulletin dates.",您可以按服务内容、费用、语言和县来搜索帮助，也可以查看本月排期公告板上的日期。,
 about.howHeading,about.html,How we list providers,我们如何收录服务机构,
 about.howIntro,about.html,We check each provider's own website. We also check official sources:,我们会查看每家机构自己的网站，也会核对以下官方来源：,
 about.stateBarSource,about.html,"the <a id=""link-state-bar"" href=""https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch"">State Bar of California attorney search</a>, for licensed attorneys","<a id=""link-state-bar"" href=""https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch"">加州律师协会律师查询</a>：用于核实持牌律师",Contains HTML. Keep the <a> tag and its id.
@@ -309,14 +309,14 @@ about.reviewedMonth,about.html,Reviewed listings show the month we last checked 
 about.unreviewed,about.html,"Some listings are marked ""Unreviewed"". These came from public sources. We have not checked them yet. Please confirm the details with the provider.",有些条目标有“未审核”。这些信息来自公开来源，我们尚未核实。请向服务机构确认详情。,
 about.notEndorsement,about.html,A listing is not an endorsement. We cannot promise that any provider will take your case.,收录不代表推荐。我们无法保证任何机构会接受您的案件。,
 about.adviceHeading,about.html,Not legal advice,不构成法律建议,
-about.adviceInfo,about.html,SacCompass gives information only. It is not legal advice.,SacCompass 仅提供信息，不构成法律建议。,
+about.adviceInfo,about.html,SacCompass gives information only. It is not legal advice.,沙城指南针仅提供信息，不构成法律建议。,
 about.adviceTalk,about.html,"For advice about your case, talk to a licensed attorney or a DOJ-accredited representative.",如需针对您案件的建议，请咨询持牌律师或美国司法部认证代表。,
 about.notarioHeading,about.html,Beware of notario fraud,谨防“notario”（公证人）诈骗,
 about.notarioText,about.html,"In the United States, a ""notario"" or notary public is not a lawyer. A notary or immigration consultant cannot give you legal advice. They cannot represent you in immigration court.",在美国，“notario”或公证员（notary public）不是律师。公证员或移民顾问不能为您提供法律建议，也不能在移民法庭上代表您。,
 about.notarioCaution,about.html,Be careful with anyone who promises a fast result or asks for cash only.,如果有人向您保证很快就能办好，或者只收现金，请务必小心。,
 about.notarioMore,about.html,"Read more from the State Bar of California: <a href=""https://www.calbar.ca.gov/public/concerns-about-attorney/avoid-legal-services-fraud/avoid-fraud-immigration-consultants"">Avoid fraud by immigration consultants</a>.","更多信息请参阅加州律师协会的说明：<a href=""https://www.calbar.ca.gov/public/concerns-about-attorney/avoid-legal-services-fraud/avoid-fraud-immigration-consultants"">谨防移民顾问诈骗</a>（英文）。",Contains HTML. Added （英文） because the linked page is in English.
 about.privacyHeading,about.html,Privacy,隐私,
-about.privacyAccount,about.html,You do not need an account to use SacCompass. We do not ask for your name or contact details.,使用 SacCompass 无需注册账号。我们不会询问您的姓名或联系方式。,
+about.privacyAccount,about.html,You do not need an account to use SacCompass. We do not ask for your name or contact details.,使用沙城指南针无需注册账号。我们不会询问您的姓名或联系方式。,
 about.privacyTracking,about.html,The site uses no analytics and no tracking cookies.,本网站不使用任何流量分析工具，也不使用跟踪 Cookie。,"Cookie left in English, as is common."
 about.privacyMap,about.html,"The directory has a Map view. The map images come from OpenStreetMap. They load only when you open the Map view. When they load, your IP address is shared with OpenStreetMap.",名录提供地图视图。地图图片来自 OpenStreetMap，只有在您打开地图视图时才会加载。加载时，您的 IP 地址会提供给 OpenStreetMap。,
 about.reportHeading,about.html,Report a problem,报告问题,
@@ -328,4 +328,4 @@ notFound.heading,404.html,We could not find that page,找不到该页面,
 notFound.lead,404.html,"The page may have moved, or the address may have a typo.",该页面可能已移动，或网址可能有误。,
 notFound.try,404.html,Try one of these pages:,您可以试试以下页面：,
 notFound.findHelp,404.html,"<a href=""directory.html"">Find help</a>: search for immigration legal help near you","<a href=""directory.html"">寻找帮助</a>：搜索您附近的移民法律帮助",Contains HTML.
-notFound.visaBulletin,404.html,"<a href=""visa-bulletin.html"">Visa Bulletin</a>: this month's green card dates","<a href=""visa-bulletin.html"">签证公告</a>：本月绿卡排期",Contains HTML.
+notFound.visaBulletin,404.html,"<a href=""visa-bulletin.html"">Visa Bulletin</a>: this month's green card dates","<a href=""visa-bulletin.html"">排期公告板</a>：本月绿卡排期",Contains HTML.

@@ -21,51 +21,51 @@
 // "{name}" placeholders are filled in by the scripts.
 const SAC_STRINGS = {
   // ---------- Header and footer (every page) ----------
-  "site.wordmark": { en: "SacCompass", "zh-Hans": "SacCompass", note: "Brand name, not translated." },
+  "site.wordmark": { en: "SacCompass", "zh-Hans": "沙城指南针", note: "Chinese site name chosen by the owner. Also used in page titles, except the 404 title." },
   "site.skipTo": { en: "Skip to main content", "zh-Hans": "跳到主要内容" },
   "site.menu": { en: "Menu", "zh-Hans": "菜单" },
   "site.mainNavigation": { en: "Main navigation", "zh-Hans": "主导航" },
   "site.languageNavigation": { en: "Language", "zh-Hans": "语言" },
   "site.findHelp": { en: "Find help", "zh-Hans": "寻找帮助" },
-  "site.visaBulletin": { en: "Visa Bulletin", "zh-Hans": "签证公告" },
+  "site.visaBulletin": { en: "Visa Bulletin", "zh-Hans": "排期公告板", note: "Owner's chosen name for the Visa Bulletin, used for the page and inside sentences." },
   "site.about": { en: "About", "zh-Hans": "关于我们" },
   "site.home": { en: "Home", "zh-Hans": "首页" },
   "site.footerNavigation": { en: "Footer", "zh-Hans": "页脚导航" },
   "site.disclaimer": {
     en: "SacCompass provides information only, not legal advice. A listing is not an endorsement, and we cannot promise any provider will accept your case. Always confirm details with the provider.",
-    "zh-Hans": "SacCompass 仅提供信息，不提供法律建议。收录某家机构不代表我们推荐它，我们也无法保证任何机构会接受您的案件。请务必直接向服务机构核实详情。",
+    "zh-Hans": "沙城指南针仅提供信息，不提供法律建议。收录某家机构不代表我们推荐它，我们也无法保证任何机构会接受您的案件。请务必直接向服务机构核实详情。",
     note: "Legal disclaimer. Please check the meaning is exactly the same."
   },
 
   // ---------- Page titles and descriptions (browser tab and search results) ----------
-  "meta.home.title": { en: "SacCompass | Immigration help in Sacramento", "zh-Hans": "SacCompass | 萨克拉门托移民帮助" },
+  "meta.home.title": { en: "SacCompass | Immigration help in Sacramento", "zh-Hans": "沙城指南针 | 萨克拉门托移民帮助" },
   "meta.home.description": {
     en: "Compare immigration legal help and citizenship services in Sacramento by services, cost, and who they serve.",
     "zh-Hans": "按服务内容、费用和服务对象，比较萨克拉门托的移民法律帮助和入籍服务。"
   },
-  "meta.directory.title": { en: "Find help | SacCompass", "zh-Hans": "寻找帮助 | SacCompass" },
+  "meta.directory.title": { en: "Find help | SacCompass", "zh-Hans": "寻找帮助 | 沙城指南针" },
   "meta.directory.description": {
     en: "Find immigration legal help and citizenship services in Greater Sacramento.",
     "zh-Hans": "在大萨克拉门托地区寻找移民法律帮助和入籍服务。"
   },
-  "meta.provider.title": { en: "Provider | SacCompass", "zh-Hans": "服务机构 | SacCompass" },
-  "meta.provider.description": { en: "Provider information from SacCompass.", "zh-Hans": "SacCompass 提供的服务机构信息。" },
-  "meta.visaBulletin.title": { en: "Visa Bulletin | SacCompass", "zh-Hans": "签证公告 | SacCompass" },
+  "meta.provider.title": { en: "Provider | SacCompass", "zh-Hans": "服务机构 | 沙城指南针" },
+  "meta.provider.description": { en: "Provider information from SacCompass.", "zh-Hans": "沙城指南针提供的服务机构信息。" },
+  "meta.visaBulletin.title": { en: "Visa Bulletin | SacCompass", "zh-Hans": "排期公告板 | 沙城指南针" },
   "meta.visaBulletin.description": {
     en: "This month's Visa Bulletin green card dates, explained in plain language, with a priority date check.",
-    "zh-Hans": "用通俗易懂的语言解读本月签证公告的绿卡排期，并可查询您的优先日期。"
+    "zh-Hans": "用通俗易懂的语言解读本月排期公告板上的绿卡排期，并可查询您的优先日期。"
   },
-  "meta.about.title": { en: "About | SacCompass", "zh-Hans": "关于我们 | SacCompass" },
+  "meta.about.title": { en: "About | SacCompass", "zh-Hans": "关于我们 | 沙城指南针" },
   "meta.about.description": {
     en: "About SacCompass: a free, independent directory of immigration legal help in Greater Sacramento. How we list providers, privacy, and how to report a problem.",
-    "zh-Hans": "关于 SacCompass：大萨克拉门托地区免费、独立的移民法律帮助名录。介绍我们如何收录服务机构、隐私政策以及如何报告问题。"
+    "zh-Hans": "关于沙城指南针：大萨克拉门托地区免费、独立的移民法律帮助名录。介绍我们如何收录服务机构、隐私政策以及如何报告问题。"
   },
-  "meta.about.shareTitle": { en: "About SacCompass", "zh-Hans": "关于 SacCompass" },
+  "meta.about.shareTitle": { en: "About SacCompass", "zh-Hans": "关于沙城指南针" },
   "meta.about.shareDescription": {
     en: "A free, independent directory of immigration legal help in Greater Sacramento.",
     "zh-Hans": "大萨克拉门托地区免费、独立的移民法律帮助名录。"
   },
-  "meta.notFound.title": { en: "Page not found | SacCompass", "zh-Hans": "找不到页面 | SacCompass" },
+  "meta.notFound.title": { en: "Page not found | SacCompass", "zh-Hans": "没有此页面 | SacCompass", note: "Owner's exact wording: keeps the English site name here." },
 
   // ---------- Types of help (filters, home page, provider rows) ----------
   "service.Citizenship": { en: "Citizenship", "zh-Hans": "入籍", note: "入籍 = naturalization; 公民身份 is the other common wording." },
@@ -123,12 +123,12 @@ const SAC_STRINGS = {
   "type.Law Firm": { en: "Law firm or private practice", "zh-Hans": "律师事务所或私人执业律师", note: "Private practice = 私人执业律师 (a lawyer working on their own)." },
 
   "county.Sacramento": { en: "Sacramento County", "zh-Hans": "萨克拉门托县", note: "Also written 沙加缅度县 (common in Cantonese-speaking communities)." },
-  "county.Placer": { en: "Placer County", "zh-Hans": "普莱瑟县" },
-  "county.Yolo": { en: "Yolo County", "zh-Hans": "约洛县", note: "Also written 优洛县." },
-  "county.El Dorado": { en: "El Dorado County", "zh-Hans": "埃尔多拉多县" },
-  "county.Sutter": { en: "Sutter County", "zh-Hans": "萨特县" },
-  "county.Yuba": { en: "Yuba County", "zh-Hans": "尤巴县" },
-  "county.Nevada": { en: "Nevada County", "zh-Hans": "内华达县", note: "California's Nevada County, not the state of Nevada." },
+  "county.Placer": { en: "Placer County", "zh-Hans": "Placer County", note: "Kept in English, as asked. Only Sacramento County is translated." },
+  "county.Yolo": { en: "Yolo County", "zh-Hans": "Yolo County", note: "Kept in English, as asked." },
+  "county.El Dorado": { en: "El Dorado County", "zh-Hans": "El Dorado County", note: "Kept in English, as asked." },
+  "county.Sutter": { en: "Sutter County", "zh-Hans": "Sutter County", note: "Kept in English, as asked." },
+  "county.Yuba": { en: "Yuba County", "zh-Hans": "Yuba County", note: "Kept in English, as asked." },
+  "county.Nevada": { en: "Nevada County", "zh-Hans": "Nevada County", note: "Kept in English, as asked. California's Nevada County, not the state of Nevada." },
 
   "credential.licensed_attorney": { en: "Licensed attorney", "zh-Hans": "持牌律师" },
   "credential.doj_recognized_org": { en: "DOJ-recognized organization", "zh-Hans": "美国司法部认可的机构", note: "Official name: DOJ Recognized Organization. Also 司法部认可组织." },
@@ -164,8 +164,8 @@ const SAC_STRINGS = {
   "language.Ukrainian": { en: "Ukrainian", "zh-Hans": "乌克兰语" },
 
   // ---------- Review status tags ----------
-  "review.reviewedOn": { en: "Reviewed by SacCompass, {date}", "zh-Hans": "SacCompass 已于 {date} 审核", note: "Spaces around the date follow your example. 审核 could also be 核实." },
-  "review.reviewed": { en: "Reviewed by SacCompass", "zh-Hans": "已由 SacCompass 审核" },
+  "review.reviewedOn": { en: "Reviewed by SacCompass, {date}", "zh-Hans": "沙城指南针已于 {date} 审核", note: "Spaces around the date follow your example. 审核 could also be 核实." },
+  "review.reviewed": { en: "Reviewed by SacCompass", "zh-Hans": "已由沙城指南针审核" },
   "review.unreviewed": { en: "Unreviewed", "zh-Hans": "未审核" },
   "review.unreviewedNote": { en: "Details not yet checked. Confirm with the provider.", "zh-Hans": "信息尚未核实，请向服务机构确认。" },
 
@@ -218,7 +218,7 @@ const SAC_STRINGS = {
   "home.startWith": { en: "Or start with:", "zh-Hans": "或从这里开始：" },
   "home.scopeNote": {
     en: "SacCompass covers the seven counties of Greater Sacramento. Most listings so far are in Sacramento County; we add others as we confirm them.",
-    "zh-Hans": "SacCompass 覆盖大萨克拉门托地区的七个县。目前大多数条目位于萨克拉门托县；其他县的机构经我们确认后会陆续加入。"
+    "zh-Hans": "沙城指南针覆盖大萨克拉门托地区的七个县。目前大多数条目位于萨克拉门托县；其他县的机构经我们确认后会陆续加入。"
   },
   "home.communitySectionHeading": { en: "Community help", "zh-Hans": "社区服务" },
   "home.communitySectionText": {
@@ -241,7 +241,7 @@ const SAC_STRINGS = {
     "zh-Hans": "经美国司法部批准的非营利组织。这些机构的认证代表可以提供移民法律建议，并代表您处理案件，通常免费或低收费。",
     note: "Accredited representative = 认证代表 (also 获认证代表)."
   },
-  "home.communityHeading": { en: "Other community help", "zh-Hans": "其他社区帮助" },
+  "home.communityHeading": { en: "Other community help", "zh-Hans": "其他社区服务" },
   "home.communityText": {
     en: "Some groups help with information, forms, or referrals but cannot give legal advice. They can still be a good first step.",
     "zh-Hans": "有些团体可以提供信息、协助填写表格或帮忙转介，但不能提供法律建议。先找他们了解情况，仍不失为好的第一步。"
@@ -268,8 +268,8 @@ const SAC_STRINGS = {
   },
   "directory.countiesNote": {
     en: "SacCompass covers the seven counties of Greater Sacramento: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba and Nevada. Counties appear in the filter once a provider there has been added.",
-    "zh-Hans": "SacCompass 覆盖大萨克拉门托地区的七个县：萨克拉门托（Sacramento）、普莱瑟（Placer）、约洛（Yolo）、埃尔多拉多（El Dorado）、萨特（Sutter）、尤巴（Yuba）和内华达（Nevada）。某个县有服务机构加入名录后，该县才会出现在筛选条件中。",
-    note: "County names keep the English in brackets because addresses are in English."
+    "zh-Hans": "沙城指南针覆盖大萨克拉门托地区的七个县：萨克拉门托县、Placer County、Yolo County、El Dorado County、Sutter County、Yuba County 和 Nevada County。某个县有服务机构加入名录后，该县才会出现在筛选条件中。",
+    note: "Sacramento County in Chinese; the other six in English, as in the county filter."
   },
   "directory.filterPanel": { en: "Provider filters", "zh-Hans": "服务机构筛选条件" },
   "directory.searchLabel": { en: "Search by name, city, service or language", "zh-Hans": "按名称、城市、服务类型或语言搜索" },
@@ -317,7 +317,7 @@ const SAC_STRINGS = {
   "provider.loading": { en: "Loading provider…", "zh-Hans": "正在加载服务机构信息…" },
   "provider.originalEnglish": {
     en: "Provider details are shown in the original English.",
-    "zh-Hans": "机构信息以英文原文为准。",
+    "zh-Hans": "机构详细信息以英文原文显示。",
     note: "Shown only in Chinese mode, above provider details that stay in English."
   },
   "provider.stateBarNote": {
@@ -372,10 +372,10 @@ const SAC_STRINGS = {
   "provider.unavailableText": { en: "We could not load this listing. Please refresh the page.", "zh-Hans": "无法加载此条目，请刷新页面。" },
 
   // ---------- Visa Bulletin page ----------
-  "visaBulletin.heading": { en: "Visa Bulletin: green card dates", "zh-Hans": "签证公告：绿卡排期" },
+  "visaBulletin.heading": { en: "Visa Bulletin: green card dates", "zh-Hans": "排期公告板：绿卡排期" },
   "visaBulletin.lead": {
     en: "Each month the U.S. State Department publishes the dates that decide who can move forward on a family or employment green card. This page shows <span id=\"bulletin-title\">this month's bulletin</span> in plain language.",
-    "zh-Hans": "美国国务院每月公布的日期，决定了哪些亲属移民和职业移民绿卡申请人可以进入下一步。本页用通俗易懂的语言介绍<span id=\"bulletin-title\">本月签证公告</span>。",
+    "zh-Hans": "美国国务院每月公布的日期，决定了哪些亲属移民和职业移民绿卡申请人可以进入下一步。本页用通俗易懂的语言介绍<span id=\"bulletin-title\">本月排期公告板</span>。",
     note: "Contains HTML. Keep the <span> tags."
   },
   "visaBulletin.loading": { en: "Loading…", "zh-Hans": "正在加载…" },
@@ -421,7 +421,7 @@ const SAC_STRINGS = {
   },
   "visaBulletin.caution": {
     en: "This page is information, not legal advice. Always confirm with the official bulletin and talk to a licensed attorney or DOJ-accredited representative about your case.",
-    "zh-Hans": "本页仅提供信息，不构成法律建议。请务必以官方签证公告为准，并就您的案件咨询持牌律师或美国司法部认证代表。",
+    "zh-Hans": "本页仅提供信息，不构成法律建议。请务必以官方排期公告板为准，并就您的案件咨询持牌律师或美国司法部认证代表。",
     note: "Legal disclaimer."
   },
   // Chart names: the first is used in labels, the "Inline" form inside sentences.
@@ -439,14 +439,14 @@ const SAC_STRINGS = {
   "visaBulletin.chartInline.datesForFiling": { en: "dates for filing", "zh-Hans": "递件日期（表B）" },
   "visaBulletin.current": { en: "Current", "zh-Hans": "无排期", note: "Shown in table cells for C." },
   "visaBulletin.unavailable": { en: "Unavailable", "zh-Hans": "暂无名额", note: "Shown in table cells for U." },
-  "visaBulletin.titleMonth": { en: "the {month} bulletin", "zh-Hans": "{month}签证公告" },
+  "visaBulletin.titleMonth": { en: "the {month} bulletin", "zh-Hans": "{month}排期公告板" },
   "visaBulletin.source": { en: "Source: ", "zh-Hans": "来源：" },
-  "visaBulletin.sourceLink": { en: "U.S. State Department, Visa Bulletin for {month}", "zh-Hans": "美国国务院《{month}签证公告》" },
+  "visaBulletin.sourceLink": { en: "U.S. State Department, Visa Bulletin for {month}", "zh-Hans": "美国国务院《{month}排期公告板》" },
   "visaBulletin.entered": { en: ". Entered {date}. ", "zh-Hans": "。录入日期：{date}。" },
   // Shown instead of the English note in visa-bulletin.json, but only while that note says exactly this.
   "visaBulletin.checkNote": {
     en: "Typed from the State Department PDF and cross-checked against two law-firm copies of the same bulletin.",
-    "zh-Hans": "根据美国国务院发布的 PDF 录入，并与两家律师事务所转载的同期公告进行了核对。",
+    "zh-Hans": "根据美国国务院发布的 PDF 录入，并与两家律师事务所转载的同一期排期公告板进行了核对。",
     note: "If the note in data/visa-bulletin.json changes, the English note is shown until this entry is updated."
   },
   "visaBulletin.explainShowing": { en: "Showing {chart}. ", "zh-Hans": "当前显示：{chart}。" },
@@ -462,7 +462,7 @@ const SAC_STRINGS = {
   "visaBulletin.checkedOn": { en: " (checked {date}).", "zh-Hans": "（核实日期：{date}）。" },
   "visaBulletin.loadError": {
     en: "We couldn't load the bulletin data. Please refresh the page, or see the official Visa Bulletin at travel.state.gov.",
-    "zh-Hans": "无法加载签证公告数据。请刷新页面，或前往 travel.state.gov 查看官方签证公告。"
+    "zh-Hans": "无法加载排期公告板数据。请刷新页面，或前往 travel.state.gov 查看官方排期公告板。"
   },
   "visaBulletin.option": { en: "{code}: {label}", "zh-Hans": "{code}：{label}", note: "Category menu item, for example F1：美国公民的未婚成年子女." },
   "visaBulletin.resultCurrent": {
@@ -517,11 +517,11 @@ const SAC_STRINGS = {
   "visaBulletin.category.EB5-INFRA": { en: "Investors: infrastructure set-aside", "zh-Hans": "投资移民：基础设施项目预留名额" },
 
   // ---------- About page ----------
-  "about.heading": { en: "About SacCompass", "zh-Hans": "关于 SacCompass" },
-  "about.whatHeading": { en: "What SacCompass is", "zh-Hans": "SacCompass 是什么" },
+  "about.heading": { en: "About SacCompass", "zh-Hans": "关于沙城指南针" },
+  "about.whatHeading": { en: "What SacCompass is", "zh-Hans": "沙城指南针是什么" },
   "about.whatLead": {
     en: "SacCompass is a free, independent directory of immigration legal help in Greater Sacramento.",
-    "zh-Hans": "SacCompass 是大萨克拉门托地区一个免费、独立的移民法律帮助名录。"
+    "zh-Hans": "沙城指南针是大萨克拉门托地区一个免费、独立的移民法律帮助名录。"
   },
   "about.community": {
     en: "It also lists community help groups. They help with things like English classes, counseling, safety, housing and health. They do not give immigration legal advice.",
@@ -529,11 +529,11 @@ const SAC_STRINGS = {
   },
   "about.counties": {
     en: "It covers seven counties: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba, and Nevada.",
-    "zh-Hans": "名录覆盖七个县：萨克拉门托（Sacramento）、普莱瑟（Placer）、约洛（Yolo）、埃尔多拉多（El Dorado）、萨特（Sutter）、尤巴（Yuba）和内华达（Nevada）。"
+    "zh-Hans": "名录覆盖七个县：萨克拉门托县、Placer County、Yolo County、El Dorado County、Sutter County、Yuba County 和 Nevada County。"
   },
   "about.search": {
     en: "You can search for help by service, cost, language, and county. You can also check this month's Visa Bulletin dates.",
-    "zh-Hans": "您可以按服务内容、费用、语言和县来搜索帮助，也可以查看本月签证公告的排期。"
+    "zh-Hans": "您可以按服务内容、费用、语言和县来搜索帮助，也可以查看本月排期公告板上的日期。"
   },
   "about.howHeading": { en: "How we list providers", "zh-Hans": "我们如何收录服务机构" },
   "about.howIntro": {
@@ -560,7 +560,7 @@ const SAC_STRINGS = {
     "zh-Hans": "收录不代表推荐。我们无法保证任何机构会接受您的案件。"
   },
   "about.adviceHeading": { en: "Not legal advice", "zh-Hans": "不构成法律建议" },
-  "about.adviceInfo": { en: "SacCompass gives information only. It is not legal advice.", "zh-Hans": "SacCompass 仅提供信息，不构成法律建议。" },
+  "about.adviceInfo": { en: "SacCompass gives information only. It is not legal advice.", "zh-Hans": "沙城指南针仅提供信息，不构成法律建议。" },
   "about.adviceTalk": {
     en: "For advice about your case, talk to a licensed attorney or a DOJ-accredited representative.",
     "zh-Hans": "如需针对您案件的建议，请咨询持牌律师或美国司法部认证代表。"
@@ -582,7 +582,7 @@ const SAC_STRINGS = {
   "about.privacyHeading": { en: "Privacy", "zh-Hans": "隐私" },
   "about.privacyAccount": {
     en: "You do not need an account to use SacCompass. We do not ask for your name or contact details.",
-    "zh-Hans": "使用 SacCompass 无需注册账号。我们不会询问您的姓名或联系方式。"
+    "zh-Hans": "使用沙城指南针无需注册账号。我们不会询问您的姓名或联系方式。"
   },
   "about.privacyTracking": { en: "The site uses no analytics and no tracking cookies.", "zh-Hans": "本网站不使用任何流量分析工具，也不使用跟踪 Cookie。", note: "Cookie left in English, as is common." },
   "about.privacyMap": {
@@ -606,7 +606,7 @@ const SAC_STRINGS = {
   },
   "notFound.visaBulletin": {
     en: "<a href=\"visa-bulletin.html\">Visa Bulletin</a>: this month's green card dates",
-    "zh-Hans": "<a href=\"visa-bulletin.html\">签证公告</a>：本月绿卡排期",
+    "zh-Hans": "<a href=\"visa-bulletin.html\">排期公告板</a>：本月绿卡排期",
     note: "Contains HTML."
   }
 };
