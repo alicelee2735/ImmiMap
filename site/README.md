@@ -19,7 +19,8 @@ Then visit `http://localhost:8000`. Do not double-click `index.html`: the homepa
 - `css/styles.css` — layout, colors, typography, and responsive styles.
 - `js/config.js` — development visibility switch.
 - `js/site.js` — shared header, footer, notice, and mobile menu.
-- `js/labels.js` — service, cost, provider, and credential display labels.
+- `js/i18n.js` — translation layer: every interface string in English and Simplified Chinese, language choice (`?hl=zh-Hans` or `?hl=en`, then the saved choice, then English), and Chinese date formatting. Load it before the other scripts. Mark static HTML with `data-i18n`, `data-i18n-html` or `data-i18n-attr`.
+- `js/labels.js` — service, cost, provider, and credential display labels (the words come from `i18n.js`).
 - `js/directory-model.js` — provider filtering and URL helper functions.
 - `js/directory.js` — directory filters, results, and URL updates.
 - `js/map.js` — lazy map setup and provider markers.
@@ -42,6 +43,8 @@ The review page and the browser tests live outside this folder, in `tools/` at t
 - `tools/review.html` and `tools/review.js` — private, read-only review progress.
 - `tools/tests/directory-tests.html` — browser-run tests for directory model behavior.
 - `tools/tests/visa-bulletin-tests.html` — browser-run tests for the Visa Bulletin model and data.
+- `tools/tests/i18n-tests.html` — browser-run tests for the translation layer, and a check that the English in `i18n.js` matches the HTML.
+- `tools/translations/zh-Hans-review.csv` — every English string with its Chinese translation, for review. Rebuild it after changing `i18n.js` with `node tools/translations/export-review-csv.js` (from the repository root).
 
 To use them, run this command from the repository root (one level above `site`), not from `site`:
 

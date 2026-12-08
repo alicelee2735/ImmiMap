@@ -3,17 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Provider information from SacCompass.">
-    <title>Provider | SacCompass</title>
+    <meta name="description" data-i18n-attr="content:meta.provider.description" content="Provider information from SacCompass.">
+    <title data-i18n="meta.provider.title">Provider | SacCompass</title>
     <meta name="theme-color" content="#1D4E89">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!-- Open Graph: how the page looks when a link is shared. -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Provider | SacCompass">
-    <meta property="og:description" content="Provider information from SacCompass.">
+    <meta property="og:title" data-i18n-attr="content:meta.provider.title" content="Provider | SacCompass">
+    <meta property="og:description" data-i18n-attr="content:meta.provider.description" content="Provider information from SacCompass.">
     <meta property="og:image" content="https://saccompass.vercel.app/og-image.png">
     <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/i18n.js"></script>
     <script defer src="js/config.js"></script>
     <script defer src="js/site.js"></script>
     <script defer src="js/labels.js"></script>
@@ -22,13 +23,13 @@
     <script defer src="js/provider.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n="site.skipTo">Skip to main content</a>
     <header id="site-header"></header>
 
     <main id="main-content" class="provider-page">
       <article class="container provider-reading-column">
-        <a id="provider-back-link" class="provider-back-link" href="directory.html">← Back to results</a>
-        <h1 id="provider-heading">Loading provider…</h1>
+        <a id="provider-back-link" class="provider-back-link" href="directory.html" data-i18n="provider.back">← Back to results</a>
+        <h1 id="provider-heading" data-i18n="provider.loading">Loading provider…</h1>
         <p id="provider-meta" class="provider-meta" hidden></p>
         <div id="provider-content"></div>
       </article>

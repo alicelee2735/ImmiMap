@@ -3,17 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Compare immigration legal help and citizenship services in Sacramento by services, cost, and who they serve.">
-    <title>SacCompass | Immigration help in Sacramento</title>
+    <meta name="description" data-i18n-attr="content:meta.home.description" content="Compare immigration legal help and citizenship services in Sacramento by services, cost, and who they serve.">
+    <title data-i18n="meta.home.title">SacCompass | Immigration help in Sacramento</title>
     <meta name="theme-color" content="#1D4E89">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!-- Open Graph: how the page looks when a link is shared. -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="SacCompass | Immigration help in Sacramento">
-    <meta property="og:description" content="Compare immigration legal help and citizenship services in Sacramento by services, cost, and who they serve.">
+    <meta property="og:title" data-i18n-attr="content:meta.home.title" content="SacCompass | Immigration help in Sacramento">
+    <meta property="og:description" data-i18n-attr="content:meta.home.description" content="Compare immigration legal help and citizenship services in Sacramento by services, cost, and who they serve.">
     <meta property="og:image" content="https://saccompass.vercel.app/og-image.png">
     <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/i18n.js"></script>
     <script defer src="js/config.js"></script>
     <script defer src="js/site.js"></script>
     <script defer src="js/labels.js"></script>
@@ -22,87 +23,87 @@
     <script defer src="js/home.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n="site.skipTo">Skip to main content</a>
     <header id="site-header"></header>
 
     <main id="main-content">
       <!-- Search first: no banner, the page title says what the site does. -->
       <div class="container home-layout">
         <div class="home-main">
-          <h1>Find immigration legal help in Greater Sacramento</h1>
-          <p class="lead">Compare local legal help and citizenship services by what they offer, what they cost, and who they serve.</p>
+          <h1 data-i18n="home.heading">Find immigration legal help in Greater Sacramento</h1>
+          <p class="lead" data-i18n="home.lead">Compare local legal help and citizenship services by what they offer, what they cost, and who they serve.</p>
 
           <form class="search-form" method="get" action="directory.html" role="search">
-            <label for="help-search">What kind of help are you looking for?</label>
+            <label for="help-search" data-i18n="home.searchLabel">What kind of help are you looking for?</label>
             <div class="search-controls">
               <input id="help-search" type="text" name="q">
-              <button class="button button-primary" type="submit">Search</button>
+              <button class="button button-primary" type="submit" data-i18n="home.searchButton">Search</button>
             </div>
           </form>
 
-          <p class="start-links"><span>Or start with:</span>
-            <a href="directory.html?service=Citizenship">Citizenship</a> ·
-            <a href="directory.html?service=Asylum">Asylum and refugees</a> ·
-            <a href="directory.html?service=DACA">DACA</a> ·
-            <a href="directory.html?service=Family">Family and green cards</a> ·
-            <a href="directory.html?service=Removal%20Defense">Deportation defense</a>
+          <p class="start-links"><span data-i18n="home.startWith">Or start with:</span>
+            <a href="directory.html?service=Citizenship" data-i18n="service.Citizenship">Citizenship</a> ·
+            <a href="directory.html?service=Asylum" data-i18n="service.Asylum">Asylum and refugees</a> ·
+            <a href="directory.html?service=DACA" data-i18n="service.DACA">DACA</a> ·
+            <a href="directory.html?service=Family" data-i18n="service.Family">Family and green cards</a> ·
+            <a href="directory.html?service=Removal%20Defense" data-i18n="service.Removal Defense">Deportation defense</a>
           </p>
-          <p class="small muted scope-note">SacCompass covers the seven counties of Greater Sacramento. Most listings so far are in Sacramento County; we add others as we confirm them.</p>
+          <p class="small muted scope-note" data-i18n="home.scopeNote">SacCompass covers the seven counties of Greater Sacramento. Most listings so far are in Sacramento County; we add others as we confirm them.</p>
 
           <!-- Reviewed providers, filled in by js/home.js using the same row layout as the directory. -->
           <section class="home-list" aria-labelledby="reviewed-heading">
-            <h2 id="reviewed-heading">Providers we have reviewed</h2>
+            <h2 id="reviewed-heading" data-i18n="home.reviewedHeading">Providers we have reviewed</h2>
             <ul id="reviewed-providers" class="provider-list" hidden></ul>
             <p id="reviewed-empty" class="muted" hidden></p>
-            <p class="home-list-more"><a id="all-providers-link" href="directory.html">See all providers</a></p>
+            <p class="home-list-more"><a id="all-providers-link" href="directory.html" data-i18n="home.seeAllProviders">See all providers</a></p>
           </section>
         </div>
 
         <aside class="advice-panel" aria-labelledby="advice-heading">
-          <h2 id="advice-heading">Who can give immigration legal advice?</h2>
+          <h2 id="advice-heading" data-i18n="home.adviceHeading">Who can give immigration legal advice?</h2>
           <div class="advice-entry">
-            <h3>Licensed attorneys</h3>
-            <p>Lawyers licensed by a state bar. They can give legal advice and represent you. Most charge fees; some offer low-cost or free help.</p>
+            <h3 data-i18n="home.attorneysHeading">Licensed attorneys</h3>
+            <p data-i18n="home.attorneysText">Lawyers licensed by a state bar. They can give legal advice and represent you. Most charge fees; some offer low-cost or free help.</p>
           </div>
           <div class="advice-entry">
-            <h3>DOJ-recognized organizations</h3>
-            <p>Nonprofits approved by the U.S. Department of Justice. Their accredited representatives can give immigration legal advice and represent you, often free or low-cost.</p>
+            <h3 data-i18n="home.dojHeading">DOJ-recognized organizations</h3>
+            <p data-i18n="home.dojText">Nonprofits approved by the U.S. Department of Justice. Their accredited representatives can give immigration legal advice and represent you, often free or low-cost.</p>
           </div>
           <div class="advice-entry">
-            <h3>Other community help</h3>
-            <p>Some groups help with information, forms, or referrals but cannot give legal advice. They can still be a good first step.</p>
+            <h3 data-i18n="home.communityHeading">Other community help</h3>
+            <p data-i18n="home.communityText">Some groups help with information, forms, or referrals but cannot give legal advice. They can still be a good first step.</p>
           </div>
-          <p class="caution-note">Be careful with notarios and immigration consultants. A notary public is not a lawyer, and no one can guarantee a result.</p>
+          <p class="caution-note" data-i18n="home.caution">Be careful with notarios and immigration consultants. A notary public is not a lawyer, and no one can guarantee a result.</p>
         </aside>
       </div>
 
       <section class="band band-stone browse-section" aria-labelledby="browse-heading">
         <div class="container">
-          <h2 id="browse-heading">Browse by type of help</h2>
+          <h2 id="browse-heading" data-i18n="home.browseHeading">Browse by type of help</h2>
           <ul id="service-list" class="service-list">
             <li data-service="Citizenship">
-              <a href="directory.html?service=Citizenship">Citizenship</a>
-              <span class="service-description">Becoming a U.S. citizen</span>
+              <a href="directory.html?service=Citizenship" data-i18n="service.Citizenship">Citizenship</a>
+              <span class="service-description" data-i18n="serviceDescription.Citizenship">Becoming a U.S. citizen</span>
             </li>
             <li data-service="Family">
-              <a href="directory.html?service=Family">Family and green cards</a>
-              <span class="service-description">Getting permanent residence through a family member</span>
+              <a href="directory.html?service=Family" data-i18n="service.Family">Family and green cards</a>
+              <span class="service-description" data-i18n="serviceDescription.Family">Getting permanent residence through a family member</span>
             </li>
             <li data-service="Asylum">
-              <a href="directory.html?service=Asylum">Asylum and refugees</a>
-              <span class="service-description">Protection if you are fleeing persecution</span>
+              <a href="directory.html?service=Asylum" data-i18n="service.Asylum">Asylum and refugees</a>
+              <span class="service-description" data-i18n="serviceDescription.Asylum">Protection if you are fleeing persecution</span>
             </li>
             <li data-service="DACA">
-              <a href="directory.html?service=DACA">DACA</a>
-              <span class="service-description">First-time and renewal applications</span>
+              <a href="directory.html?service=DACA" data-i18n="service.DACA">DACA</a>
+              <span class="service-description" data-i18n="serviceDescription.DACA">First-time and renewal applications</span>
             </li>
             <li data-service="Removal Defense">
-              <a href="directory.html?service=Removal%20Defense">Deportation defense</a>
-              <span class="service-description">Help if you are in deportation proceedings or detained</span>
+              <a href="directory.html?service=Removal%20Defense" data-i18n="service.Removal Defense">Deportation defense</a>
+              <span class="service-description" data-i18n="serviceDescription.Removal Defense">Help if you are in deportation proceedings or detained</span>
             </li>
             <li data-service="Humanitarian Relief">
-              <a href="directory.html?service=Humanitarian%20Relief">Humanitarian relief</a>
-              <span class="service-description">Other legal protections, such as for some crime victims</span>
+              <a href="directory.html?service=Humanitarian%20Relief" data-i18n="service.Humanitarian Relief">Humanitarian relief</a>
+              <span class="service-description" data-i18n="serviceDescription.Humanitarian Relief">Other legal protections, such as for some crime victims</span>
             </li>
           </ul>
         </div>
@@ -111,8 +112,8 @@
       <!-- REVIEW: do not publish this section until listings actually show a check date and source. -->
       <section class="band listing-method" aria-labelledby="listing-heading">
         <div class="container">
-          <h2 id="listing-heading">How we list providers</h2>
-          <p>Each listing shows where its information came from and when we last checked it. Listing a provider is not an endorsement, and we cannot promise that any provider will take your case.</p>
+          <h2 id="listing-heading" data-i18n="home.methodHeading">How we list providers</h2>
+          <p data-i18n="home.methodText">Each listing shows where its information came from and when we last checked it. Listing a provider is not an endorsement, and we cannot promise that any provider will take your case.</p>
         </div>
       </section>
     </main>

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Translation tests | SacCompass</title>
+    <!-- These tests start in English: forget a language saved while browsing the site on this server.
+         The saved choice is put back at the end. -->
+    <script>
+      window.savedLanguageBeforeTests = null;
+      try {
+        window.savedLanguageBeforeTests = localStorage.getItem("sacLanguage");
+        localStorage.removeItem("sacLanguage");
+      } catch (error) {}
+    </script>
+    <script defer src="../../site/js/i18n.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async function () {
+        // Print each check so the test page can be run in any browser.
+        const output = document.getElementById("test-results");
+        const i18n = window.SacI18n;
+        const strings = i18n.STRINGS;
+        let passed = 0;
+        let failed = 0;
+        function assert(name, condition) {
+          const line = document.createElement("li");
+          line.textContent = (condition ? "PASS: " : "FAIL: ") + name;
+          output.appendChild(line);
+          if (condition) { passed += 1; } else { failed += 1; }
+        }
+
+        // A stand-in for localStorage, so the detection tests do not depend on this browser.
+        function fakeStorage(value) {
+          return { getItem: function () { return value; } };
+        }
+        const brokenStorage = { getItem: function () { throw new Error("blocked"); } };
+
+        // ---------- Language detection order ----------
+        assert("no URL parameter and nothing saved gives English", i18n.detectLanguage("", fakeStorage(null)) === "en");
+        assert("hl=zh-Hans in the URL gives Chinese", i18n.detectLanguage("?hl=zh-Hans", fakeStorage(null)) === "zh-Hans");
+        assert("the URL wins over a saved choice (URL Chinese, saved English)", i18n.detectLanguage("?hl=zh-Hans", fakeStorage("en")) === "zh-Hans");
+        assert("the URL wins over a saved choice (URL English, saved Chinese)", i18n.detectLanguage("?hl=en", fakeStorage("zh-Hans")) === "en");
+        assert("a saved choice is used when the URL has none", i18n.detectLanguage("?q=davis", fakeStorage("zh-Hans")) === "zh-Hans");
+        assert("an unknown hl value is ignored and the saved choice is used", i18n.detectLanguage("?hl=fr", fakeStorage("zh-Hans")) === "zh-Hans");
+        assert("an unknown saved value is ignored", i18n.detectLanguage("", fakeStorage("klingon")) === "en");
+        assert("blocked storage falls back to English", i18n.detectLanguage("", brokenStorage) === "en");
+        assert("missing storage falls back to English", i18n.detectLanguage("", null) === "en");
+        assert("the directory's lang filter is not mistaken for the page language",
+          i18n.detectLanguage("?lang=Mandarin", fakeStorage(null)) === "en");
+        assert("this test page itself runs in English", i18n.lang === "en" && document.documentElement.lang === "en");
+
+        // ---------- t() ----------
+        strings["test.englishOnly"] = { en: "Only in English" };
+        assert("t() falls back to English when the Chinese is missing", i18n.t("test.englishOnly", null, "zh-Hans") === "Only in English");
+        delete strings["test.englishOnly"];
+        assert("t() returns the key itself for an unknown key", i18n.t("test.noSuchKey", null, "zh-Hans") === "test.noSuchKey");
+        assert("t() gives English by default on an English page", i18n.t("site.findHelp") === "Find help");
+        assert("t() gives Chinese when asked", i18n.t("site.findHelp", null, "zh-Hans") === "寻找帮助");
+        assert("t() fills placeholders", i18n.t("ui.countMany", { total: 34 }, "zh-Hans") === "共 34 家服务机构");
+        assert("review tag reads naturally in Chinese",
+          i18n.t("review.reviewedOn", { date: i18n.monthYear(2026, 12, "zh-Hans") }, "zh-Hans") === "SacCompass 已于 2026年12月 审核");
+        assert("group() strips the prefix and keeps the order",
+          Object.keys(i18n.group("cost")).join() === "free,low_cost,paid");
+
+        // ---------- Dates ----------
+        assert("Chinese month and year", i18n.monthYear(2026, 12, "zh-Hans") === "2026年12月");
+        assert("Chinese month has no leading zero", i18n.monthYear(2026, 3, "zh-Hans") === "2026年3月");
+        assert("Chinese full date", i18n.fullDate(2026, 3, 3, "zh-Hans") === "2026年3月3日");
+        assert("English month and year", i18n.monthYear(2026, 12, "en") === "December 2026");
+        assert("English full date", i18n.fullDate(2021, 1, 22, "en") === "Jan 22, 2021");
+
+        // ---------- Links keep hl=zh-Hans ----------
+        const add = i18n.addLanguageParam;
+        assert("a plain page link gets hl", add("directory.html", "zh-Hans") === "directory.html?hl=zh-Hans");
+        assert("existing parameters are kept, spaces stay %20",
+          add("directory.html?service=Removal%20Defense", "zh-Hans") === "directory.html?service=Removal%20Defense&hl=zh-Hans");
+        assert("repeated directory filters are kept",
+          add("directory.html?lang=Spanish&lang=Mandarin", "zh-Hans") === "directory.html?lang=Spanish&lang=Mandarin&hl=zh-Hans");
+        assert("an existing hl is replaced, not repeated", add("about.html?hl=en", "zh-Hans") === "about.html?hl=zh-Hans");
+        assert("the #fragment stays at the end", add("index.html#main-content", "zh-Hans") === "index.html?hl=zh-Hans#main-content");
+        assert("absolute paths work", add("/directory.html?page=2", "zh-Hans") === "/directory.html?page=2&hl=zh-Hans");
+        assert("query-only links work", add("?chart=finalAction", "zh-Hans") === "?chart=finalAction&hl=zh-Hans");
+        assert("outside links are not changed", add("https://www.uscis.gov/", "zh-Hans") === "https://www.uscis.gov/");
+        assert("mailto links are not changed", add("mailto:a@example.org", "zh-Hans") === "mailto:a@example.org");
+        assert("same-page #links are not changed", add("#main-content", "zh-Hans") === "#main-content");
+        assert("English links are not changed", add("directory.html?q=x", "en") === "directory.html?q=x");
+        assert("href() leaves links alone on an English page", i18n.href("about.html") === "about.html");
+
+        // ---------- The dictionary itself ----------
+        const keys = Object.keys(strings);
+        function placeholders(text) {
+          return (String(text).match(/\{\w+\}/g) || []).sort().join();
+        }
+        function tags(text) {
+          return (String(text).match(/<\/?[a-z]+/g) || []).sort().join();
+        }
+        const missingChinese = keys.filter(function (key) { return !strings[key].en || !strings[key]["zh-Hans"]; });
+        assert("every string has English and Chinese" + (missingChinese.length ? " (missing: " + missingChinese.join(", ") + ")" : ""),
+          missingChinese.length === 0);
+        const placeholderMismatch = keys.filter(function (key) {
+          return placeholders(strings[key].en) !== placeholders(strings[key]["zh-Hans"]);
+        });
+        assert("English and Chinese use the same {placeholders}" + (placeholderMismatch.length ? " (" + placeholderMismatch.join(", ") + ")" : ""),
+          placeholderMismatch.length === 0);
+        const tagMismatch = keys.filter(function (key) {
+          return tags(strings[key].en) !== tags(strings[key]["zh-Hans"]);
+        });
+        assert("English and Chinese use the same HTML tags" + (tagMismatch.length ? " (" + tagMismatch.join(", ") + ")" : ""),
+          tagMismatch.length === 0);
+        assert("bulletin categories keep their codes in the menu",
+          i18n.t("visaBulletin.option", { code: "F1", label: i18n.t("visaBulletin.category.F1", null, "zh-Hans") }, "zh-Hans") ===
+          "F1：美国公民的未婚成年子女（21岁及以上）");
+
+        // ---------- Language names ----------
+        assert("Spanish is shown in Chinese", i18n.languageName("Spanish", "zh-Hans") === "西班牙语");
+        assert("Cantonese is shown in Chinese", i18n.languageName("Cantonese", "zh-Hans") === "粤语");
+        assert("an unknown language name stays in English", i18n.languageName("Klingon", "zh-Hans") === "Klingon");
+        try {
+          const providerData = await (await fetch("../../site/data/providers.json")).json();
+          const dataLanguages = new Set();
+          providerData.providers.forEach(function (provider) {
+            (provider.languages || []).forEach(function (language) { dataLanguages.add(language); });
+          });
+          const untranslated = Array.from(dataLanguages).filter(function (language) { return !i18n.has("language." + language); });
+          const unused = keys.filter(function (key) {
+            return key.indexOf("language.") === 0 && !dataLanguages.has(key.slice("language.".length));
+          });
+          assert("every language in providers.json has a Chinese name" + (untranslated.length ? " (" + untranslated.join(", ") + ")" : ""),
+            untranslated.length === 0);
+          assert("only languages from providers.json are mapped" + (unused.length ? " (" + unused.join(", ") + ")" : ""),
+            unused.length === 0);
+        } catch (error) {
+          assert("providers.json loads for the language name check", false);
+        }
+
+        // ---------- The HTML pages match the English dictionary ----------
+        function normal(text) {
+          return String(text).replace(/\s+/g, " ").trim();
+        }
+        function textOf(html) {
+          const box = document.createElement("div");
+          box.innerHTML = html;
+          return normal(box.textContent);
+        }
+        const pageNames = ["index.html", "directory.html", "provider.html", "visa-bulletin.html", "about.html", "404.html"];
+        for (const pageName of pageNames) {
+          const html = await (await fetch("../../site/" + pageName)).text();
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          const problems = [];
+          assert(pageName + " loads i18n.js before site.js",
+            html.indexOf("js/i18n.js") > 0 && html.indexOf("js/i18n.js") < html.indexOf("js/site.js"));
+          doc.querySelectorAll("[data-i18n]").forEach(function (element) {
+            const key = element.getAttribute("data-i18n");
+            if (!i18n.has(key)) {
+              problems.push("missing " + key);
+            } else if (normal(element.textContent) !== normal(strings[key].en)) {
+              problems.push(key + " differs");
+            }
+          });
+          doc.querySelectorAll("[data-i18n-html]").forEach(function (element) {
+            const key = element.getAttribute("data-i18n-html");
+            if (!i18n.has(key)) {
+              problems.push("missing " + key);
+            } else if (normal(element.textContent) !== textOf(strings[key].en)) {
+              problems.push(key + " differs");
+            }
+          });
+          doc.querySelectorAll("[data-i18n-attr]").forEach(function (element) {
+            element.getAttribute("data-i18n-attr").split(";").forEach(function (pair) {
+              const parts = pair.split(":").map(function (part) { return part.trim(); });
+              if (!i18n.has(parts[1])) {
+                problems.push("missing " + parts[1]);
+              } else if (normal(element.getAttribute(parts[0])) !== normal(strings[parts[1]].en)) {
+                problems.push(parts[1] + " (" + parts[0] + ") differs");
+              }
+            });
+          });
+          assert(pageName + ": every marked element has a key and its English matches the HTML" +
+            (problems.length ? " (" + problems.join("; ") + ")" : ""), problems.length === 0);
+        }
+
+        // ---------- Real pages in Chinese (loaded in a hidden frame) ----------
+        function loadFrame(url, ready) {
+          return new Promise(function (resolve) {
+            const frame = document.createElement("iframe");
+            frame.style.width = "1024px";
+            frame.style.height = "600px";
+            frame.style.visibility = "hidden";
+            frame.src = url;
+            frame.addEventListener("load", function () {
+              const started = Date.now();
+              (function wait() {
+                if (ready(frame.contentDocument) || Date.now() - started > 5000) {
+                  resolve(frame);
+                } else {
+                  setTimeout(wait, 50);
+                }
+              })();
+            });
+            document.body.appendChild(frame);
+          });
+        }
+        function internalLinks(doc) {
+          return Array.from(doc.querySelectorAll("a[href]:not([hreflang])")).map(function (link) {
+            return link.getAttribute("href");
+          }).filter(function (href) {
+            return href.charAt(0) !== "#" && !/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(href);
+          });
+        }
+
+        const home = await loadFrame("../../site/index.html?hl=zh-Hans", function (doc) {
+          return doc.querySelectorAll("#reviewed-providers li").length > 0;
+        });
+        const homeDoc = home.contentDocument;
+        assert("Chinese home page sets <html lang=\"zh-Hans\">", homeDoc.documentElement.lang === "zh-Hans");
+        assert("Chinese home page has a Chinese title", homeDoc.title === i18n.t("meta.home.title", null, "zh-Hans"));
+        assert("Chinese home page has a Chinese meta description",
+          homeDoc.querySelector('meta[name="description"]').content === i18n.t("meta.home.description", null, "zh-Hans"));
+        assert("Chinese font rule applies (:lang(zh) matches zh-Hans)",
+          /PingFang SC/.test(home.contentWindow.getComputedStyle(homeDoc.querySelector("h1")).fontFamily));
+        const homeLinks = internalLinks(homeDoc);
+        const homeLinksWithoutHl = homeLinks.filter(function (href) { return !/[?&]hl=zh-Hans(&|#|$)/.test(href); });
+        assert("every internal link on the Chinese home page keeps hl=zh-Hans (" + homeLinks.length + " links)" +
+          (homeLinksWithoutHl.length ? " missing: " + homeLinksWithoutHl.join(", ") : ""),
+          homeLinks.length > 10 && homeLinksWithoutHl.length === 0);
+        assert("provider rows link with hl=zh-Hans",
+          /^provider\.html\?id=.+&hl=zh-Hans$/.test(homeDoc.querySelector("#reviewed-providers a").getAttribute("href")));
+        assert("the home search form sends hl=zh-Hans",
+          homeDoc.querySelector('form[action="directory.html"] input[name="hl"]').value === "zh-Hans");
+        assert("the English switch link sets hl=en",
+          /[?&]hl=en$/.test(homeDoc.querySelector('.language-switch a[hreflang="en"]').getAttribute("href")));
+        home.remove();
+
+        const directory = await loadFrame("../../site/directory.html?service=Asylum&lang=Spanish&hl=zh-Hans", function (doc) {
+          return doc.querySelectorAll("#provider-results li").length > 0;
+        });
+        const directoryDoc = directory.contentDocument;
+        const directoryParams = new URLSearchParams(directory.contentWindow.location.search);
+        assert("the directory keeps hl=zh-Hans and its own filters in the URL",
+          directoryParams.get("hl") === "zh-Hans" && directoryParams.get("service") === "Asylum" && directoryParams.get("lang") === "Spanish");
+        assert("the Spanish filter box is checked and labelled in Chinese",
+          directoryDoc.querySelector('input[name="lang"][value="Spanish"]').checked &&
+          /^西班牙语/.test(directoryDoc.querySelector('input[name="lang"][value="Spanish"]').nextElementSibling.textContent));
+        const status = directoryDoc.getElementById("results-status").textContent;
+        assert("the result count sentence is Chinese and names the filters (" + status + ")",
+          /家服务机构/.test(status) && /庇护与难民/.test(status) && /西班牙语/.test(status) && /。$/.test(status));
+        const directoryLinksWithoutHl = internalLinks(directoryDoc).filter(function (href) { return !/[?&]hl=zh-Hans(&|#|$)/.test(href); });
+        assert("every internal link on the Chinese directory keeps hl=zh-Hans" +
+          (directoryLinksWithoutHl.length ? " missing: " + directoryLinksWithoutHl.join(", ") : ""), directoryLinksWithoutHl.length === 0);
+        directory.remove();
+
+        // Put back whatever language was saved before the tests.
+        try {
+          if (window.savedLanguageBeforeTests) {
+            localStorage.setItem("sacLanguage", window.savedLanguageBeforeTests);
+          } else {
+            localStorage.removeItem("sacLanguage");
+          }
+        } catch (error) {}
+
+        const summary = document.getElementById("test-summary");
+        summary.textContent = passed + " passed, " + failed + " failed.";
+      });
+    </script>
+  </head>
+  <body>
+    <h1>Translation tests</h1>
+    <p id="test-summary">Running…</p>
+    <ul id="test-results"></ul>
+  </body>
+</html>
