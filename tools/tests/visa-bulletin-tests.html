@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <title>Visa Bulletin tests | SacCompass</title>
-    <script defer src="../js/visa-bulletin-model.js"></script>
+    <script defer src="../../site/js/visa-bulletin-model.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", async function () {
         // Print each check so the test page can be run in any browser.
@@ -28,7 +28,7 @@
         assert("formatCutoff shows a readable date", model.formatCutoff("2021-01-22") === "Jan 22, 2021");
         assert("formatMonth shows the bulletin month", model.formatMonth("2026-12") === "December 2026");
 
-        const data = await (await fetch("../data/visa-bulletin.json")).json();
+        const data = await (await fetch("../../site/data/visa-bulletin.json")).json();
         const datePattern = /^(C|U|\d{4}-\d{2}-\d{2})$/;
         ["finalAction", "datesForFiling"].forEach(function (chart) {
           model.CATEGORIES.forEach(function (category) {
