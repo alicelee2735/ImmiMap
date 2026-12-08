@@ -44,7 +44,7 @@
       const row = document.createElement("tr");
       const nameCell = document.createElement("td");
       const nameLink = document.createElement("a");
-      nameLink.href = "provider.html?id=" + encodeURIComponent(provider.id);
+      nameLink.href = "../site/provider.html?id=" + encodeURIComponent(provider.id);
       nameLink.textContent = provider.name;
       nameCell.appendChild(nameLink);
       row.appendChild(nameCell);
@@ -57,7 +57,7 @@
     });
   }
 
-  fetch("data/providers.json")
+  fetch("../site/data/providers.json")
     .then(function (response) {
       if (!response.ok) {
         throw new Error("Provider data request failed with status " + response.status + ".");
