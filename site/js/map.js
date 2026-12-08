@@ -58,7 +58,7 @@
 
       const note = document.createElement("p");
       note.className = "map-popup-note";
-      note.textContent = "Office location only. Contact the provider to confirm services and availability.";
+      note.textContent = t("map.popupNote");
       content.appendChild(note);
       return content;
     }
@@ -161,8 +161,8 @@
     wheelHint.className = "map-wheel-hint";
     wheelHint.setAttribute("aria-hidden", "true");
     wheelHint.textContent = /Mac|iPhone|iPad/.test(navigator.userAgent)
-      ? "Use ⌘ + scroll to zoom the map"
-      : "Use Ctrl + scroll to zoom the map";
+      ? t("map.wheelHintMac")
+      : t("map.wheelHint");
     mapElement.appendChild(wheelHint);
     mapElement.addEventListener("wheel", handleMapWheel, { passive: false });
   }
@@ -177,7 +177,7 @@
     groups.forEach(function (group) {
       const title = group.providers.length === 1
         ? group.providers[0].name
-        : group.providers.length + " providers at this location";
+        : t("map.groupTitle", { count: group.providers.length });
       const marker = window.L.marker([group.lat, group.lng], {
         title: title,
         alt: title,
@@ -216,12 +216,15 @@
     try {
       map = window.L.map(mapElement, {
         scrollWheelZoom: false,
+        // The zoom buttons are added below so their labels can be translated.
+        zoomControl: false,
         minZoom: 9,
         maxZoom: 18,
         zoomAnimation: false,
         fadeAnimation: false,
         markerZoomAnimation: false
       }).setView([38.5816, -121.4944], 11);
+      window.L.control.zoom({ zoomInTitle: t("map.zoomIn"), zoomOutTitle: t("map.zoomOut") }).addTo(map);
       tileLayer = window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 18,
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'

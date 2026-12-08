@@ -74,9 +74,26 @@ body {
 }
 
 /* Simplified Chinese uses the system's Chinese fonts and a little more line height. */
+/* :lang(zh) also matches lang="zh-Hans", which i18n.js sets on <html> when Chinese is active. */
 :lang(zh) {
   font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+/* Body text gets the extra line height; headings keep a tighter one so Latin provider names do not spread out. */
+body:lang(zh) {
   line-height: 1.7;
+}
+
+:lang(zh) h1,
+:lang(zh) h2,
+:lang(zh) h3 {
+  line-height: 1.35;
+}
+
+/* Slanted Chinese characters are hard to read, so emphasis is bold instead of italic. */
+:lang(zh) em {
+  font-style: normal;
+  font-weight: 600;
 }
 
 p {

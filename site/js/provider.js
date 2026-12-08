@@ -27,7 +27,7 @@
     const link = element("a", "", text);
     addExternalAttributes(link, url);
     parent.appendChild(link);
-    const suffix = element("span", "visually-hidden", " (opens in a new tab)");
+    const suffix = element("span", "visually-hidden", UI_TEXT.opensInNewTab);
     link.appendChild(suffix);
   }
 
@@ -38,27 +38,27 @@
     if (line) {
       block.appendChild(element("p", "provider-credential-title", line));
       if (provider.providerType === "licensed_attorney") {
-        const note = element("p", "", "You can check an attorney's license on the State Bar of California website.");
+        const note = element("p", "", t("provider.stateBarNote"));
         note.append(" ");
-        addCredentialLink(note, "Search the State Bar", SAC_CONFIG.LINKS.STATE_BAR_SEARCH);
+        addCredentialLink(note, t("provider.stateBarSearch"), SAC_CONFIG.LINKS.STATE_BAR_SEARCH);
         block.appendChild(note);
       } else if (provider.providerType === "doj_recognized_org") {
-        const note = element("p", "", "The U.S. Department of Justice publishes a list of recognized organizations and accredited representatives.");
+        const note = element("p", "", t("provider.dojNote"));
         note.append(" ");
-        addCredentialLink(note, "View the DOJ roster", SAC_CONFIG.LINKS.DOJ_ROSTER);
+        addCredentialLink(note, t("provider.dojRosterView"), SAC_CONFIG.LINKS.DOJ_ROSTER);
         block.appendChild(note);
       }
       return block;
     }
 
     block.appendChild(element("p", "provider-credential-title",
-      TYPE_LABELS[provider.importedType] || "Provider type not yet confirmed"));
+      TYPE_LABELS[provider.importedType] || t("provider.typeNotConfirmed")));
     const note = element("p", "muted",
-      "Credentials not yet confirmed. Before getting legal advice, check that the person is a licensed attorney or an accredited representative at a DOJ-recognized organization.");
+      t("provider.credentialsNotConfirmed"));
     note.append(" ");
-    addCredentialLink(note, "State Bar of California", SAC_CONFIG.LINKS.STATE_BAR_SEARCH);
-    note.append(" and ");
-    addCredentialLink(note, "DOJ roster", SAC_CONFIG.LINKS.DOJ_ROSTER);
+    addCredentialLink(note, t("provider.stateBar"), SAC_CONFIG.LINKS.STATE_BAR_SEARCH);
+    note.append(t("provider.and"));
+    addCredentialLink(note, t("provider.dojRoster"), SAC_CONFIG.LINKS.DOJ_ROSTER);
     block.appendChild(note);
     return block;
   }
@@ -78,7 +78,7 @@
       description.appendChild(customValue);
     } else {
       description.appendChild(element("span", value ? "" : "muted",
-        value || "Not yet confirmed"));
+        value || t("provider.notConfirmed")));
     }
     row.appendChild(description);
     list.appendChild(row);
@@ -103,6 +103,11 @@
     // Review status first, so people know how far to trust the details below.
     content.appendChild(window.SacProviderRow.statusLine(row));
 
+    // Provider details are never machine-translated: in Chinese, say they are shown in the original English.
+    if (SacI18n.lang !== "en") {
+      content.appendChild(element("p", "provider-original-note small muted", t("provider.originalEnglish")));
+    }
+
     const credential = addCredentialBlock(provider);
     content.appendChild(credential);
 
@@ -111,28 +116,28 @@
       content.appendChild(element("p", "provider-description", description));
     }
 
-    const glance = addSection(content, "At a glance", "provider-glance");
+    const glance = addSection(content, t("provider.atAGlance"), "provider-glance");
     const facts = element("dl", "provider-facts");
     // Imported cost data is unverified, so cost is only shown once a provider is reviewed.
     const cost = row.shownCost;
-    const languages = Array.isArray(provider.languages) ? provider.languages.join(", ") : "";
+    const languages = row.languagesList;
     addDefinitionRow(facts, UI_TEXT.cost, cost);
     addDefinitionRow(facts, UI_TEXT.languages, languages);
-    addDefinitionRow(facts, "Who can use this service", valueOrMissing(provider.eligibility));
-    addDefinitionRow(facts, "Office", valueOrMissing(provider.address));
-    addDefinitionRow(facts, "Service area", valueOrMissing(provider.serviceAreaNote));
+    addDefinitionRow(facts, t("provider.eligibility"), valueOrMissing(provider.eligibility));
+    addDefinitionRow(facts, t("provider.office"), valueOrMissing(provider.address));
+    addDefinitionRow(facts, t("provider.serviceArea"), valueOrMissing(provider.serviceAreaNote));
 
     const website = valueOrMissing(provider.website);
     let websiteValue = null;
     if (website) {
       websiteValue = element("a", "", window.SacDirectory.hostnameOf(website));
       addExternalAttributes(websiteValue, website);
-      websiteValue.appendChild(element("span", "visually-hidden", " (opens in a new tab)"));
+      websiteValue.appendChild(element("span", "visually-hidden", UI_TEXT.opensInNewTab));
     }
     addDefinitionRow(facts, UI_TEXT.website, website ? website : "", websiteValue);
     glance.appendChild(facts);
 
-    const help = addSection(content, "Help offered", "provider-help");
+    const help = addSection(content, t("provider.helpOffered"), "provider-help");
     const services = Array.isArray(provider.services)
       ? provider.services.filter(function (tag) {
         return Object.prototype.hasOwnProperty.call(SERVICE_LABELS, tag);
@@ -147,34 +152,34 @@
       });
       help.appendChild(list);
     } else {
-      help.appendChild(element("p", "muted", "Services not yet confirmed."));
+      help.appendChild(element("p", "muted", t("provider.servicesNotConfirmed")));
     }
 
     const websiteAction = element("div", "provider-website-action");
     if (website) {
-      const link = element("a", "button button-primary", "Visit website (opens in a new tab)");
+      const link = element("a", "button button-primary", t("provider.visitWebsite"));
       addExternalAttributes(link, website);
       websiteAction.appendChild(link);
     } else {
-      websiteAction.appendChild(element("p", "muted", "No website listed."));
+      websiteAction.appendChild(element("p", "muted", t("provider.noWebsite")));
     }
     content.appendChild(websiteAction);
 
-    const checking = addSection(content, "Checking this listing", "provider-checking");
+    const checking = addSection(content, t("provider.checking"), "provider-checking");
     let checkText = "";
     if (provider.lastVerified) {
       const formatted = window.SacDirectory.formatDate(provider.lastVerified);
-      checkText = formatted ? "Last checked " + formatted + "." : "Check date not recorded.";
+      checkText = formatted ? t("provider.lastChecked", { date: formatted }) : t("provider.noCheckDate");
     } else if (provider.reviewed === true) {
-      checkText = "Check date not recorded.";
+      checkText = t("provider.noCheckDate");
     } else {
-      checkText = "This listing has not been checked yet.";
+      checkText = t("provider.notChecked");
     }
     const checkLine = element("p", "", checkText);
     if (provider.lastVerified && provider.sourceUrl) {
       const sourceHost = window.SacDirectory.hostnameOf(provider.sourceUrl);
       if (sourceHost) {
-        checkLine.append(" Source: ");
+        checkLine.append(t("provider.source"));
         const sourceLink = element("a", "", sourceHost);
         addExternalAttributes(sourceLink, provider.sourceUrl);
         checkLine.appendChild(sourceLink);
@@ -182,31 +187,32 @@
     }
     checking.appendChild(checkLine);
     checking.appendChild(element("p", "provider-disclaimer",
-      "Listings are not endorsements. We cannot promise that this provider will take your case. Call or visit the provider to confirm services, cost, eligibility and availability."));
+      t("provider.disclaimer")));
 
     if (SAC_CONFIG.CONTACT_EMAIL) {
-      const subject = encodeURIComponent("Correction: " + provider.name);
-      const report = element("a", "provider-report-link", "Report a correction");
+      const subject = encodeURIComponent(t("provider.correctionSubject", { name: provider.name }));
+      const report = element("a", "provider-report-link", t("provider.reportCorrection"));
       report.href = "mailto:" + SAC_CONFIG.CONTACT_EMAIL + "?subject=" + subject;
       checking.appendChild(report);
     }
   }
 
   function showNotFound() {
-    document.title = "Provider not found | SacCompass";
-    heading.textContent = "Provider not found";
+    document.title = t("provider.notFound") + " | SacCompass";
+    heading.textContent = t("provider.notFound");
     content.replaceChildren(
-      element("p", "", "This listing may have been removed or the link may be wrong."),
-      element("a", "", "Find help in the directory")
+      element("p", "", t("provider.notFoundText")),
+      element("a", "", t("provider.notFoundLink"))
     );
-    content.lastElementChild.href = "directory.html";
+    content.lastElementChild.href = SacI18n.href("directory.html");
   }
 
   function setBackLink() {
     try {
       const query = window.sessionStorage.getItem("sacDirectoryQuery");
       if (query) {
-        backLink.href = "directory.html" + query;
+        // The saved query already carries ?hl= when the directory was in Chinese; href() makes sure.
+        backLink.href = SacI18n.href("directory.html" + query);
       }
     } catch (error) {
       // The plain directory link remains available when session storage is unavailable.
@@ -238,8 +244,8 @@
       renderProvider(provider);
     })
     .catch(function () {
-      document.title = "Provider details unavailable | SacCompass";
-      heading.textContent = "Provider details unavailable";
-      content.replaceChildren(element("p", "", "We could not load this listing. Please refresh the page."));
+      document.title = t("provider.unavailable") + " | SacCompass";
+      heading.textContent = t("provider.unavailable");
+      content.replaceChildren(element("p", "", t("provider.unavailableText")));
     });
 })();

@@ -23,14 +23,20 @@
 
   function renderSource() {
     const month = model.formatMonth(bulletin.bulletin.month);
-    titleSpan.textContent = "the " + month + " bulletin";
+    titleSpan.textContent = t("visaBulletin.titleMonth", { month: month });
     sourceLine.textContent = "";
     sourceLine.append(
-      "Source: ",
-      link(bulletin.bulletin.sourceUrl, "U.S. State Department, Visa Bulletin for " + month),
-      ". Entered " + model.formatCutoff(bulletin.bulletin.enteredOn) + ". "
+      t("visaBulletin.source"),
+      link(bulletin.bulletin.sourceUrl, t("visaBulletin.sourceLink", { month: month })),
+      t("visaBulletin.entered", { date: model.formatCutoff(bulletin.bulletin.enteredOn) })
     );
-    sourceLine.append(bulletin.bulletin.checkNote + " ");
+    sourceLine.append(checkNote(bulletin.bulletin.checkNote) + " ");
+  }
+
+  // The note in visa-bulletin.json is English. Show the translation only while the note still
+  // says exactly what was translated; a changed note is shown in English until i18n.js is updated.
+  function checkNote(note) {
+    return note === t("visaBulletin.checkNote", null, "en") ? t("visaBulletin.checkNote") : note;
   }
 
   function renderExplainer() {
@@ -39,13 +45,12 @@
     const usesThisChart = filing.family === chart && filing.employment === chart;
     const otherChart = chart === "finalAction" ? "datesForFiling" : "finalAction";
     explainer.append(
-      "Showing " + model.CHART_LABELS[chart].toLowerCase() + ". ",
+      t("visaBulletin.explainShowing", { chart: t("visaBulletin.chartInline." + chart) }),
       usesThisChart
-        ? "This month, USCIS says applicants inside the U.S. file using this chart. "
-        : "This month, USCIS says applicants inside the U.S. file using the " +
-          model.CHART_LABELS[otherChart].toLowerCase() + " chart. ",
-      link(filing.sourceUrl, "USCIS filing chart page"),
-      " (checked " + model.formatCutoff(filing.checkedOn) + ")."
+        ? t("visaBulletin.explainSame")
+        : t("visaBulletin.explainOther", { chart: t("visaBulletin.chartInline." + otherChart) }),
+      link(filing.sourceUrl, t("visaBulletin.uscisLink")),
+      t("visaBulletin.checkedOn", { date: model.formatCutoff(filing.checkedOn) })
     );
   }
 
@@ -58,7 +63,7 @@
     const head = table.createTHead().insertRow();
     const corner = document.createElement("th");
     corner.scope = "col";
-    corner.textContent = "Category";
+    corner.textContent = t("visaBulletin.categoryColumn");
     head.appendChild(corner);
     Object.keys(model.COUNTRIES).forEach(function (country) {
       const th = document.createElement("th");
@@ -106,11 +111,11 @@
   function fillSelects() {
     ["family", "employment"].forEach(function (group) {
       const optgroup = document.createElement("optgroup");
-      optgroup.label = group === "family" ? "Family-sponsored" : "Employment-based";
+      optgroup.label = t(group === "family" ? "visaBulletin.familyGroup" : "visaBulletin.employmentGroup");
       model.CATEGORIES.filter(function (category) {
         return category.group === group;
       }).forEach(function (category) {
-        optgroup.appendChild(new Option(category.code + ": " + category.label, category.key));
+        optgroup.appendChild(new Option(t("visaBulletin.option", { code: category.code, label: category.label }), category.key));
       });
       categorySelect.appendChild(optgroup);
     });
@@ -123,16 +128,17 @@
     const cutoff = bulletin[chartKey][category.key][country];
     const outcome = model.checkPriorityDate(cutoff, priorityDate);
     const name = model.CHART_LABELS[chartKey];
+    const values = { chart: name, cutoff: model.formatCutoff(cutoff) };
     if (outcome.status === "current") {
-      return name + ": Current. Everyone in this category can move forward this month.";
+      return t("visaBulletin.resultCurrent", values);
     }
     if (outcome.status === "unavailable") {
-      return name + ": Unavailable. No visas in this category this month.";
+      return t("visaBulletin.resultUnavailable", values);
     }
     if (outcome.status === "eligible") {
-      return name + ": your date is earlier than the cutoff (" + model.formatCutoff(cutoff) + "), so you can move forward this month.";
+      return t("visaBulletin.resultEligible", values);
     }
-    return name + ": not yet. The cutoff is " + model.formatCutoff(cutoff) + ", and your date needs to be earlier than that.";
+    return t("visaBulletin.resultWaiting", values);
   }
 
   function runCheck(event) {
@@ -152,7 +158,7 @@
     });
     const note = document.createElement("p");
     note.className = "small muted";
-    note.textContent = "This compares dates only. It cannot tell you whether you qualify. Ask a licensed attorney or DOJ-accredited representative about your case.";
+    note.textContent = t("visaBulletin.resultNote");
     result.appendChild(note);
     result.hidden = false;
   }
@@ -184,6 +190,6 @@
       renderCharts();
     })
     .catch(function () {
-      sourceLine.textContent = "We couldn't load the bulletin data. Please refresh the page, or see the official Visa Bulletin at travel.state.gov.";
+      sourceLine.textContent = t("visaBulletin.loadError");
     });
 })();

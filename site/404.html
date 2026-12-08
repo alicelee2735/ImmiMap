@@ -6,28 +6,29 @@
     <meta name="robots" content="noindex">
     <!-- This page is served for any unknown path, so resolve every relative link from the site root. -->
     <base href="/">
-    <title>Page not found | SacCompass</title>
+    <title data-i18n="meta.notFound.title">Page not found | SacCompass</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/i18n.js"></script>
     <script defer src="js/config.js"></script>
     <script defer src="js/site.js"></script>
     <script defer src="js/not-found.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n="site.skipTo">Skip to main content</a>
     <header id="site-header"></header>
 
     <main id="main-content" class="not-found-page">
       <section class="section">
         <div class="container">
-          <h1>We could not find that page</h1>
-          <p class="lead">The page may have moved, or the address may have a typo.</p>
-          <p>Try one of these pages:</p>
+          <h1 data-i18n="notFound.heading">We could not find that page</h1>
+          <p class="lead" data-i18n="notFound.lead">The page may have moved, or the address may have a typo.</p>
+          <p data-i18n="notFound.try">Try one of these pages:</p>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="directory.html">Find help</a>: search for immigration legal help near you</li>
-            <li><a href="visa-bulletin.html">Visa Bulletin</a>: this month's green card dates</li>
+            <li><a href="index.html" data-i18n="site.home">Home</a></li>
+            <li data-i18n-html="notFound.findHelp"><a href="directory.html">Find help</a>: search for immigration legal help near you</li>
+            <li data-i18n-html="notFound.visaBulletin"><a href="visa-bulletin.html">Visa Bulletin</a>: this month's green card dates</li>
           </ul>
         </div>
       </section>

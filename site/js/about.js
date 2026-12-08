@@ -1,10 +1,10 @@
 // About page: fills in the official links and the contact line from SAC_CONFIG.
 (function () {
-  // UI strings. Edit these to change the words on the page.
+  // UI strings, from i18n.js ("about." keys). Edit the words there.
   const TEXT = {
-    contactIntro: "Email us at ",
-    contactAfter: ". Please include the provider's name and what is wrong.",
-    contactComingSoon: "Contact details coming soon."
+    contactIntro: t("about.contactIntro"),
+    contactAfter: t("about.contactAfter"),
+    contactComingSoon: t("about.contactComingSoon")
   };
 
   const config = typeof SAC_CONFIG !== "undefined" ? SAC_CONFIG : {};

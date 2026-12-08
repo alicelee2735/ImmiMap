@@ -157,10 +157,8 @@
       }
     }
 
-    return new Intl.DateTimeFormat("en-US", {
-      dateStyle: "medium",
-      timeZone: "UTC"
-    }).format(date);
+    // "Mar 3, 2026" in English, "2026年3月3日" in Chinese.
+    return SacI18n.fullDate(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
   }
 
   function missingFields(provider) {
@@ -233,12 +231,21 @@
         const searchableValues = [
           provider.name || "",
           provider.city || "",
-          COUNTY_LABELS[provider.county] || ""
+          COUNTY_LABELS[provider.county] || "",
+          // English county name too, so "yolo" works on the Chinese page.
+          SacI18n.has("county." + provider.county) ? SacI18n.t("county." + provider.county, null, "en") : ""
         ].concat(
           providerServices.map(function (tag) {
             return SERVICE_LABELS[tag] || "";
           }),
-          providerLanguages
+          providerServices.map(function (tag) {
+            return SacI18n.has("service." + tag) ? SacI18n.t("service." + tag, null, "en") : "";
+          }),
+          providerLanguages,
+          // Language names in the reader's language, so "西班牙语" finds Spanish speakers.
+          providerLanguages.map(function (language) {
+            return SacI18n.languageName(language);
+          })
         );
         const matchesQuery = searchableValues.some(function (value) {
           return String(value).toLowerCase().includes(query);
@@ -333,25 +340,17 @@
       return "";
     }
 
-    const formatted = new Intl.DateTimeFormat("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      timeZone: "UTC"
-    }).format(date);
-    return "Last checked " + formatted;
+    const formatted = SacI18n.fullDate(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
+    return fillText(UI_TEXT.lastChecked, { date: formatted });
   }
 
-  // "December 2026" from "2026-12-06"; empty when the date is missing or invalid.
+  // "December 2026" (or "2026年12月" in Chinese) from "2026-12-06"; empty when the date is missing or invalid.
   function monthYear(value) {
     if (!formatDate(value)) {
       return "";
     }
-    return new Intl.DateTimeFormat("en-US", {
-      month: "long",
-      year: "numeric",
-      timeZone: "UTC"
-    }).format(new Date(value.trim()));
+    const date = new Date(value.trim());
+    return SacI18n.monthYear(date.getUTCFullYear(), date.getUTCMonth() + 1);
   }
 
   // The status line under each provider: a reviewed tag with its month, or the unreviewed note.
@@ -371,24 +370,28 @@
       .map(function (tag) {
         return SERVICE_LABELS[tag];
       });
-    const languages = Array.isArray(provider.languages) ? provider.languages : [];
-    const languageSummary = languages.slice(0, 4).join(", ");
-    const languageMore = languages.length > 4 ? " and " + (languages.length - 4) + " more" : "";
+    // Language names in the reader's language (English names stay in providers.json).
+    const languages = (Array.isArray(provider.languages) ? provider.languages : []).map(function (language) {
+      return SacI18n.languageName(language);
+    });
+    const separator = UI_TEXT.listSeparator;
+    const languageSummary = languages.slice(0, 4).join(separator);
+    const languageMore = languages.length > 4 ? fillText(UI_TEXT.moreLanguages, { count: languages.length - 4 }) : "";
     const locationParts = [provider.city, COUNTY_LABELS[provider.county] || provider.state].filter(Boolean);
 
     return {
       name: provider.name,
-      href: "provider.html?id=" + encodeURIComponent(provider.id),
-      locationLine: "Office: " + locationParts.join(", "),
+      href: SacI18n.href("provider.html?id=" + encodeURIComponent(provider.id)),
+      locationLine: UI_TEXT.officePrefix + locationParts.join(", "),
       servicesLine: services.join(" · "),
       typeLine: TYPE_LABELS[provider.importedType] || "",
       credentialLine: CREDENTIAL_LABELS[provider.providerType] || "",
-      costLabel: COST_LABELS[provider.cost] || "Cost not listed",
+      costLabel: COST_LABELS[provider.cost] || UI_TEXT.costNotListed,
       languagesLine: languages.length ? languageSummary + languageMore : "",
       checkedLine: provider.lastVerified
         ? checkedDate(provider.lastVerified)
         : provider.reviewed === true
-          ? "Check date not recorded"
+          ? UI_TEXT.checkDateNotRecorded
           : "",
       unreviewed: provider.reviewed !== true,
       reviewNote: provider.reviewNote,
@@ -398,8 +401,8 @@
         CREDENTIAL_LABELS[provider.providerType] || "",
         locationParts.join(", ")
       ].filter(Boolean).join(" \u00b7 "),
-      servicesList: services.join(", "),
-      languagesList: languages.join(", "),
+      servicesList: services.join(separator),
+      languagesList: languages.join(separator),
       websiteUrl: typeof provider.website === "string" ? provider.website.trim() : "",
       websiteHost: hostnameOf(provider.website),
       // Imported cost data is unverified: only reviewed providers show a cost.

@@ -73,7 +73,7 @@
         languageOptions,
         "lang",
         language.name,
-        language.name,
+        SacI18n.languageName(language.name),
         language.count,
         index >= 6 ? "language-extra" : ""
       );
@@ -132,7 +132,8 @@
     }
 
     const query = window.SacDirectory.writePage(params.toString(), page);
-    return window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+    // SacI18n.href keeps ?hl=zh-Hans on the URL when the page is in Chinese.
+    return SacI18n.href(window.location.pathname + (query ? "?" + query : "")) + window.location.hash;
   }
 
   function saveCurrentQuery() {
@@ -213,7 +214,7 @@
       activeFilters.appendChild(makeRemoveButton("cost", tag, COST_LABELS[tag]));
     });
     state.filters.lang.forEach(function (language) {
-      activeFilters.appendChild(makeRemoveButton("lang", language, language));
+      activeFilters.appendChild(makeRemoveButton("lang", language, SacI18n.languageName(language)));
     });
     state.filters.type.forEach(function (tag) {
       activeFilters.appendChild(makeRemoveButton("type", tag, TYPE_LABELS[tag]));
@@ -235,12 +236,13 @@
       state.filters.county.map(function (tag) { return COUNTY_LABELS[tag]; }),
       state.filters.service.map(function (tag) { return SERVICE_LABELS[tag]; }),
       state.filters.cost.map(function (tag) { return COST_LABELS[tag]; }),
-      state.filters.lang.slice(),
+      state.filters.lang.map(function (language) { return SacI18n.languageName(language); }),
       state.filters.type.map(function (tag) { return TYPE_LABELS[tag]; })
     ).filter(Boolean);
   }
 
   // A plain sentence, for example: Showing 1 to 10 of 34 providers matching "davis", filtered by: Spanish.
+  // In Chinese: 第 1–10 家，共 34 家服务机构，搜索“davis”，筛选条件：西班牙语。
   function countSentence(page) {
     let sentence;
     if (page.total === 0) {
@@ -256,9 +258,9 @@
     }
     const names = activeFilterNames();
     if (names.length) {
-      sentence += UI_TEXT.countFilters + names.join(", ");
+      sentence += UI_TEXT.countFilters + names.join(UI_TEXT.listSeparator);
     }
-    return sentence + ".";
+    return sentence + UI_TEXT.sentenceEnd;
   }
 
   function createPaginationButton(label, page, disabled) {

@@ -3,81 +3,82 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="This month's Visa Bulletin green card dates, explained in plain language, with a priority date check.">
-    <title>Visa Bulletin | SacCompass</title>
+    <meta name="description" data-i18n-attr="content:meta.visaBulletin.description" content="This month's Visa Bulletin green card dates, explained in plain language, with a priority date check.">
+    <title data-i18n="meta.visaBulletin.title">Visa Bulletin | SacCompass</title>
     <meta name="theme-color" content="#1D4E89">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!-- Open Graph: how the page looks when a link is shared. -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Visa Bulletin | SacCompass">
-    <meta property="og:description" content="This month's Visa Bulletin green card dates, explained in plain language, with a priority date check.">
+    <meta property="og:title" data-i18n-attr="content:meta.visaBulletin.title" content="Visa Bulletin | SacCompass">
+    <meta property="og:description" data-i18n-attr="content:meta.visaBulletin.description" content="This month's Visa Bulletin green card dates, explained in plain language, with a priority date check.">
     <meta property="og:image" content="https://saccompass.vercel.app/og-image.png">
     <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/i18n.js"></script>
     <script defer src="js/config.js"></script>
     <script defer src="js/site.js"></script>
     <script defer src="js/visa-bulletin-model.js"></script>
     <script defer src="js/visa-bulletin.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n="site.skipTo">Skip to main content</a>
     <header id="site-header"></header>
 
     <main id="main-content" class="bulletin-page">
       <div class="container">
-        <h1>Visa Bulletin: green card dates</h1>
-        <p class="lead">Each month the U.S. State Department publishes the dates that decide who can move forward on a family or employment green card. This page shows <span id="bulletin-title">this month's bulletin</span> in plain language.</p>
-        <p class="small muted" id="bulletin-source">Loading…</p>
+        <h1 data-i18n="visaBulletin.heading">Visa Bulletin: green card dates</h1>
+        <p class="lead" data-i18n-html="visaBulletin.lead">Each month the U.S. State Department publishes the dates that decide who can move forward on a family or employment green card. This page shows <span id="bulletin-title">this month's bulletin</span> in plain language.</p>
+        <p class="small muted" id="bulletin-source" data-i18n="visaBulletin.loading">Loading…</p>
 
         <section class="bulletin-check" aria-labelledby="check-heading">
-          <h2 id="check-heading">Check your priority date</h2>
-          <p class="small muted">Your priority date is on your I-797 receipt notice for the I-130 or I-140 petition, or on your labor certification.</p>
+          <h2 id="check-heading" data-i18n="visaBulletin.checkHeading">Check your priority date</h2>
+          <p class="small muted" data-i18n="visaBulletin.checkHint">Your priority date is on your I-797 receipt notice for the I-130 or I-140 petition, or on your labor certification.</p>
           <form id="priority-check" class="bulletin-form">
             <div class="form-field">
-              <label for="check-category">Green card category</label>
+              <label for="check-category" data-i18n="visaBulletin.categoryLabel">Green card category</label>
               <select id="check-category" name="category"></select>
             </div>
             <div class="form-field">
-              <label for="check-country">Country of chargeability (usually your country of birth)</label>
+              <label for="check-country" data-i18n="visaBulletin.countryLabel">Country of chargeability (usually your country of birth)</label>
               <select id="check-country" name="country"></select>
             </div>
             <div class="form-field">
-              <label for="check-date">Priority date</label>
+              <label for="check-date" data-i18n="visaBulletin.dateLabel">Priority date</label>
               <input id="check-date" name="date" type="date" required>
             </div>
-            <button class="button button-primary" type="submit">Check</button>
+            <button class="button button-primary" type="submit" data-i18n="visaBulletin.checkButton">Check</button>
           </form>
           <div id="check-result" class="check-result" role="status" aria-live="polite" hidden></div>
         </section>
 
         <section aria-labelledby="charts-heading">
-          <h2 id="charts-heading">This month's dates</h2>
-          <nav class="view-toggle" aria-label="Chart">
-            <a href="?chart=finalAction" data-chart="finalAction">Final action dates</a>
-            <a href="?chart=datesForFiling" data-chart="datesForFiling">Dates for filing</a>
+          <h2 id="charts-heading" data-i18n="visaBulletin.chartsHeading">This month's dates</h2>
+          <nav class="view-toggle" aria-label="Chart" data-i18n-attr="aria-label:visaBulletin.chartNav">
+            <a href="?chart=finalAction" data-chart="finalAction" data-i18n="visaBulletin.chart.finalAction">Final action dates</a>
+            <a href="?chart=datesForFiling" data-chart="datesForFiling" data-i18n="visaBulletin.chart.datesForFiling">Dates for filing</a>
           </nav>
           <p class="small muted" id="chart-explainer"></p>
           <div class="table-scroll">
             <table class="bulletin-table" id="family-table">
-              <caption>Family-sponsored</caption>
+              <caption data-i18n="visaBulletin.familyGroup">Family-sponsored</caption>
             </table>
           </div>
           <div class="table-scroll">
             <table class="bulletin-table" id="employment-table">
-              <caption>Employment-based</caption>
+              <caption data-i18n="visaBulletin.employmentGroup">Employment-based</caption>
             </table>
           </div>
         </section>
 
         <section class="bulletin-help" aria-labelledby="read-heading">
-          <h2 id="read-heading">How to read the dates</h2>
+          <h2 id="read-heading" data-i18n="visaBulletin.readHeading">How to read the dates</h2>
           <ul>
-            <li><strong>A date</strong> is the cutoff. If your priority date is <em>earlier</em> than the date shown, you can move forward this month.</li>
-            <li><strong>Current</strong> means everyone in that category can move forward, whatever their priority date.</li>
-            <li><strong>Unavailable</strong> means no visas can be given in that category this month.</li>
-            <li><strong>Final action dates</strong> decide when a green card can actually be approved. <strong>Dates for filing</strong> decide when you may submit your application early. USCIS says each month which chart people inside the U.S. use to file.</li>
+            <li data-i18n-html="visaBulletin.readDate"><strong>A date</strong> is the cutoff. If your priority date is <em>earlier</em> than the date shown, you can move forward this month.</li>
+            <li data-i18n-html="visaBulletin.readCurrent"><strong>Current</strong> means everyone in that category can move forward, whatever their priority date.</li>
+            <li data-i18n-html="visaBulletin.readUnavailable"><strong>Unavailable</strong> means no visas can be given in that category this month.</li>
+            <li data-i18n-html="visaBulletin.readCharts"><strong>Final action dates</strong> decide when a green card can actually be approved. <strong>Dates for filing</strong> decide when you may submit your application early. USCIS says each month which chart people inside the U.S. use to file.</li>
           </ul>
-          <p class="caution-note">This page is information, not legal advice. Always confirm with the official bulletin and talk to a licensed attorney or DOJ-accredited representative about your case.</p>
+          <p class="caution-note" data-i18n="visaBulletin.caution">This page is information, not legal advice. Always confirm with the official bulletin and talk to a licensed attorney or DOJ-accredited representative about your case.</p>
         </section>
       </div>
     </main>
