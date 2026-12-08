@@ -82,6 +82,15 @@
     }
     row.appendChild(description);
     list.appendChild(row);
+    return description;
+  }
+
+  // Provider details come from providers.json in English. On the Chinese page, mark them
+  // lang="en" so screen readers read them with an English voice.
+  function markEnglish(node, value) {
+    if (node && value && SacI18n.lang !== "en") {
+      node.lang = "en";
+    }
   }
 
   function addSection(parent, title, className) {
@@ -113,7 +122,9 @@
 
     const description = valueOrMissing(provider.description);
     if (description) {
-      content.appendChild(element("p", "provider-description", description));
+      const descriptionText = element("p", "provider-description", description);
+      markEnglish(descriptionText, description);
+      content.appendChild(descriptionText);
     }
 
     const glance = addSection(content, t("provider.atAGlance"), "provider-glance");
@@ -123,9 +134,13 @@
     const languages = row.languagesList;
     addDefinitionRow(facts, UI_TEXT.cost, cost);
     addDefinitionRow(facts, UI_TEXT.languages, languages);
-    addDefinitionRow(facts, t("provider.eligibility"), valueOrMissing(provider.eligibility));
-    addDefinitionRow(facts, t("provider.office"), valueOrMissing(provider.address));
-    addDefinitionRow(facts, t("provider.serviceArea"), valueOrMissing(provider.serviceAreaNote));
+    [
+      [t("provider.eligibility"), valueOrMissing(provider.eligibility)],
+      [t("provider.office"), valueOrMissing(provider.address)],
+      [t("provider.serviceArea"), valueOrMissing(provider.serviceAreaNote)]
+    ].forEach(function (fact) {
+      markEnglish(addDefinitionRow(facts, fact[0], fact[1]), fact[1]);
+    });
 
     const website = valueOrMissing(provider.website);
     let websiteValue = null;
