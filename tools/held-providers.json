@@ -236,38 +236,6 @@
       "reviewNote": null
     },
     {
-      "id": "martinez-law-group",
-      "legacyId": "a1694104-fdff-4c62-80b3-36ff874e7c50",
-      "name": "Martinez Law Group",
-      "importedType": "Law Firm",
-      "providerType": null,
-      "reviewed": false,
-      "lastVerified": null,
-      "sourceUrl": null,
-      "website": "https://martinez-law-group.com/",
-      "address": "1600 Sacramento Inn Way, Suite 116, Sacramento, CA 95815",
-      "city": "Sacramento",
-      "state": "CA",
-      "county": "Sacramento",
-      "lat": 38.6012,
-      "lng": -121.4538,
-      "services": [
-        "Removal Defense",
-        "Humanitarian Relief",
-        "Asylum",
-        "Family"
-      ],
-      "cost": "low_cost",
-      "languages": [
-        "English",
-        "Spanish"
-      ],
-      "serviceAreaNote": "Immigrant and Latino communities in the Sacramento area.",
-      "description": null,
-      "eligibility": null,
-      "reviewNote": null
-    },
-    {
       "id": "schach-law-group",
       "legacyId": "94da97ba-9eb4-47bb-b946-86204aa0ead6",
       "name": "Schach Law Group",

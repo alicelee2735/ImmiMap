@@ -4,7 +4,7 @@ const SAC_CONFIG = {
   // Providers shown per page in the directory. Set to a very large number (for example 1000) to show everyone on one page.
   PAGE_SIZE: 10,
   // Public contact address for error reports. Leave empty to hide the report link.
-  CONTACT_EMAIL: "",
+  CONTACT_EMAIL: "cli@immimap.org",
   // VERIFY THESE TWO LINKS BY CLICKING THEM before publishing; they were not checked automatically.
   LINKS: {
     STATE_BAR_SEARCH: "https://apps.calbar.ca.gov/attorney/LicenseeSearch/QuickSearch",

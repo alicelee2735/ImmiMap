@@ -259,6 +259,41 @@
       "reviewNote": null
     },
     {
+      "id": "martinez-law-group",
+      "legacyId": "a1694104-fdff-4c62-80b3-36ff874e7c50",
+      "name": "Martinez Law Group",
+      "importedType": "Law Firm",
+      "providerType": "licensed_attorney",
+      "reviewed": true,
+      "lastVerified": "2026-12-08",
+      "sourceUrl": "https://martinez-law-group.com/index.php/practice/immigration/",
+      "website": "https://martinez-law-group.com/",
+      "address": "2501 Heritage Park Lane, Sacramento, CA 95835",
+      "city": "Sacramento",
+      "state": "CA",
+      "county": "Sacramento",
+      "lat": 38.682493,
+      "lng": -121.51893,
+      "services": [
+        "Citizenship",
+        "Family",
+        "Asylum",
+        "DACA",
+        "Removal Defense",
+        "Humanitarian Relief",
+        "Work Visas"
+      ],
+      "cost": "paid",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "serviceAreaNote": "Immigrant and Latino communities in the Sacramento area.",
+      "description": null,
+      "eligibility": null,
+      "reviewNote": null
+    },
+    {
       "id": "mcgeorge-school-of-law-immigration-clinic",
       "legacyId": "aae9c443-2852-40ff-83ce-6644b41baab7",
       "name": "McGeorge School of Law Immigration Clinic",
