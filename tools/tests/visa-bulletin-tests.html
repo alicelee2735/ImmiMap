@@ -27,6 +27,15 @@
         assert("C is current for any date", model.checkPriorityDate("C", "2030-01-01").status === "current");
         assert("U is unavailable", model.checkPriorityDate("U", "2000-01-01").status === "unavailable");
         assert("bad date input is invalid", model.checkPriorityDate("2021-01-22", "").status === "invalid");
+        // Dates that look right but are not real, or that browsers can produce (six-digit years).
+        assert("impossible month is invalid, not eligible", model.checkPriorityDate("2021-01-22", "2020-13-45").status === "invalid");
+        assert("Feb 30 is invalid", model.checkPriorityDate("2021-01-22", "2020-02-30").status === "invalid");
+        assert("leap day is a real date", model.isRealDate("2024-02-29"));
+        assert("six-digit year is invalid", model.validatePriorityDate("275760-01-01", "2026-12-08") === "invalid");
+        assert("empty date is invalid", model.validatePriorityDate("", "2026-12-08") === "invalid");
+        assert("future date is flagged", model.validatePriorityDate("2027-01-01", "2026-12-08") === "future");
+        assert("today is accepted", model.validatePriorityDate("2026-12-08", "2026-12-08") === "ok");
+        assert("past date is accepted", model.validatePriorityDate("2019-05-05", "2026-12-08") === "ok");
         assert("formatCutoff shows Current", model.formatCutoff("C") === "Current");
         assert("formatCutoff shows a readable date", model.formatCutoff("2021-01-22") === "Jan 22, 2021");
         assert("formatMonth shows the bulletin month", model.formatMonth("2026-12") === "December 2026");

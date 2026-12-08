@@ -228,6 +228,8 @@ visaBulletin.resultCurrent,visa-bulletin.html,{chart}: Current. Everyone in this
 visaBulletin.resultUnavailable,visa-bulletin.html,{chart}: Unavailable. No visas in this category this month.,{chart}：暂无名额。该类别本月没有签证名额。,
 visaBulletin.resultEligible,visa-bulletin.html,"{chart}: your date is earlier than the cutoff ({cutoff}), so you can move forward this month.",{chart}：您的日期早于截止日期（{cutoff}），本月可以进入下一步。,
 visaBulletin.resultWaiting,visa-bulletin.html,"{chart}: not yet. The cutoff is {cutoff}, and your date needs to be earlier than that.",{chart}：还没有排到。截止日期是 {cutoff}，您的日期需要早于这个日期。,
+visaBulletin.dateInvalid,visa-bulletin.html,"Please enter your priority date as a full date: month, day and year.",请输入完整的优先日期：年、月、日。,
+visaBulletin.dateFuture,visa-bulletin.html,That date is in the future. A priority date is always in the past. Please check the date on your notice.,这个日期还没有到。优先日期一定是过去的日期，请核对您通知书上的日期。,
 visaBulletin.resultNote,visa-bulletin.html,This compares dates only. It cannot tell you whether you qualify. Ask a licensed attorney or DOJ-accredited representative about your case.,这里只比较日期，无法判断您是否符合申请条件。请就您的案件咨询持牌律师或美国司法部认证代表。,
 visaBulletin.country.all,visa-bulletin.html,All other countries,其他所有国家/地区,
 visaBulletin.country.china,visa-bulletin.html,China (mainland-born),中国大陆出生,
