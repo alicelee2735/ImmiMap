@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Directory model tests | SacCompass</title>
+    <!-- These tests expect English: forget a language saved while browsing the site on this server. -->
+    <script>try { localStorage.removeItem("sacLanguage"); } catch (error) {}</script>
+    <script defer src="../../site/js/i18n.js"></script>
     <script defer src="../../site/js/labels.js"></script>
     <script defer src="../../site/js/directory-model.js"></script>
     <script>

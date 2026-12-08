@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8">
     <title>Visa Bulletin tests | SacCompass</title>
+    <!-- These tests expect English: forget a language saved while browsing the site on this server. -->
+    <script>try { localStorage.removeItem("sacLanguage"); } catch (error) {}</script>
+    <script defer src="../../site/js/i18n.js"></script>
     <script defer src="../../site/js/visa-bulletin-model.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", async function () {
