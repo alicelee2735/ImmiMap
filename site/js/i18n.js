@@ -74,6 +74,7 @@ const SAC_STRINGS = {
   "service.DACA": { en: "DACA", "zh-Hans": "DACA（童年入境暂缓遣返）", note: "DACA kept in English with the common Chinese explanation." },
   "service.Removal Defense": { en: "Deportation defense", "zh-Hans": "驱逐出境辩护", note: "Also 递解出境辩护 or 驱逐辩护." },
   "service.Humanitarian Relief": { en: "Humanitarian relief", "zh-Hans": "人道主义救济", note: "Also seen as 人道主义救助 or 人道援助." },
+  "service.Work Visas": { en: "Work visas", "zh-Hans": "工作签证与职业移民", note: "Covers H-1B, PERM and employment-based green cards. 职业移民 = employment-based immigration." },
 
   "serviceDescription.Citizenship": { en: "Becoming a U.S. citizen", "zh-Hans": "成为美国公民" },
   "serviceDescription.Family": { en: "Getting permanent residence through a family member", "zh-Hans": "通过家庭成员获得永久居民身份" },
@@ -81,6 +82,7 @@ const SAC_STRINGS = {
   "serviceDescription.DACA": { en: "First-time and renewal applications", "zh-Hans": "首次申请和续期申请" },
   "serviceDescription.Removal Defense": { en: "Help if you are in deportation proceedings or detained", "zh-Hans": "如果您正面临驱逐出境程序或被拘留，可在此获得帮助" },
   "serviceDescription.Humanitarian Relief": { en: "Other legal protections, such as for some crime victims", "zh-Hans": "其他法律保护，例如针对某些犯罪受害者的保护" },
+  "serviceDescription.Work Visas": { en: "Visas and green cards through a job or employer", "zh-Hans": "通过工作或雇主申请签证和绿卡" },
 
   "cost.free": { en: "Free", "zh-Hans": "免费" },
   "cost.low_cost": { en: "Low-cost", "zh-Hans": "低收费" },
@@ -120,6 +122,11 @@ const SAC_STRINGS = {
   "language.Burmese": { en: "Burmese", "zh-Hans": "缅甸语" },
   "language.Somali": { en: "Somali", "zh-Hans": "索马里语" },
   "language.Urdu": { en: "Urdu", "zh-Hans": "乌尔都语" },
+  "language.Punjabi": { en: "Punjabi", "zh-Hans": "旁遮普语" },
+  "language.Chinese": { en: "Chinese", "zh-Hans": "中文", note: "The provider says only \"Chinese\", not which dialect." },
+  "language.Dari": { en: "Dari", "zh-Hans": "达利语" },
+  "language.Pashto": { en: "Pashto", "zh-Hans": "普什图语" },
+  "language.Ukrainian": { en: "Ukrainian", "zh-Hans": "乌克兰语" },
 
   // ---------- Review status tags ----------
   "review.reviewedOn": { en: "Reviewed by SacCompass, {date}", "zh-Hans": "SacCompass 已于 {date} 审核", note: "Spaces around the date follow your example. 审核 could also be 核实." },

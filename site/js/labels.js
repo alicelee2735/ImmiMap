@@ -9,7 +9,8 @@ const TYPE_LABELS = SacI18n.group("type");
 const COUNTY_LABELS = SacI18n.group("county");
 const CREDENTIAL_LABELS = SacI18n.group("credential");
 
-// The old "Employment" tag is hidden because it is unclear whether it meant work visas or job help. A "Work visas" category should be added ONLY after a provider is confirmed to offer employment-based immigration. "Humanitarian relief" should be renamed to what providers actually offer once that is confirmed from their own sites. Job help is out of scope for launch.
+// "Work Visas" (employment-based immigration) was added on 2026-12-08, after checking providers' own sites.
+// Job help is out of scope.
 
 // Review status wording. "{date}" is replaced with the month and year of lastVerified.
 const REVIEW_LABELS = SacI18n.group("review");
