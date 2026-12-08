@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Find immigration legal help and citizenship services in Greater Sacramento.">
     <title>Find help | SacCompass</title>
+    <meta name="theme-color" content="#1D4E89">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <!-- Open Graph: how the page looks when a link is shared. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Find help | SacCompass">
+    <meta property="og:description" content="Find immigration legal help and citizenship services in Greater Sacramento.">
+    <meta property="og:image" content="https://saccompass.vercel.app/og-image.png">
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
     <link rel="stylesheet" href="css/styles.css">
     <script defer src="js/config.js"></script>
@@ -13,6 +21,7 @@
     <script defer src="js/directory-model.js"></script>
     <script defer src="vendor/leaflet/leaflet.js"></script>
     <script defer src="js/map.js"></script>
+    <script defer src="js/provider-row.js"></script>
     <script defer src="js/directory.js"></script>
   </head>
   <body>
@@ -22,8 +31,8 @@
     <main id="main-content" class="directory-page">
       <div class="container">
         <h1>Find immigration help</h1>
-        <p class="muted">A listed office location does not confirm a provider's service area, eligibility, or current availability.</p>
-        <p class="muted">SacCompass covers the seven counties of Greater Sacramento: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba and Nevada. Counties appear in the filter once a provider there has been added.</p>
+        <p class="muted page-intro">A listed office location does not confirm a provider's service area, eligibility, or current availability.</p>
+        <p class="muted page-intro">SacCompass covers the seven counties of Greater Sacramento: Sacramento, Placer, Yolo, El Dorado, Sutter, Yuba and Nevada. Counties appear in the filter once a provider there has been added.</p>
 
         <div class="directory-layout">
           <div class="filter-column">
@@ -44,6 +53,7 @@
                 </fieldset>
                 <fieldset class="filter-group" id="cost-filters">
                   <legend>Cost</legend>
+                  <p class="filter-note" id="cost-note">We only show cost for providers we have reviewed, so this filter finds reviewed providers only.</p>
                   <div class="filter-options"></div>
                 </fieldset>
                 <fieldset class="filter-group" id="language-filters">

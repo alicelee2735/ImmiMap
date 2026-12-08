@@ -3,5 +3,152 @@
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": "site",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/map",
+      "destination": "/directory.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/map",
+      "destination": "/directory.html",
+      "permanent": false
+    },
+    {
+      "source": "/zh/map",
+      "destination": "/directory.html?hl=zh-Hans",
+      "permanent": false
+    },
+    {
+      "source": "/visa-bulletin",
+      "destination": "/visa-bulletin.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/visa-bulletin",
+      "destination": "/visa-bulletin.html",
+      "permanent": false
+    },
+    {
+      "source": "/zh/visa-bulletin",
+      "destination": "/visa-bulletin.html?hl=zh-Hans",
+      "permanent": false
+    },
+    {
+      "source": "/processing",
+      "destination": "/visa-bulletin.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/processing",
+      "destination": "/visa-bulletin.html",
+      "permanent": false
+    },
+    {
+      "source": "/zh/processing",
+      "destination": "/visa-bulletin.html?hl=zh-Hans",
+      "permanent": false
+    },
+    {
+      "source": "/processing-times",
+      "destination": "/visa-bulletin.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/processing-times",
+      "destination": "/visa-bulletin.html",
+      "permanent": false
+    },
+    {
+      "source": "/zh/processing-times",
+      "destination": "/visa-bulletin.html?hl=zh-Hans",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/about",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/zh/about",
+      "destination": "/about.html?hl=zh-Hans",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/zh/contact",
+      "destination": "/about.html?hl=zh-Hans",
+      "permanent": false
+    },
+    {
+      "source": "/how-we-verify",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/how-we-verify",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/zh/how-we-verify",
+      "destination": "/about.html?hl=zh-Hans",
+      "permanent": false
+    },
+    {
+      "source": "/legal",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/legal",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/zh/legal",
+      "destination": "/about.html?hl=zh-Hans",
+      "permanent": false
+    },
+    {
+      "source": "/know-your-rights",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/know-your-rights",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/zh/know-your-rights",
+      "destination": "/about.html?hl=zh-Hans",
+      "permanent": false
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/zh",
+      "destination": "/?hl=zh-Hans",
+      "permanent": false
+    }
+  ]
 }

@@ -24,14 +24,32 @@ Then visit `http://localhost:8000`. Do not double-click `index.html`: the homepa
 - `js/directory.js` — directory filters, results, and URL updates.
 - `js/map.js` — lazy map setup and provider markers.
 - `js/provider.js` — provider details page.
-- `js/review.js` and `review.html` — private, read-only review progress.
 - `js/home.js` — homepage provider counts.
 - `vendor/leaflet/` — local Leaflet files used by the directory map.
 - `provider.html` — provider details and source information.
+- `about.html` and `js/about.js` — about page: how listings work, privacy, and the report-a-problem contact line (from `CONTACT_EMAIL`).
+- `404.html` and `js/not-found.js` — page shown for any unknown address.
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — site icons; `og-image.png` — the picture shown when someone shares a link.
+- `robots.txt` and `sitemap.xml` — tell search engines which pages exist. Add new public pages to `sitemap.xml`.
 - `data/providers.json` — provider records imported from the source CSV.
-- `tests/directory-tests.html` — browser-run tests for directory model behavior.
 - `source/sacramento-scope.csv` — source data used for the initial import.
 - `fonts/` — optional local font files.
+
+## Internal tools (not published)
+
+The review page and the browser tests live outside this folder, in `tools/` at the repository root, so Vercel never publishes them.
+
+- `tools/review.html` and `tools/review.js` — private, read-only review progress.
+- `tools/tests/directory-tests.html` — browser-run tests for directory model behavior.
+- `tools/tests/visa-bulletin-tests.html` — browser-run tests for the Visa Bulletin model and data.
+
+To use them, run this command from the repository root (one level above `site`), not from `site`:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000/tools/review.html`, `http://localhost:8000/tools/tests/directory-tests.html`, or `http://localhost:8000/tools/tests/visa-bulletin-tests.html`. Each test page lists every check and its result. These pages load the site's scripts and data from `../site/` (or `../../site/` for the tests), so keep the folder layout as it is.
 
 ## Edit provider data
 
@@ -100,10 +118,15 @@ Review the provider's own website before changing its record in `data/providers.
 - Click both `LINKS` in `js/config.js` to verify them.
 - Set `CONTACT_EMAIL` in `js/config.js`.
 - Add the two local font files to `fonts/`.
-- Delete `review.html`, `js/review.js`, the `tests` folder, and the `source` folder.
+- Review pages and tests are already outside `site/` in `tools/`, so nothing needs deleting.
+- Check `about.html` reads correctly and set `CONTACT_EMAIL` so its "Report a problem" line shows your address.
 - Have an immigration attorney or legal aid organization read the homepage "Who can give immigration legal advice?" panel and each provider description.
+
+## Old ImmiMap addresses
+
+`vercel.json` (at the repository root) has `redirects` that send addresses from the old ImmiMap site, such as `/map` or `/zh/visa-bulletin`, to the closest new page. They are temporary redirects (`"permanent": false`) so they can be changed later. `/admin` and `/dashboard` are not redirected and show the 404 page.
 
 ## Publish as a static site
 
 - **GitHub Pages:** In repository Settings → Pages, publish from the branch and repository root. This folder will be available at `/site/` in the Pages URL. To use the site as the root URL instead, configure a Pages deployment workflow to publish the contents of `site/`.
-- **Vercel:** Import the repository, set the Root Directory to `site`, choose the Other framework preset, and leave the build command empty. Use `.` as the output directory so Vercel serves the static files as-is.
+- **Vercel:** Import the repository and leave the Root Directory as the repository root. The `vercel.json` file there already sets the output directory to `site`, with no build command, and holds the redirects. Do not set the Root Directory to `site`: Vercel would then ignore `vercel.json` and the redirects. Vercel shows `404.html` for unknown addresses automatically.

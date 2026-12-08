@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Directory model tests | SacCompass</title>
-    <script defer src="../js/labels.js"></script>
-    <script defer src="../js/directory-model.js"></script>
+    <script defer src="../../site/js/labels.js"></script>
+    <script defer src="../../site/js/directory-model.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         // Print each check so the test page can be run in any browser.
@@ -143,7 +143,11 @@
           JSON.stringify({ q: "", service: ["Citizenship"], cost: [], lang: [], type: [], county: [] }));
 
         assert("facet counts include all visible providers by service", facets.service.Citizenship === 2 && facets.service.Family === 1);
-        assert("facet counts include all visible providers by cost", facets.cost.free === 1 && facets.cost.low_cost === 1 && facets.cost.paid === 1);
+        // Imported cost data is unverified, so cost counts and the cost filter use reviewed providers only.
+        assert("cost facet counts only reviewed providers", facets.cost.free === 1 && facets.cost.low_cost === 0 && facets.cost.paid === 1);
+        assert("cost filter skips unreviewed providers", model.filterProviders(visible, {
+          q: "", service: [], cost: ["low_cost"], lang: [], type: []
+        }).length === 0);
         assert("facet counts include language and provider type totals", facets.language.Spanish === 3 && facets.type.NGO === 2 && facets.type["Law Firm"] === 2);
         assert("county filter keeps only providers in the chosen county", model.filterProviders(visible, {
           q: "", service: [], cost: [], lang: [], type: [], county: ["Yolo"]
@@ -172,6 +176,12 @@
         assert("reviewed provider with no date shows the date note", charlieRow.checkedLine === "Check date not recorded" && !charlieRow.unreviewed);
         assert("unreviewed rows preserve review notes", bravoRow.unreviewed && bravoRow.reviewNote === "Example review note");
         assert("rowModel preserves a null review note", alphaRow.reviewNote === null);
+        assert("reviewed row shows the review month", alphaRow.reviewLine === "Reviewed by SacCompass, March 2026");
+        assert("reviewed row without a date shows the plain reviewed label", charlieRow.reviewLine === "Reviewed by SacCompass");
+        assert("unreviewed row is labelled Unreviewed and hides cost", bravoRow.reviewLine === "Unreviewed" && bravoRow.shownCost === "");
+        assert("reviewed row shows its cost", alphaRow.shownCost === "Free");
+        assert("row meta line joins type, credential and place",
+          bravoRow.metaLine === "Law firm or private practice \u00b7 Licensed attorney \u00b7 Davis, Yolo County");
 
         const pageItems = Array.from({ length: 25 }, function (_, index) {
           return "item-" + (index + 1);
