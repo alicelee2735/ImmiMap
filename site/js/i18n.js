@@ -585,6 +585,10 @@ const SAC_STRINGS = {
     "zh-Hans": "使用沙城指南针无需注册账号。我们不会询问您的姓名或联系方式。"
   },
   "about.privacyTracking": { en: "The site uses no analytics and no tracking cookies.", "zh-Hans": "本网站不使用任何流量分析工具，也不使用跟踪 Cookie。", note: "Cookie left in English, as is common." },
+  "about.privacyLanguage": {
+    en: "If you choose a language, your browser remembers it on this device. This choice is not sent to us.",
+    "zh-Hans": "如果您选择了语言，浏览器会在本设备上记住您的选择。这项设置不会发送给我们。"
+  },
   "about.privacyMap": {
     en: "The directory has a Map view. The map images come from OpenStreetMap. They load only when you open the Map view. When they load, your IP address is shared with OpenStreetMap.",
     "zh-Hans": "名录提供地图视图。地图图片来自 OpenStreetMap，只有在您打开地图视图时才会加载。加载时，您的 IP 地址会提供给 OpenStreetMap。"

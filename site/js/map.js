@@ -244,6 +244,10 @@
         maxZoom: 18,
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
       }).addTo(map);
+      // If the map images cannot load (blocked or offline) and none has loaded yet, point people to the list.
+      let tileLoaded = false;
+      tileLayer.on("tileload", function () { tileLoaded = true; fallback.hidden = true; });
+      tileLayer.on("tileerror", function () { if (!tileLoaded) { fallback.hidden = false; } });
       markers = window.L.layerGroup().addTo(map);
       updateMarkers();
       addMapWheelControls();

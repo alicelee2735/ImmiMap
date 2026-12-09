@@ -15,6 +15,12 @@
   const activeFilters = document.getElementById("active-filters");
   const pagination = document.getElementById("pagination");
   const mapPanel = document.getElementById("map-panel");
+  const originalNote = document.getElementById("results-original-note");
+
+  // Provider details stay in English; say so once above the list in other languages.
+  if (originalNote && SacI18n.lang !== "en") {
+    originalNote.hidden = false;
+  }
   const languageOptions = document.querySelector("#language-filters .filter-options");
   const viewLinks = document.querySelectorAll(".view-toggle a[data-view]");
 
