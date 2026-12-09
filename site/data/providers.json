@@ -150,7 +150,7 @@
         "Removal Defense",
         "Humanitarian Relief"
       ],
-      "cost": "free",
+      "cost": null,
       "languages": [
         "English"
       ],
@@ -536,7 +536,7 @@
         "Spanish"
       ],
       "serviceAreaNote": "Low-income individuals throughout Sacramento County and surrounding areas.",
-      "description": null,
+      "description": "Help with citizenship, family petitions, DACA and humanitarian relief. Representation in immigration court is for children only. On the DOJ roster, its recognition is listed under Catholic Charities of Sacramento, Inc. at the same address.",
       "eligibility": null,
       "reviewNote": null,
       "helpType": "legal"
@@ -633,7 +633,7 @@
         "DACA",
         "Humanitarian Relief"
       ],
-      "cost": "low_cost",
+      "cost": null,
       "languages": [
         "English",
         "Spanish",

@@ -14,6 +14,7 @@
     <meta property="og:title" data-i18n-attr="content:meta.directory.title" content="Find help | SacCompass">
     <meta property="og:description" data-i18n-attr="content:meta.directory.description" content="Find immigration legal help and citizenship services in Greater Sacramento.">
     <meta property="og:image" content="https://saccompass.vercel.app/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
     <link rel="stylesheet" href="css/styles.css">
     <script defer src="js/i18n.js"></script>
@@ -85,9 +86,11 @@
             <div class="results-toolbar">
               <div>
                 <h2 id="results-heading" class="results-heading" tabindex="-1" data-i18n="directory.results">Provider results</h2>
+                <noscript><p class="results-status">This list needs JavaScript. Please turn JavaScript on to see providers. / 此列表需要启用 JavaScript 才能显示机构。</p></noscript>
                 <p id="results-status" class="results-status" role="status" aria-live="polite" data-i18n="ui.loading">Loading providers…</p>
               </div>
               <p class="results-order small muted" data-i18n="directory.order">Listed A to Z. Order does not rank providers.</p>
+              <p id="results-original-note" class="results-order small muted" hidden data-i18n="provider.originalEnglish">Provider details are shown in the original English.</p>
             </div>
             <nav class="view-toggle" aria-label="Results view" data-i18n-attr="aria-label:directory.resultsView">
               <a href="directory.html" data-view="list" aria-current="page" data-i18n="directory.list">List</a>

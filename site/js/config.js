@@ -1,6 +1,6 @@
 // Set this to false before publishing so unreviewed provider records stay hidden.
 const SAC_CONFIG = {
-  SHOW_UNREVIEWED: true,
+  SHOW_UNREVIEWED: false,
   // Providers shown per page in the directory. Set to a very large number (for example 1000) to show everyone on one page.
   PAGE_SIZE: 10,
   // Public contact address for error reports. Leave empty to hide the report link.
