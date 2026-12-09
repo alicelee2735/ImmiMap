@@ -1,47 +1,23 @@
 # SacCompass
 
-Immigration & Community Resources in Greater Sacramento.
+Immigration legal help and community help in Greater Sacramento, in English and Simplified Chinese.
 
-SacCompass is an immigration-focused resource finder for families, advocates,
-and community organizations in Greater Sacramento. Current provider listings
-may include organizations outside the region and may not reflect service areas
-or availability; contact each organization to confirm whether it can help.
+SacCompass is a plain static website: HTML, CSS and browser JavaScript, with provider data in JSON. There is no build step and nothing to install.
 
-## Local development
+- `site/` is the website that Vercel publishes. See [site/README.md](site/README.md) for how it is organized and how to edit providers.
+- `tools/` holds private helpers that are not published: the review page, the browser tests and the Chinese translation review export.
+- `vercel.json` sets the published folder, redirects from old ImmiMap addresses, and security headers.
 
-Run the development server with:
+## Run locally
 
-```bash
-npm run dev
+From this folder:
+
+```sh
+python3 -m http.server 8000
 ```
 
-Other useful checks:
+Then open `http://localhost:8000/site/` for the website, or `http://localhost:8000/tools/tests/directory-tests.html` for the tests.
 
-```bash
-npm run build
-npm test
-npm run lint
-```
+## History
 
-## Organization catalog fallback
-
-`src/data/services.json` and `src/data/services-expansion.json` are an offline
-snapshot of the live `organizations` table. The app uses them when Supabase is
-not configured (a volunteer's first local run, missing env, or API 503).
-
-After any manual production correction (address, merge, delete), regenerate
-both files from the live table and commit them with the log entry:
-
-```bash
-npm run db:export-catalog
-```
-
-Do not edit the JSON by hand, and do not run `scripts/generate-expansion-orgs.mjs`
-— that script is the old synthetic seed and would restore stale listings.
-
-Reasons for individual corrections live in
-[`docs/manual-data-corrections.md`](docs/manual-data-corrections.md). A
-populated stored address is no longer overwritten by the EOIR sync, and its
-coordinates stay with that label (the row is not re-geocoded). Check that
-file before a roster apply for merges, deletes, and name changes. `db:seed` is
-for empty local databases only; never point it at production.
+The earlier ImmiMap app (Next.js and Supabase) was removed from this branch in December 2026. It remains in the git history, for example at commit 2702fb7.
